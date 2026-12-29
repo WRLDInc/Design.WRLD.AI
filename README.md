@@ -134,19 +134,19 @@ All three faces are **provisional**. The brand calls for WRLD Gothic Bold and WR
 | Body and interface | Barlow | 400, 500 | `var(--font-body)` |
 | Code and technical labels | Ubuntu Mono, for WRLD Mono | 400, 700 | `var(--font-mono)` |
 
-| Style | Size | Line height | Weight |
-| --- | --- | --- | --- |
-| Heading 1 | 3rem | 1.05 | 700 |
-| Heading 2 | 2.25rem | 1.1 | 700 |
-| Heading 3 | 1.75rem | 1.15 | 600 |
-| Heading 4 | 1.375rem | 1.2 | 600 |
-| Heading 5 | 1.125rem | 1.25 | 600 |
-| Heading 6 | 1rem | 1.3 | 600 |
-| Body large | 1.125rem | 1.6 | 400 |
-| Body | 1rem | 1.6 | 400 |
-| Body small | 0.875rem | 1.5 | 400 |
-| Code | 0.9375rem | 1.5 | 400 |
-| Eyebrow | 0.8125rem | 1.4 | 700 |
+| Style | Token name | Size | Line height | Weight |
+| --- | --- | --- | --- | --- |
+| Heading 1 | `heading-1` | 3rem | 1.05 | 700 |
+| Heading 2 | `heading-2` | 2.25rem | 1.1 | 700 |
+| Heading 3 | `heading-3` | 1.75rem | 1.15 | 600 |
+| Heading 4 | `heading-4` | 1.375rem | 1.2 | 600 |
+| Heading 5 | `heading-5` | 1.125rem | 1.25 | 600 |
+| Heading 6 | `heading-6` | 1rem | 1.3 | 600 |
+| Body large | `body-large` | 1.125rem | 1.6 | 400 |
+| Body | `body` | 1rem | 1.6 | 400 |
+| Body small | `body-small` | 0.875rem | 1.5 | 400 |
+| Code | `code` | 0.9375rem | 1.5 | 400 |
+| Eyebrow | `eyebrow` | 0.8125rem | 1.4 | 700 |
 
 - Headings are set in capitals by the stylesheet. Body text and buttons are not.
 - An eyebrow is the short mono label above a heading. It is in capitals, tracked at 0.12em, in `ink-muted`.

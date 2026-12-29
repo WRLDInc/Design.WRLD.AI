@@ -25,6 +25,7 @@ const tokens = JSON.parse(read('tokens/tokens.json'));
 const names = new Set(
   Object.values(tokens).flatMap((family) => family?.tokens ?? []).map((token) => token.name),
 );
+const styles = tokens.type.groups.flatMap((group) => group.styles);
 const colors = new Map(tokens.color.tokens.map((token) => [token.name, token.value]));
 /** Hex value of a color token in a theme, aliases followed. */
 function hex(name, theme) {
@@ -63,8 +64,9 @@ test('every token name cited in the README exists', () => {
     .map((span) => span.replace(/^--/, ''))
     .filter((span) => /^[a-z][a-z0-9]*(-[a-z0-9]+)*(-\*)?$/.test(span) && !themes.has(span));
   assert.ok(cited.length > 0, 'README cites no tokens');
+  const all = [...names, ...styles.map((style) => style.name)];
   const known = (name) =>
-    name.endsWith('*') ? [...names].some((n) => n.startsWith(name.slice(0, -1))) : names.has(name);
+    name.endsWith('*') ? all.some((n) => n.startsWith(name.slice(0, -1))) : all.includes(name);
   assert.deepEqual(cited.filter((name) => !known(name)), []);
 });
 
@@ -96,6 +98,17 @@ test('role table: dark and light values are right', () => {
   for (const [name, dark, light] of rows) {
     assert.deepEqual([dark, light], [hex(name, 'dark'), hex(name, 'light')], name);
   }
+});
+
+test('type table: names and values are right', () => {
+  const rows = section(read('README.md'), 'Typography')
+    .split('\n')
+    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim().replaceAll('`', '')))
+    .filter((row) => row.length === 5 && /^[\d.]+rem$/.test(row[2]));
+  assert.deepEqual(
+    rows.map(([, ...values]) => values),
+    styles.map((style) => [style.name, style.fontSize, style.lineHeight, style.fontWeight]),
+  );
 });
 
 test('every assets/ path cited exists', () => {

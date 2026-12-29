@@ -76,8 +76,8 @@ test('stand-in fonts are labeled provisional with the real names', () => {
 
 test('element styles follow the type scale', () => {
   const elements = {
-    h1: 'Heading 1', h2: 'Heading 2', h3: 'Heading 3', h4: 'Heading 4', h5: 'Heading 5',
-    h6: 'Heading 6', p: 'Body', code: 'Code', '.eyebrow': 'Eyebrow',
+    h1: 'heading-1', h2: 'heading-2', h3: 'heading-3', h4: 'heading-4', h5: 'heading-5',
+    h6: 'heading-6', p: 'body', code: 'code', '.eyebrow': 'eyebrow',
   };
   for (const [selector, name] of Object.entries(elements)) {
     const group = type.groups.find((g) => g.styles.some((s) => s.name === name));
@@ -127,8 +127,8 @@ test('each theme sets its color-scheme', () => {
   assert.equal(rule('[data-theme="light"]')['color-scheme'], 'light');
 });
 
-test('small follows the Body small style', () => {
-  const style = type.groups.flatMap((g) => g.styles).find((s) => s.name === 'Body small');
+test('small follows the body-small style', () => {
+  const style = type.groups.flatMap((g) => g.styles).find((s) => s.name === 'body-small');
   assert.equal(rule('small')['font-size'], style.fontSize);
   assert.equal(rule('small')['line-height'], style.lineHeight);
 });

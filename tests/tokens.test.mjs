@@ -9,6 +9,9 @@ const tokens = JSON.parse(read('tokens/tokens.json'));
 const colors = new Map(tokens.color.tokens.map((t) => [t.name, t.value]));
 const families = Object.entries(tokens).filter(([key, v]) => key !== 'type' && typeof v === 'object');
 
+// The Claude design system page drops an entry whose name does not match.
+const NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
+
 // A plain string is the first theme's value; a missing theme inherits it.
 const themed = (value, theme) =>
   typeof value === 'string' ? value : (value[theme] ?? value[tokens.color.themes[0].id]);
@@ -44,10 +47,28 @@ test('list shape and names', () => {
   for (const [family, body] of families) {
     assert.ok(Array.isArray(body.tokens), `${family}.tokens is not a list`);
     for (const { name, usage } of body.tokens) {
-      assert.match(name, /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/);
+      assert.match(name, NAME);
       assert.ok(!seen.has(name), `duplicate token name "${name}"`);
       seen.add(name);
       assert.ok(typeof usage === 'string' && usage.trim(), `${name} has no usage`);
+    }
+  }
+});
+
+test('type style names are usable and unique', () => {
+  const names = tokens.type.groups.flatMap((group) => group.styles).map((style) => style.name);
+  for (const name of names) assert.match(name, NAME);
+  assert.equal(new Set(names).size, names.length);
+});
+
+test('no dropped type values', () => {
+  for (const [key, stack] of Object.entries(tokens.type.families)) {
+    assert.doesNotMatch(stack, /[()\\]/, key);
+    assert.ok(stack.length < 200, `${key} is ${stack.length} characters`);
+  }
+  for (const font of tokens.type.fonts) {
+    for (const key of ['family', 'file', 'weight']) {
+      assert.ok(typeof font[key] === 'string' && font[key].trim(), `${JSON.stringify(font)}: ${key}`);
     }
   }
 });
