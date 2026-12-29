@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838.9 700.11" role="img">
+<title>WRLD AI</title>
+<g stroke-width="6.64">
+<line data-role="spoke" x1="431.22" y1="201.74" x2="458.97" y2="112" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="446.14" y1="209.55" x2="555.92" y2="69.33" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="455.59" y1="220.31" x2="535.22" y2="174.75" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="460.74" y1="232.8" x2="639.87" y2="194.19" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="461.1" y1="250.69" x2="552.05" y2="265.87" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="456.9" y1="262.58" x2="624.62" y2="343.08" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="446.53" y1="275.29" x2="512.27" y2="350.67" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="430.72" y1="283.56" x2="477.58" y2="461.05" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="408.43" y1="283.69" x2="380.42" y2="377.18" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="393.3" y1="276.19" x2="283.6" y2="416.38" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="383.03" y1="264.71" x2="303.54" y2="314.36" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="378.08" y1="252.89" x2="199.97" y2="293.45" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="377.13" y1="237.29" x2="288.23" y2="222.13" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="381.75" y1="222.61" x2="213.41" y2="144.84" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="392.2" y1="209.83" x2="328.31" y2="138.13" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="408.02" y1="201.59" x2="362.12" y2="26.99" stroke="#FFFFFF"/>
+</g>
+<circle data-role="node" cx="458.97" cy="112" r="19.33" fill="#FFFFFF"/>
+<circle data-role="node" cx="555.92" cy="69.33" r="18.43" fill="#FFFFFF"/>
+<circle data-role="node" cx="535.22" cy="174.75" r="18.32" fill="#FFFFFF"/>
+<circle data-role="node" cx="639.87" cy="194.19" r="18.59" fill="#FFFFFF"/>
+<circle data-role="node" cx="552.05" cy="265.87" r="18.14" fill="#FFFFFF"/>
+<circle data-role="node" cx="624.62" cy="343.08" r="19.44" fill="#FFFFFF"/>
+<circle data-role="node" cx="512.27" cy="350.67" r="18.91" fill="#FFFFFF"/>
+<circle data-role="node" cx="477.58" cy="461.05" r="18.82" fill="#FFFFFF"/>
+<circle data-role="node" cx="380.42" cy="377.18" r="19.31" fill="#FFFFFF"/>
+<circle data-role="node" cx="283.6" cy="416.38" r="19.08" fill="#FFFFFF"/>
+<circle data-role="node" cx="303.54" cy="314.36" r="18.87" fill="#FFFFFF"/>
+<circle data-role="node" cx="199.97" cy="293.45" r="18.81" fill="#FFFFFF"/>
+<circle data-role="node" cx="288.23" cy="222.13" r="18.45" fill="#FFFFFF"/>
+<circle data-role="node" cx="213.41" cy="144.84" r="18.8" fill="#FFFFFF"/>
+<circle data-role="node" cx="328.31" cy="138.13" r="19.21" fill="#FFFFFF"/>
+<circle data-role="node" cx="362.12" cy="26.99" r="18.99" fill="#FFFFFF"/>
+<circle data-role="core" cx="419.35" cy="242.58" r="30.88" fill="#FFFFFF"/>
+<path data-role="letter" fill="#FFFFFF" d="M39.86 538.25 L8 538.25 L44.05 692.11 L76.28 692.11 L103.4 588.84 L130.5 692.11 L162.66 692.11 L198.67 538.25 L166.84 538.25 L144.39 647.18 L116.99 538.25 L89.86 538.25 L62.49 647.06 Z"/>
+<path data-role="letter" fill="#FFFFFF" d="M214.07 538.25 L214.07 692.11 L244.86 692.11 L244.86 634.7 L271.19 634.7 L300.82 692.11 L333.77 692.11 L333.77 690.65 L300.02 627.31 Q306.61 624.42 311.91 620.33 Q319.52 614.45 323.72 605.63 Q327.92 596.81 327.92 584.62 Q327.92 569.48 321.09 559.15 Q314.25 548.81 301.53 543.53 Q288.8 538.25 271.14 538.25 Z M244.86 610.7 L244.86 562.29 L271.14 562.29 Q279.91 562.29 285.7 565.26 Q291.48 568.22 294.32 573.7 Q297.17 579.19 297.17 586.7 Q297.17 593.78 294.28 599.2 Q291.38 604.61 285.69 607.65 Q280 610.7 271.39 610.7 L244.86 610.7 Z"/>
+<path data-role="letter" fill="#FFFFFF" d="M449.47 668.17 L381.81 668.17 L381.81 538.25 L351.19 538.25 L351.19 692.11 L449.47 692.11 Z"/>
+<path data-role="letter" fill="#FFFFFF" d="M513.14 692.11 Q529.45 692.11 542.88 686.89 Q556.31 681.68 566.06 672.01 Q575.81 662.35 581.1 648.88 Q586.4 635.42 586.4 618.98 L586.4 611.48 Q586.4 594.98 581.1 581.54 Q575.81 568.11 566.07 558.39 Q556.33 548.67 542.98 543.46 Q529.63 538.25 513.56 538.25 L464.46 538.25 L464.46 692.11 Z M496.38 668.17 L496.38 562.29 L513.56 562.29 Q523.34 562.29 530.9 565.47 Q538.46 568.65 543.62 574.87 Q548.78 581.09 551.43 590.23 Q554.09 599.36 554.09 611.27 L554.09 618.98 Q554.09 634.55 549.4 645.57 Q544.71 656.6 535.61 662.38 Q526.5 668.17 513.14 668.17 L496.38 668.17 Z"/>
+<path data-role="letter" fill="#FFFFFF" d="M753.35 692.11 L786.43 692.11 L728.02 538.25 L699.24 538.25 L641.12 692.11 L674.08 692.11 L685.23 658.94 L742.18 658.94 Z M734.08 634.89 L693.31 634.89 L713.67 574.3 L734.08 634.89 Z"/>
+<path data-role="letter" fill="#FFFFFF" d="M830.9 538.25 L799.44 538.25 L799.44 692.11 L830.9 692.11 Z"/>
+</svg>

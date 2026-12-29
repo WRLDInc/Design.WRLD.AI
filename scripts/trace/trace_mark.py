@@ -367,12 +367,13 @@ def describe_glow(samples, ground, units):
 
 
 def sample_glows(rgb, core, nodes, gap, units):
-    """The glow around the core, and the fainter one around the nodes.
+    """The glow around the core, the fainter one around the nodes, and the wide haze.
 
     Sampling starts where the shape's own blurred edge (core) or the dark fringe that
     sharpening left around it (nodes) has ended: 1 px and 2.5 px outside the edge.
     Between the spokes the board never gets back to its bare ground, so the core's glow is
-    measured above the level it settles at there (its "ground").
+    measured above the level it settles at there (its "ground"). The haze is what remains of
+    that level once the other two glows are taken off.
     """
     yy, xx = np.mgrid[0:rgb.shape[0], 0:rgb.shape[1]]
     reach = max(np.hypot(n[0] - core[0], n[1] - core[1]) + n[2] for n in nodes)
@@ -392,8 +393,26 @@ def sample_glows(rgb, core, nodes, gap, units):
         ring = [sample_circle(rgb, n, n[2] + d, CIRCLE[turn(CIRCLE, b) < 1.5])  # facing away
                 for n, b in zip(nodes, bearing) if np.hypot(n[0] - core[0], n[1] - core[1]) > 0.8 * reach]
         around_nodes.append((d, np.mean(np.concatenate(ring), axis=0)))
-    return (describe_glow(around_core, around_core[-1][1], units),
-            describe_glow(around_nodes, ground, units))
+    near = describe_glow(around_core, around_core[-1][1], units)
+    of_nodes = describe_glow(around_nodes, ground, units)
+
+    def light(glow, distance):
+        """What a drawn glow adds over the ground, distance px outside its shape."""
+        at = np.array([s[0] for s in glow['falloff']]) / units
+        paint = np.array([[int(s[2][i:i + 2], 16) for i in (1, 3, 5)] for s in glow['falloff']])
+        added = np.array([s[1] for s in glow['falloff']])[:, None] * (paint - ground)
+        return np.stack([np.interp(distance, at, a, right=0) for a in added.T], -1)
+
+    from_core = np.hypot(xx - core[0], yy - core[1])
+    from_nodes = np.stack([np.hypot(xx - n[0], yy - n[1]) - n[2] for n in nodes])
+    rays = np.arctan2(yy - core[1], xx - core[0])
+    clear = (from_core * turn(rays[..., None], bearing).min(-1) > 2.6) & (from_nodes.min(0) > 3)
+    left = rgb - light(near, from_core - core[2]) - sum(light(of_nodes, d) for d in from_nodes)
+    haze = []
+    for r in np.arange(16, 65, 4):
+        ring = clear & (np.abs(from_core - r) < 2)
+        haze.append((r - core[2], np.median(left[ring], axis=0)))
+    return near, of_nodes, describe_glow(haze, ground, units)
 
 
 # --- one panel --------------------------------------------------------------

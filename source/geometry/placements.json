@@ -1,0 +1,20 @@
+{
+  "catalyst-node-color": {"panel":"primary","rect":[76.9111,258.9848,266.3001,443.472]},
+  "lockup-horizontal-color": {"panel":"lockup-h","rect":[52.0632,488.9234,287.8492,545.9076]},
+  "catalyst-node-white": {"panel":"onecolor-white-v","rect":[456.7416,277.0016,562.6707,381.7631]},
+  "lockup-horizontal-white": {"panel":"onecolor-white-h","rect":[728.8757,276.3364,969.214,338.7834]},
+  "catalyst-node-black": {"panel":"onecolor-black-h","rect":[729.6558,379.3724,792.0187,440.6769]},
+  "lockup-horizontal-black": {"panel":"onecolor-black-h","rect":[729.6558,379.3724,968.9832,440.6769]},
+  "catalyst-node-darkgrey": {"panel":"mono-darkgrey","rect":[728.8761,512.0256,792.4219,574.4931]},
+  "lockup-horizontal-darkgrey": {"panel":"mono-darkgrey","rect":[728.8761,512.0256,969.3613,574.4931]},
+  "catalyst-node-lightgrey": {"panel":"mono-lightgrey","rect":[728.7912,640.8496,792.3414,703.3215]},
+  "lockup-horizontal-lightgrey": {"panel":"mono-lightgrey","rect":[728.7912,640.8496,969.2974,703.3215]},
+  "lockup-vertical-color": {"panel":"lockup-v","rect":[83.6426,589.2277,257.6634,717.8964]},
+  "lockup-vertical-white": {"panel":"onecolor-white-v","rect":[419.5581,277.0016,599.6999,427.3399]},
+  "lockup-vertical-gradient": {"panel":"lockup-h-gradient","rect":[419.4763,551.568,599.6977,702.3627]},
+  "radial-burst-white": {"panel":"favicon","rect":[1146.267,623.1636,1228.8346,706.3583]},
+  "radial-burst-color": {"panel":"avatar","rect":[1147.2665,463.8313,1227.734,545.7071]},
+  "app-icon": {"panel":"app-icon","rect":[1079.7601,229.5112,1294.8822,444.1405]},
+  "social-avatar": {"panel":"avatar","rect":[1131.3687,448.4809,1243.8769,560.9891]},
+  "favicon": {"panel":"favicon","rect":[1132.961,610.2784,1242.4124,719.1563]}
+}

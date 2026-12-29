@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1387.95 272" role="img">
+<title>WRLD AI</title>
+<defs>
+<linearGradient id="wordmark-gradient--wordmark" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="1379.95" y2="8"><stop offset="0" stop-color="#117CE4"/><stop offset="0.25" stop-color="#1B94E9"/><stop offset="0.56" stop-color="#2AB1E6"/><stop offset="0.7" stop-color="#29BBE5"/><stop offset="0.77" stop-color="#37C9E4"/><stop offset="1" stop-color="#43CDE5"/></linearGradient>
+</defs>
+<path data-role="letter" fill="url(#wordmark-gradient--wordmark)" d="M61.12 8 L8 8 L68.11 264 L121.84 264 L167.06 92.19 L212.24 264 L265.86 264 L325.89 8 L272.82 8 L235.4 189.24 L189.72 8 L144.47 8 L98.85 189.05 Z"/>
+<path data-role="letter" fill="url(#wordmark-gradient--wordmark)" d="M351.56 8 L351.56 264 L402.9 264 L402.9 168.49 L446.79 168.49 L496.19 264 L551.13 264 L551.13 261.57 L494.86 156.19 Q505.85 151.37 514.68 144.57 Q527.38 134.78 534.38 120.12 Q541.38 105.45 541.38 85.16 Q541.38 59.98 529.98 42.78 Q518.59 25.58 497.37 16.79 Q476.16 8 446.72 8 Z M402.9 128.55 L402.9 48.01 L446.72 48.01 Q461.34 48.01 470.98 52.94 Q480.62 57.87 485.36 67 Q490.11 76.13 490.11 88.62 Q490.11 100.4 485.28 109.41 Q480.45 118.42 470.97 123.48 Q461.49 128.55 447.12 128.55 L402.9 128.55 Z"/>
+<path data-role="letter" fill="url(#wordmark-gradient--wordmark)" d="M744.03 224.17 L631.23 224.17 L631.23 8 L580.17 8 L580.17 264 L744.03 264 Z"/>
+<path data-role="letter" fill="url(#wordmark-gradient--wordmark)" d="M850.18 264 Q877.37 264 899.76 255.32 Q922.15 246.65 938.4 230.57 Q954.66 214.48 963.49 192.08 Q972.32 169.68 972.32 142.33 L972.32 129.85 Q972.32 102.39 963.49 80.04 Q954.66 57.69 938.42 41.52 Q922.18 25.35 899.92 16.68 Q877.66 8 850.88 8 L769.02 8 L769.02 264 Z M822.24 224.17 L822.24 48.01 L850.88 48.01 Q867.18 48.01 879.78 53.3 Q892.39 58.59 900.99 68.94 Q909.59 79.29 914.02 94.49 Q918.45 109.68 918.45 129.49 L918.45 142.33 Q918.45 168.23 910.63 186.57 Q902.81 204.92 887.63 214.54 Q872.46 224.17 850.18 224.17 L822.24 224.17 Z"/>
+<path data-role="letter" fill="url(#wordmark-gradient--wordmark)" d="M1250.66 264 L1305.8 264 L1208.43 8 L1160.45 8 L1063.54 264 L1118.5 264 L1137.09 208.81 L1232.03 208.81 Z M1218.53 168.8 L1150.56 168.8 L1184.5 67.99 L1218.53 168.8 Z"/>
+<path data-role="letter" fill="url(#wordmark-gradient--wordmark)" d="M1379.95 8 L1327.5 8 L1327.5 264 L1379.95 264 Z"/>
+</svg>

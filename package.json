@@ -11,6 +11,7 @@
     "test": "node --test \"tests/**/*.test.mjs\"",
     "build": "node scripts/build_site.mjs",
     "tokens": "node scripts/build_tokens.mjs",
+    "marks": "node scripts/render_marks.mjs",
     "deploy": "npm run build && npx wrangler deploy",
     "dev": "npm run build && npx wrangler dev"
   },

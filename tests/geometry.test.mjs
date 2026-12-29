@@ -159,15 +159,15 @@ test('sampled artwork colors are recorded for every class and panel', () => {
   }
 });
 
-test('primary records the glow around the core and around the nodes', () => {
+test('primary records the glows around the core, around the nodes and across the mark', () => {
   const { primary, ...others } = json('source/geometry/colors.json').panels;
-  for (const name of ['mark-glow', 'mark-glow-node']) {
+  for (const name of ['mark-glow', 'mark-glow-node', 'mark-glow-wide']) {
     const glow = primary[name];
     assert.ok(glow, name);
     assert.match(glow.color, HEX, `${name}: color`);
     assert.match(glow.paint, HEX, `${name}: paint`);
     assert.ok(glow.opacity > 0 && glow.opacity < 1, `${name}: opacity`);
-    assert.ok(glow.halfRadius > 0 && glow.halfRadius < 60, `${name}: halfRadius ${glow.halfRadius}`);
+    assert.ok(glow.halfRadius > 0 && glow.halfRadius < 100, `${name}: halfRadius ${glow.halfRadius}`);
     assert.match(glow.ground, HEX, `${name}: ground`);
     // [distance from the edge in 512-units, opacity, paint], strongest first, fading to nothing.
     assert.ok(glow.falloff.length >= 5, `${name}: falloff`);

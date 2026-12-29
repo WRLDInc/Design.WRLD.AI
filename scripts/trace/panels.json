@@ -12,7 +12,7 @@
     "expectedColors": ["mark-blue", "mark-cyan"],
     "coreColors": ["mark-core", "mark-core-ring"],
     "spokeColors": ["mark-spoke-blue", "mark-spoke-cyan"],
-    "glow": ["mark-glow", "mark-glow-node"]
+    "glow": ["mark-glow", "mark-glow-node", "mark-glow-wide"]
   },
   "onecolor-white-v": {
     "mark": "catalyst-node",
@@ -126,5 +126,23 @@
     "expectedNodes": 16,
     "expectedColors": ["mark-blue", "mark-cyan"],
     "coreColors": ["mark-core-flat"]
+  },
+  "avatar": {
+    "mark": "radial-burst",
+    "crop": [1130, 447, 1245, 562],
+    "wordmark": null,
+    "exclude": [],
+    "mode": "color",
+    "ground": "dark",
+    "expectedNodes": 16
+  },
+  "favicon": {
+    "mark": "radial-burst",
+    "crop": [1130, 607, 1245, 722],
+    "wordmark": null,
+    "exclude": [],
+    "mode": "white",
+    "ground": "dark",
+    "expectedNodes": 16
   }
 }

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 493.3 487.86" role="img">
+<title>WRLD AI</title>
+<g stroke-width="6.64">
+<line data-role="spoke" x1="258.06" y1="201.74" x2="285.81" y2="112" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="272.98" y1="209.55" x2="382.76" y2="69.33" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="282.43" y1="220.31" x2="362.06" y2="174.75" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="287.58" y1="232.8" x2="466.71" y2="194.19" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="287.94" y1="250.69" x2="378.89" y2="265.87" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="283.75" y1="262.58" x2="451.46" y2="343.08" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="273.37" y1="275.29" x2="339.11" y2="350.67" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="257.56" y1="283.56" x2="304.42" y2="461.05" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="235.27" y1="283.69" x2="207.26" y2="377.18" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="220.14" y1="276.19" x2="110.44" y2="416.38" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="209.88" y1="264.71" x2="130.38" y2="314.36" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="204.92" y1="252.89" x2="26.81" y2="293.45" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="203.97" y1="237.29" x2="115.07" y2="222.13" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="208.59" y1="222.61" x2="40.25" y2="144.84" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="219.04" y1="209.83" x2="155.16" y2="138.13" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="234.86" y1="201.59" x2="188.96" y2="26.99" stroke="#FFFFFF"/>
+</g>
+<circle data-role="node" cx="285.81" cy="112" r="19.33" fill="#FFFFFF"/>
+<circle data-role="node" cx="382.76" cy="69.33" r="18.43" fill="#FFFFFF"/>
+<circle data-role="node" cx="362.06" cy="174.75" r="18.32" fill="#FFFFFF"/>
+<circle data-role="node" cx="466.71" cy="194.19" r="18.59" fill="#FFFFFF"/>
+<circle data-role="node" cx="378.89" cy="265.87" r="18.14" fill="#FFFFFF"/>
+<circle data-role="node" cx="451.46" cy="343.08" r="19.44" fill="#FFFFFF"/>
+<circle data-role="node" cx="339.11" cy="350.67" r="18.91" fill="#FFFFFF"/>
+<circle data-role="node" cx="304.42" cy="461.05" r="18.82" fill="#FFFFFF"/>
+<circle data-role="node" cx="207.26" cy="377.18" r="19.31" fill="#FFFFFF"/>
+<circle data-role="node" cx="110.44" cy="416.38" r="19.08" fill="#FFFFFF"/>
+<circle data-role="node" cx="130.38" cy="314.36" r="18.87" fill="#FFFFFF"/>
+<circle data-role="node" cx="26.81" cy="293.45" r="18.81" fill="#FFFFFF"/>
+<circle data-role="node" cx="115.07" cy="222.13" r="18.45" fill="#FFFFFF"/>
+<circle data-role="node" cx="40.25" cy="144.84" r="18.8" fill="#FFFFFF"/>
+<circle data-role="node" cx="155.16" cy="138.13" r="19.21" fill="#FFFFFF"/>
+<circle data-role="node" cx="188.96" cy="26.99" r="18.99" fill="#FFFFFF"/>
+<circle data-role="core" cx="246.19" cy="242.58" r="30.88" fill="#FFFFFF"/>
+</svg>

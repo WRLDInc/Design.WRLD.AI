@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507.57 511.42" role="img">
+<title>WRLD AI</title>
+<g stroke-width="16.44" stroke-linecap="round">
+<line data-role="spoke" x1="253.74" y1="163.47" x2="253.74" y2="67.81" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="288.1" y1="172.53" x2="325.64" y2="81.89" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="318.04" y1="191.42" x2="387.27" y2="122.2" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="338.02" y1="221.33" x2="428.87" y2="182.17" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="343.31" y1="255.68" x2="441.51" y2="255.68" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="336.75" y1="291.37" x2="427.99" y2="329.16" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="317.49" y1="318.64" x2="388.49" y2="389.64" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="287.51" y1="339" x2="326.38" y2="432.85" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="253.08" y1="346.32" x2="253.08" y2="446.91" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="219.14" y1="338.38" x2="180.48" y2="431.7" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="190.29" y1="320.13" x2="119.19" y2="391.24" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="168.63" y1="292.46" x2="82.44" y2="329.74" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="163.01" y1="256.36" x2="67.13" y2="256.36" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="170.59" y1="221.72" x2="80.39" y2="182.65" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="188.83" y1="193.54" x2="119.57" y2="122.1" stroke="#FFFFFF"/>
+<line data-role="spoke" x1="218.18" y1="172.95" x2="180.09" y2="81.01" stroke="#FFFFFF"/>
+</g>
+<rect data-role="node" x="236.44" y="8" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF"/>
+<circle data-role="node" cx="341.6" cy="46.1" r="17.36" fill="#FFFFFF"/>
+<rect data-role="node" x="397.92" y="77.29" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF" transform="rotate(45 415.09 94.46)"/>
+<circle data-role="node" cx="463.95" cy="167.27" r="17.36" fill="#FFFFFF"/>
+<rect data-role="node" x="465.23" y="238.66" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF"/>
+<circle data-role="node" cx="464.01" cy="345.23" r="17.36" fill="#FFFFFF"/>
+<rect data-role="node" x="397.55" y="401.92" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF" transform="rotate(45 414.72 419.09)"/>
+<circle data-role="node" cx="342.32" cy="467.73" r="17.36" fill="#FFFFFF"/>
+<rect data-role="node" x="237.51" y="469.08" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF"/>
+<circle data-role="node" cx="165.75" cy="468.07" r="17.36" fill="#FFFFFF"/>
+<rect data-role="node" x="76.33" y="401.98" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF" transform="rotate(45 93.5 419.15)"/>
+<circle data-role="node" cx="44.63" cy="345.58" r="17.36" fill="#FFFFFF"/>
+<rect data-role="node" x="8" y="239.38" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF"/>
+<circle data-role="node" cx="43.63" cy="167.5" r="17.36" fill="#FFFFFF"/>
+<rect data-role="node" x="76.69" y="78.53" width="34.34" height="34.34" rx="7.28" fill="#FFFFFF" transform="rotate(45 93.86 95.7)"/>
+<circle data-role="node" cx="164.24" cy="45.29" r="17.36" fill="#FFFFFF"/>
+<circle data-role="ring" cx="253.81" cy="255.42" r="48.65" fill="none" stroke="#FFFFFF" stroke-width="19.96"/>
+</svg>

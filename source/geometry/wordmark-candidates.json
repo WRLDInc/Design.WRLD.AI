@@ -1,0 +1,165 @@
+{
+ "note": "iou: overlap with the board; rms: pixel error as a share of the letter contrast; stretch: fitted horizontal over vertical scale. Scored on the two largest lockups.",
+ "candidates": {
+  "Roboto Bold": {
+   "onecolor-white-v": {
+    "iou": 0.9441,
+    "rms": 0.0693,
+    "stretch": 1.026
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9348,
+    "rms": 0.0579,
+    "stretch": 1.028
+   }
+  },
+  "Roboto Medium": {
+   "onecolor-white-v": {
+    "iou": 0.8699,
+    "rms": 0.1208,
+    "stretch": 1.0455
+   },
+   "lockup-h-gradient": {
+    "iou": 0.8869,
+    "rms": 0.0913,
+    "stretch": 1.0428
+   }
+  },
+  "Heebo Bold": {
+   "onecolor-white-v": {
+    "iou": 0.9455,
+    "rms": 0.0725,
+    "stretch": 1.0287
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9291,
+    "rms": 0.0625,
+    "stretch": 1.0194
+   }
+  },
+  "Inter Bold": {
+   "onecolor-white-v": {
+    "iou": 0.9368,
+    "rms": 0.0799,
+    "stretch": 0.9277
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9393,
+    "rms": 0.0598,
+    "stretch": 0.9353
+   }
+  },
+  "Barlow Bold": {
+   "onecolor-white-v": {
+    "iou": 0.8958,
+    "rms": 0.1349,
+    "stretch": 1.0548
+   },
+   "lockup-h-gradient": {
+    "iou": 0.8855,
+    "rms": 0.1098,
+    "stretch": 1.0513
+   }
+  },
+  "Barlow Semi Condensed Bold": {
+   "onecolor-white-v": {
+    "iou": 0.8438,
+    "rms": 0.1721,
+    "stretch": 1.1993
+   },
+   "lockup-h-gradient": {
+    "iou": 0.8274,
+    "rms": 0.1408,
+    "stretch": 1.1967
+   }
+  }
+ },
+ "winner": "Roboto Bold",
+ "weightsWithFreeLetterWidths": {
+  "620": {
+   "onecolor-white-v": {
+    "iou": 0.9551,
+    "rms": 0.0537,
+    "stretch": 1.027
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9617,
+    "rms": 0.0413,
+    "stretch": 1.0385
+   }
+  },
+  "640": {
+   "onecolor-white-v": {
+    "iou": 0.9635,
+    "rms": 0.0469,
+    "stretch": 1.0285
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9648,
+    "rms": 0.0373,
+    "stretch": 1.0303
+   }
+  },
+  "660": {
+   "onecolor-white-v": {
+    "iou": 0.9691,
+    "rms": 0.0411,
+    "stretch": 1.0179
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9646,
+    "rms": 0.0354,
+    "stretch": 1.0228
+   }
+  },
+  "680": {
+   "onecolor-white-v": {
+    "iou": 0.9714,
+    "rms": 0.0408,
+    "stretch": 1.0161
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9627,
+    "rms": 0.0371,
+    "stretch": 1.0158
+   }
+  },
+  "700": {
+   "onecolor-white-v": {
+    "iou": 0.968,
+    "rms": 0.0463,
+    "stretch": 1.0047
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9565,
+    "rms": 0.0424,
+    "stretch": 1.0192
+   }
+  },
+  "720": {
+   "onecolor-white-v": {
+    "iou": 0.9591,
+    "rms": 0.0557,
+    "stretch": 0.9997
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9472,
+    "rms": 0.0488,
+    "stretch": 0.997
+   }
+  },
+  "740": {
+   "onecolor-white-v": {
+    "iou": 0.9446,
+    "rms": 0.0681,
+    "stretch": 0.9976
+   },
+   "lockup-h-gradient": {
+    "iou": 0.9383,
+    "rms": 0.0564,
+    "stretch": 0.9944
+   }
+  }
+ },
+ "weight": 660
+}

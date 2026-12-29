@@ -1,0 +1,31 @@
+{
+  "app-icon": {
+    "x": -58.926,
+    "y": -57.966,
+    "width": 631.433,
+    "height": 629.002,
+    "corner": 138.843,
+    "borderWidth": 9.415,
+    "faceGradient": {"from": [213.252, -76.574], "to": [300.328, 589.645], "stops": [0.0, 0.25, 0.5, 0.75, 1.0]},
+    "glow": {"sigma": 75.227, "opacity": 0.6},
+    "colors": {
+      "mark-tile-1": "#373A3F",
+      "mark-tile-2": "#303338",
+      "mark-tile-3": "#26292D",
+      "mark-tile-4": "#1F2227",
+      "mark-tile-5": "#1A1D21",
+      "mark-tile-border-start": "#595F60",
+      "mark-tile-border-end": "#3C3E4B",
+      "mark-tile-glow": "#7665FF"
+    }
+  },
+  "favicon": {
+    "x": -71.603,
+    "y": -70.632,
+    "width": 656.829,
+    "height": 653.304,
+    "corner": 143.707,
+    "borderWidth": 10.447,
+    "colors": {"favicon-tile": "#141414", "favicon-tile-border": "#848585"}
+  }
+}
