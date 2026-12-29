@@ -42,8 +42,9 @@
   // workers_dev is off, so the site is not also on a workers.dev address.
   // preview_urls is off too: it controls the public workers.dev addresses of
   // individual versions and branch previews. Workers Builds does not need them
-  // to build and deploy main. Branch previews are not set up (they need a newer
-  // Wrangler than package.json pins); the runbook says how to turn them on.
+  // to build and deploy main. Branch previews are not set up: each one is another
+  // public copy of the site, and GitHub Actions already checks pull requests.
+  // The runbook says how to turn them on.
   // Both are written out because Wrangler leaves an existing setting alone when
   // preview_urls is omitted.
   //

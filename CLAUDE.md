@@ -29,7 +29,7 @@ This is the WRLD.AI design system: brand book, tokens, fonts and logos. It is pu
 
 ## Commands
 
-Node 22 or later. The `npm` commands below use only what ships with Node, except `dev` and `deploy`, which need Wrangler (`npm ci` installs the pinned version). The image exports are Python scripts and need two packages.
+Node 22.19 or later. The `npm` commands below use only what ships with Node, except `dev` and `deploy`, which need Wrangler (`npm ci` installs the pinned version). The image exports are Python scripts and need two packages.
 
 | Command | What it does |
 | --- | --- |

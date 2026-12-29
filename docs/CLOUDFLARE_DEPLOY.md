@@ -107,7 +107,7 @@ The last command shows `access-control-allow-origin: *` and one `cache-control` 
 
 ## Later: branch previews
 
-Not set up. To add them: raise `wrangler` in `package.json` to 4.135.0 or later, add `"previews": {}` to `wrangler.jsonc`, set `preview_urls` to `true` (update `tests/deploy.test.mjs`), then enable preview builds with the preview command `npx wrangler preview`. Preview addresses are public. `deploy/_headers` already keeps `workers.dev` preview addresses out of search results.
+Not set up, so that the custom domain stays the only public address. The pinned Wrangler supports them. To add them: add `"previews": {}` to `wrangler.jsonc`, set `preview_urls` to `true` (update `tests/deploy.test.mjs`), then enable preview builds with the preview command `npx wrangler preview`. Preview addresses are public. `deploy/_headers` already keeps `workers.dev` preview addresses out of search results.
 
 ## Cloudflare references
 
