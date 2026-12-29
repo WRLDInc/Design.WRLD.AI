@@ -103,3 +103,32 @@ test('reduced motion collapses every duration token', () => {
     assert.match(block, new RegExp(`--${name}: 1ms;`), name);
   }
 });
+
+const HEADINGS = 'h1, h2, h3, h4, h5, h6';
+
+test('headings are all caps', () => {
+  assert.equal(rule(HEADINGS)['text-transform'], 'uppercase');
+});
+
+test('code inside headings and small scales with its parent', () => {
+  const nested = rule(`:is(${HEADINGS}, small) code`);
+  assert.equal(nested['font-size'], '0.9em');
+  assert.equal(nested['font-weight'], 'inherit');
+  assert.equal(nested['line-height'], 'inherit');
+});
+
+test('strong in headings inherits weight and th is medium', () => {
+  assert.equal(rule(`:is(${HEADINGS}) :is(b, strong)`)['font-weight'], 'inherit');
+  assert.equal(rule('th')['font-weight'], '500');
+});
+
+test('each theme sets its color-scheme', () => {
+  assert.equal(rule(':root,\n[data-theme="dark"]')['color-scheme'], 'dark');
+  assert.equal(rule('[data-theme="light"]')['color-scheme'], 'light');
+});
+
+test('small follows the Body small style', () => {
+  const style = type.groups.flatMap((g) => g.styles).find((s) => s.name === 'Body small');
+  assert.equal(rule('small')['font-size'], style.fontSize);
+  assert.equal(rule('small')['line-height'], style.lineHeight);
+});

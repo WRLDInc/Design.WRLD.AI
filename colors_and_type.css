@@ -73,6 +73,16 @@
 }
 
 /* -------- Element styles -------- */
+/* Native controls and scrollbars follow the theme. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
 html,
 body {
   background: var(--surface-0);
@@ -147,8 +157,17 @@ strong {
   font-weight: 500;
 }
 
+:is(h1, h2, h3, h4, h5, h6) :is(b, strong) {
+  font-weight: inherit;
+}
+
+th {
+  font-weight: 500;
+}
+
 small {
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 a {
@@ -182,6 +201,13 @@ code {
   background: var(--surface-2);
   border-radius: var(--radius-sm);
   padding: 0.1em 0.35em;
+}
+
+/* Inline code takes its size and weight from a heading or small parent. */
+:is(h1, h2, h3, h4, h5, h6, small) code {
+  font-size: 0.9em;
+  line-height: inherit;
+  font-weight: inherit;
 }
 
 pre {

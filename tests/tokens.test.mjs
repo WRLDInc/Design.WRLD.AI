@@ -105,6 +105,13 @@ test('css exposes the type families', () => {
   }
 });
 
+test('css labels the font families provisional', () => {
+  assert.match(
+    buildCss(tokens),
+    /\/\*[^*]*provisional[^*]*WRLD Gothic Bold[^*]*WRLD Mono[^*]*\*\/\n  --font-display:/i,
+  );
+});
+
 test('css in sync', () => {
   assert.equal(buildCss(tokens), read('tokens/tokens.css'));
 });

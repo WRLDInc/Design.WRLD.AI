@@ -28,9 +28,10 @@ export function buildCss(tokens) {
     .flatMap(([, body]) => body.tokens)
     .map((token) => declare(token, String(token.value)));
 
-  const fontFamilies = Object.entries(tokens.type.families).map(
-    ([key, stack]) => `  --font-${key}: ${stack};`,
-  );
+  const fontFamilies = [
+    '  /* Fonts are provisional stand-ins for WRLD Gothic Bold (display) and WRLD Mono (mono). */',
+    ...Object.entries(tokens.type.families).map(([key, stack]) => `  --font-${key}: ${stack};`),
+  ];
 
   return [
     '/* WRLD.AI - generated from tokens.json */\n',

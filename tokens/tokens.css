@@ -80,6 +80,7 @@
   --ease-enter: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-precise: cubic-bezier(0.83, 0, 0.17, 1);
+  /* Fonts are provisional stand-ins for WRLD Gothic Bold (display) and WRLD Mono (mono). */
   --font-display: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
