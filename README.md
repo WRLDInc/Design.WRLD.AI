@@ -272,7 +272,7 @@ The first file gives you the fonts, every token as a CSS variable, and base styl
 .notice a { color: var(--accent-ink); }
 ```
 
-**In another tool.** `tokens/tokens.json` holds every value with a usage note, for both themes.
+**In another tool.** `tokens/tokens.json` holds every value for both themes, with a usage note on each token.
 
 **If you are an AI agent.** Read this page first, then `brand/wrld-ai.md` for copy. Take values from the tokens and logos from the files. If a fact is missing, such as a price, a customer or where data is stored, ask for it.
 

@@ -72,6 +72,7 @@ Node 22 or later. The `npm` commands below use only what ships with Node, except
 - **A new logo file.** Add it to `scripts/render_marks.mjs` and list it in `assets/logos/README.md`.
 - **A component.** Update its `README.md` and `preview.html` with the CSS. Line 1 of a preview is its `@dsCard` comment, and `height` must fit the content at 480px wide. Look at it in both themes and at 375px. `tests/components.test.mjs` checks the rest.
 - **The site.** What is published is the `PUBLISH` list in `scripts/build_site.mjs` plus `deploy/`. Nothing else ships. Scripts and styles must be files, because the security policy in `deploy/_headers` blocks inline ones. No requests to other sites. The page repeats token values, contrast ratios and the voice table; `tests/site.test.mjs` fails when they drift.
+- **A Markdown file in a published folder.** Add its path to `deploy/_headers`, so it is served as Markdown.
 - **A font file.** Add its name to `deploy/_headers`. Never replace a font under the same name: browsers keep it for a year.
 - **A doc.** Every path, link and token name you cite must exist. `tests/docs.test.mjs` checks the README and the other entry points.
 - **Anything a user of the system would notice.** Add a line to `docs/CHANGELOG.md`.

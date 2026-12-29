@@ -1278,3 +1278,46 @@ thead th {
     pointer-events: none;
   }
 }
+
+/* A tapped link could not close the menu, so on narrow screens it is part of
+   the page instead, and the header scrolls away with it. */
+@media (scripting: none) and (width < 64rem) {
+  .top {
+    position: static;
+    border-color: var(--border);
+  }
+
+  .top__bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: var(--space-3);
+  }
+
+  .top__menu {
+    display: none;
+  }
+
+  .menu {
+    position: static;
+    order: 1;
+    display: block;
+    width: 100%;
+    margin: var(--space-3) 0 0;
+    padding: 0 var(--space-4);
+    box-shadow: none;
+  }
+
+  .menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+  }
+
+  .menu li + li {
+    border: 0;
+  }
+
+  .hero {
+    padding-block-start: var(--space-10);
+  }
+}

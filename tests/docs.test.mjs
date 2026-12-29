@@ -152,6 +152,14 @@ test('docs are plain ASCII and carry no contact or registration details', () => 
   }
 });
 
+// These files are published. Notes for WRLD's own team stay in WRLDInc/DesignSystem.
+test('brand files carry no internal notes', () => {
+  const internal = /internal|reserved|plumbing|provisioning|staging|lead generation|confirm scope|WRLD\.(Dev|Systems)\b/i;
+  for (const doc of ['README.md', 'brand/wrld-ai.md', 'brand/CLAUDE.md']) {
+    assert.deepEqual(read(doc).split('\n').filter((line) => internal.test(line)), [], doc);
+  }
+});
+
 test('README and brief list the same claims for sign-off, and say who signs off', () => {
   const list = (doc, heading) => {
     const part = read(doc).split(/^#{2,3} /m).find((text) => text.startsWith(`${heading}\n`)) ?? '';

@@ -74,7 +74,7 @@ Connecting does not build anything by itself. Push a commit to `main` to start t
 
 1. On GitHub, open the status icon next to the commit on `main`. It has one check run from the tests and one from Cloudflare. **Details** on the Cloudflare one opens the build.
 2. In the dashboard: **Workers & Pages** > **wrldaidesign** > **Deployments**. The active deployment's time should match the push. **View build history**, at the bottom of that tab, has the logs, kept for 90 days.
-3. Load the page or file you changed. Browsers keep tokens, the stylesheet and components for an hour, `assets/` for a day and fonts for a year, so allow for the cache. A changed font needs a new file name.
+3. Load the page or file you changed. Browsers keep tokens, stylesheets and `assets/` for an hour and fonts for a year, so allow for the cache. A changed font needs a new file name.
 
 ## Roll back
 

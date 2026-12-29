@@ -20,39 +20,43 @@
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
 
 # The files other sites link to. Anyone may read them, and fonts only load
-# across sites with this header.
+# across sites with this header. No long cache here: these rules also apply to
+# the 404 page, so a missing file would stay missing in a browser.
 /tokens/*
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /colors_and_type.css
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
-# The component previews carry their own style blocks. They are reference pages,
-# so they stay out of search results.
 /components/*
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   X-Robots-Tag: noindex
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
-
-/assets/*
-  Access-Control-Allow-Origin: *
-  Cross-Origin-Resource-Policy: cross-origin
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /fonts/*
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
-# Fonts never change under the same name, so browsers keep them for a year. Each
-# file is listed because header rules also apply to a 404: a year-long rule on
-# /fonts/* would make a browser remember a missing file for a year.
+# Too many files to list, so an hour is the most a missing one is remembered.
+/assets/*
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=3600
+
+# Files that exist, by name, so the longer cache never lands on a 404.
+/tokens/tokens.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/tokens/tokens.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/components/components.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# Fonts never change under the same name, so browsers keep them for a year.
 /fonts/Barlow-Medium.ttf
   Cache-Control: public, max-age=31536000, immutable
 
@@ -71,10 +75,45 @@
 /fonts/UbuntuMono-Regular.ttf
   Cache-Control: public, max-age=31536000, immutable
 
-# Markdown is published to be read.
-/*.md
+# The component previews carry their own style blocks.
+/components/:name/preview
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+
+# Markdown is published to be read. By name, because /*.md would also label the
+# 404 page as Markdown.
+/README.md
   Content-Type: text/markdown; charset=utf-8
 
-# Preview builds stay out of search results.
+/brand/CLAUDE.md
+  Content-Type: text/markdown; charset=utf-8
+
+/brand/wrld-ai.md
+  Content-Type: text/markdown; charset=utf-8
+
+/assets/logos/README.md
+  Content-Type: text/markdown; charset=utf-8
+
+/components/Badge/README.md
+  Content-Type: text/markdown; charset=utf-8
+
+/components/Button/README.md
+  Content-Type: text/markdown; charset=utf-8
+
+/components/Card/README.md
+  Content-Type: text/markdown; charset=utf-8
+
+/components/Eyebrow/README.md
+  Content-Type: text/markdown; charset=utf-8
+
+/components/StatTile/README.md
+  Content-Type: text/markdown; charset=utf-8
+
+/components/TopBar/README.md
+  Content-Type: text/markdown; charset=utf-8
+
+# Preview builds stay out of search results. Keep this rule last: it replaces the
+# same header from /components/*.
 https://:version.:subdomain.workers.dev/*
+  ! X-Robots-Tag
   X-Robots-Tag: noindex

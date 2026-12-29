@@ -65,8 +65,27 @@ test('the reference check catches each kind of dead reference', (t) => {
   put('ok.txt', 'https://design.wrld.ai/ok.css. mailto: https://example.com/nope');
   put('index.html', '<a href="/deep/page#here">x</a><a href="#top" id="top">y</a><a href="https://example.com/x">z</a>');
   put('deep/page.html', '<p id="here"><img src="../ok.txt?v=1">');
-  assert.deepEqual(site.findBrokenReferences(dir), []);
+  put('quotes.html', "<a href='/ok.css'>x</a><img src=ok.txt><a href=#z>y</a><p id=z>");
+  put('ids.html', [
+    '<button popovertarget="m">x</button><nav id="m" aria-labelledby="h1 h2"></nav><b id="h1"></b><b id="h2"></b>',
+    '<a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/deep/ok.css">x</a>',
+    '<a href="https://github.com/WRLDInc/Design.WRLD.AI/tree/main/deep">x</a>',
+    '<a href="https://github.com/WRLDInc/Design.WRLD.AI/issues/new">x</a><a href="https://github.com/WRLDInc/Design.WRLD.AI">x</a>',
+  ].join('\n'));
+  assert.deepEqual(site.findBrokenReferences(dir, dir), []);
 
+  put('bad-quotes.html', "<a href='/gone-single'>x</a><img src=gone-bare><a href=#gone-bare-id>y</a>");
+  put('bad-ids.html', [
+    '<button popovertarget="gone-menu" data-copy-from="gone-copy">x</button>',
+    '<p id="here" aria-labelledby="here gone-label" aria-controls="gone-control" aria-describedby=\'gone-hint\'></p>',
+    '<label for="gone-field"></label>',
+  ].join('\n'));
+  put('bad-github.md', [
+    '[x](https://github.com/WRLDInc/Design.WRLD.AI/blob/main/gone.md)',
+    '[x](https://github.com/WRLDInc/Design.WRLD.AI/tree/main/gone-folder)',
+    '[x](https://github.com/WRLDInc/Design.WRLD.AI/blob/main/deep)',
+    '[x](https://github.com/WRLDInc/Design.WRLD.AI/tree/main/ok.css)',
+  ].join('\n'));
   put('bad.html', [
     '<a href="gone-href">', '<img src="/gone-src">', '<a href="#gone-id">', '<a href="/deep/page#gone-far-id">',
     '<a href="/deep/">', '<a href="../../gone-outside">', '<meta content="https://design.wrld.ai/gone-meta">',
@@ -75,7 +94,13 @@ test('the reference check catches each kind of dead reference', (t) => {
   put('bad.md', '[x](gone-md.md) and ![y](gone-img.png)');
   put('bad.txt', 'See https://design.wrld.ai/gone-txt.');
   put('bad.webmanifest', '{"icons":[{"src":"gone-icon.png"}]}');
-  assert.deepEqual(site.findBrokenReferences(dir).map(({ file, ref }) => `${file} ${ref}`).sort(), [
+  const github = 'https://github.com/WRLDInc/Design.WRLD.AI';
+  assert.deepEqual(site.findBrokenReferences(dir, dir).map(({ file, ref }) => `${file} ${ref}`).sort(), [
+    'bad-quotes.html /gone-single', 'bad-quotes.html gone-bare', 'bad-quotes.html #gone-bare-id',
+    'bad-ids.html #gone-menu', 'bad-ids.html #gone-copy', 'bad-ids.html #gone-label',
+    'bad-ids.html #gone-control', 'bad-ids.html #gone-hint', 'bad-ids.html #gone-field',
+    `bad-github.md ${github}/blob/main/gone.md`, `bad-github.md ${github}/tree/main/gone-folder`,
+    `bad-github.md ${github}/blob/main/deep`, `bad-github.md ${github}/tree/main/ok.css`,
     'bad.css gone-import.css', 'bad.css gone-url.svg',
     'bad.html #gone-id', 'bad.html ../../gone-outside', 'bad.html /deep/', 'bad.html /deep/page#gone-far-id',
     'bad.html /gone-src', 'bad.html gone-href', 'bad.html https://design.wrld.ai/gone-meta',
@@ -95,6 +120,13 @@ test('build fails when a published file has a dead reference', (t) => {
   mkdirSync(join(fake, 'deploy'));
   writeFileSync(join(fake, 'deploy/index.html'), '<a href="/missing.css">x</a>');
   assert.throws(() => site.build(fake), /index\.html.*\/missing\.css/);
+  writeFileSync(join(fake, 'deploy/index.html'), '');
+  assert.deepEqual(site.build(fake).files, ['README.md', 'colors_and_type.css', 'index.html']);
+  // Published folders carry only the kinds of file a site needs.
+  mkdirSync(join(fake, 'assets/drafts'));
+  writeFileSync(join(fake, 'assets/drafts/board.psd'), '');
+  assert.throws(() => site.build(fake), /assets\/drafts\/board\.psd/);
+  rmSync(join(fake, 'assets/drafts'), { recursive: true });
   rmSync(join(fake, 'tokens'), { recursive: true });
   assert.throws(() => site.build(fake), /tokens/);
 });
@@ -175,6 +207,13 @@ test('spacing and radius values match the tokens', () => {
     const [, number, unit] = css.match(new RegExp(`--${name}: ([\\d.]+)(rem|px)?;`));
     assert.equal(Number(px), Number(number) * (unit === 'rem' ? 16 : 1), name);
   }
+});
+
+test('token section says what the snippet links', () => {
+  const part = section('tokens');
+  const linked = [...textOf(part.match(/<code id="snippet">[\s\S]*?<\/code>/)[0]).matchAll(/href="[^"]*\/([\w.]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(linked, ['colors_and_type.css', 'components.css']);
+  assert.match(textOf(part.match(/<h2[\s\S]*?<\/h2>/)[0]), /two stylesheets/i);
 });
 
 test('fonts are called provisional where they are named', () => {
@@ -271,13 +310,18 @@ test('llms.txt lists absolute URLs on this site', () => {
 
 function runSiteJs({ storage, prefersLight = false }) {
   const documentElement = { dataset: { theme: 'dark' } };
+  const themeColor = { content: 'untouched' };
   const context = createContext({
-    document: { documentElement, addEventListener() {} },
+    document: {
+      documentElement,
+      addEventListener() {},
+      querySelector: (selector) => (selector === 'meta[name="theme-color"]' ? themeColor : null),
+    },
     localStorage: storage,
     matchMedia: (query) => ({ matches: query.includes('light') && prefersLight }),
   });
   runInContext(read('site.js'), context);
-  return { context, documentElement };
+  return { context, documentElement, themeColor };
 }
 const blocked = {
   getItem() { throw new Error('blocked'); },
@@ -309,6 +353,20 @@ test('first theme: the saved choice, then the system setting, then dark', () => 
   assert.equal(themeOf({ storage: memory(saved) }), 'dark');
 });
 
+// The stylesheets may still be loading, so the color cannot be read from the page.
+test('browser color follows the theme at once, without waiting for the CSS', () => {
+  for (const prefersLight of [false, true]) {
+    const { context, documentElement, themeColor } = runSiteJs({ storage: blocked, prefersLight });
+    assert.equal(themeColor.content, hex('surface-0', documentElement.dataset.theme));
+    context.toggleTheme();
+    assert.equal(themeColor.content, hex('surface-0', documentElement.dataset.theme));
+  }
+  assert.doesNotMatch(read('site.js'), /getComputedStyle/);
+  for (const page of [html, notFound]) {
+    assert.ok(page.indexOf('name="theme-color"') < page.indexOf('src="/site.js"'), 'meta comes before the script');
+  }
+});
+
 test('the theme script runs before anything is painted', () => {
   for (const page of [html, notFound]) {
     const script = page.indexOf('<script src="/site.js"></script>');
@@ -329,38 +387,69 @@ function parseHeaders(text) {
   }
   return rules;
 }
-/** What Cloudflare sends for a path: every matching rule applies, and repeats pile up. */
-function headersFor(path) {
+const PREVIEW_HOST = 'https://1a2b3c4d-wrldaidesign.example.workers.dev';
+/**
+ * What Cloudflare sends for a path: every matching rule applies, and repeats
+ * pile up. Rules that name a host only match there.
+ */
+function headersFor(path, host = ORIGIN) {
   const sent = {};
-  for (const rule of headers.filter((r) => r.path.startsWith('/'))) {
-    const pattern = rule.path.split('*').map((s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*');
-    if (!new RegExp(`^${pattern}$`).test(path)) continue;
+  for (const rule of headers) {
+    const pattern = rule.path
+      .replace(/^https:\/\//, 'https:__')
+      .split(/(\*|:[a-z]+)/i)
+      .map((part) => (part === '*' ? '.*' : /^:[a-z]+$/i.test(part) ? '[^/.]+' : part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')))
+      .join('')
+      .replace('https:__', 'https://');
+    const target = rule.path.startsWith('/') ? path : host + path;
+    if (!new RegExp(`^${pattern}$`).test(target)) continue;
     for (const name of rule.unset) delete sent[name];
     for (const [name, value] of rule.set) (sent[name] ??= []).push(value);
   }
   return sent;
 }
+/** The address that answers for a file: pages are served without .html. */
+const addressOf = (file) => `/${file}`.replace(/(index)?\.html$/, '');
+const MISSING = [
+  '/missing', '/missing.md', '/assets/missing.svg', '/assets/missing.md', '/tokens/missing.json',
+  '/fonts/missing.ttf', '/components/missing.css', '/components/Missing/README.md', '/components/Missing/preview',
+];
 
-test('no published path gets the same header twice', () => {
-  const paths = ['/', '/nothing-here', ...files.map((file) => `/${file}`)];
-  const doubled = paths.flatMap((path) =>
-    Object.entries(headersFor(path)).filter(([, values]) => values.length > 1).map(([name]) => `${path} ${name}`));
+test('no address gets the same header twice, on the site or on a preview host', () => {
+  const doubled = [ORIGIN, PREVIEW_HOST].flatMap((host) =>
+    [...MISSING, ...files.map(addressOf)].flatMap((path) =>
+      Object.entries(headersFor(path, host)).filter(([, values]) => values.length > 1)
+        .map(([name]) => `${host}${path} ${name}`)));
   assert.deepEqual(doubled, []);
+  for (const path of ['/', '/components/Button/preview', '/tokens/tokens.css']) {
+    assert.deepEqual(headersFor(path, PREVIEW_HOST)['x-robots-tag'], ['noindex'], path);
+  }
+  assert.equal(headersFor('/')['x-robots-tag'], undefined);
 });
 
 test('cross-origin access, caching and content types', () => {
   const one = (path, name) => headersFor(path)[name]?.[0];
   for (const file of files.filter((name) => /^(tokens|assets|fonts|components)\/|^colors_and_type\.css$/.test(name))) {
-    assert.equal(one(`/${file}`, 'access-control-allow-origin'), '*', file);
+    assert.equal(one(addressOf(file), 'access-control-allow-origin'), '*', file);
   }
   assert.equal(one('/', 'access-control-allow-origin'), undefined);
   for (const file of files.filter((name) => name.endsWith('.ttf'))) {
     assert.equal(one(`/${file}`, 'cache-control'), 'public, max-age=31536000, immutable', file);
   }
-  // A year-long cache on a 404 would outlive the file being added.
-  assert.equal(one('/fonts/Missing.ttf', 'cache-control'), undefined);
   for (const file of files.filter((name) => name.endsWith('.md'))) {
     assert.equal(one(`/${file}`, 'content-type'), 'text/markdown; charset=utf-8', file);
+  }
+});
+
+// Header rules also apply to the 404 page, which answers for all of these.
+test('a missing file is an HTML page that is soon asked for again', () => {
+  for (const path of MISSING) {
+    const sent = headersFor(path);
+    assert.equal(sent['content-type'], undefined, path);
+    assert.match(sent['content-security-policy'][0], /script-src 'self'/, path);
+    const cache = sent['cache-control']?.[0] ?? 'max-age=0';
+    assert.ok(Number(cache.match(/max-age=(\d+)/)[1]) <= 3600, `${path}: ${cache}`);
+    assert.doesNotMatch(cache, /stale-while-revalidate|immutable/, path);
   }
 });
 
@@ -375,6 +464,6 @@ test('security headers', () => {
   assert.match(policy, /frame-ancestors 'self'(;|$)/);
   assert.doesNotMatch(policy, /unsafe|https?:|\*/);
   for (const file of files) {
-    assert.match(headersFor(`/${file}`)['content-security-policy'][0], /default-src 'none'.*frame-ancestors 'self'/, file);
+    assert.match(headersFor(addressOf(file))['content-security-policy'][0], /default-src 'none'.*frame-ancestors 'self'/, file);
   }
 });

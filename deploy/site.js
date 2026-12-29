@@ -2,6 +2,9 @@
 // Loaded in <head> without defer, so the theme is set before the first paint.
 
 const THEME_KEY = 'wrld-ai-theme';
+// The surface-0 token of each theme. Not read from the page, because the
+// stylesheets may still be loading.
+const BROWSER_COLORS = { dark: '#0F0F0F', light: '#FFFFFF' };
 const root = document.documentElement;
 
 // Storage can be blocked. The theme then lasts until the page is closed.
@@ -27,12 +30,17 @@ function firstTheme() {
   return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
+function showTheme(theme) {
+  root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = BROWSER_COLORS[theme];
+}
+
 function toggleTheme() {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  showTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   saveTheme(root.dataset.theme);
 }
 
-root.dataset.theme = firstTheme();
+showTheme(firstTheme());
 
 document.addEventListener('DOMContentLoaded', () => {
   setUpThemeToggle();
@@ -43,15 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function setUpThemeToggle() {
   const button = document.querySelector('[data-theme-toggle]');
-  const browserColor = document.querySelector('meta[name="theme-color"]');
-  const show = () => {
-    button?.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
-    browserColor.content = getComputedStyle(document.body).backgroundColor;
-  };
-  show();
+  const showState = () => button?.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+  showState();
   button?.addEventListener('click', () => {
     toggleTheme();
-    show();
+    showState();
   });
 }
 
@@ -82,11 +86,16 @@ function setUpCopyButtons() {
 }
 
 // The phone menu is a native popover: opening, Escape and outside taps need no
-// script. A link to a section on the same page has to close it.
+// script. It also has to close when a link leads to a section it covers, and
+// when keyboard focus moves on to something behind it.
 function setUpMenu() {
   const menu = document.getElementById('menu');
+  const close = () => menu.matches(':popover-open') && menu.hidePopover();
   menu?.addEventListener('click', (event) => {
-    if (event.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+    if (event.target.closest('a')) close();
+  });
+  document.addEventListener('focusin', (event) => {
+    if (menu && !event.target.closest('#menu, [popovertarget="menu"]')) close();
   });
 }
 

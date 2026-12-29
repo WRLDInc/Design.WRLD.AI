@@ -26,7 +26,7 @@ Descriptor: WRLD.AI - Managed AI Service Provider
 
 ## Tokens and stylesheets
 
-- [tokens.json](https://design.wrld.ai/tokens/tokens.json): every value with a usage note, for both themes.
+- [tokens.json](https://design.wrld.ai/tokens/tokens.json): every value for both themes, with a usage note on each token.
 - [tokens.css](https://design.wrld.ai/tokens/tokens.css): the same values as CSS variables.
 - [colors_and_type.css](https://design.wrld.ai/colors_and_type.css): tokens, fonts and base element styles. Load this first.
 - [components.css](https://design.wrld.ai/components/components.css): the component classes. Load it second.
