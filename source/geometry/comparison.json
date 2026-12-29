@@ -1,8 +1,7 @@
 {
-  "thresholdPx": 1.0,
   "panels": {
     "primary": {
-      "geometry": "master",
+      "geometry": "own",
       "maxNodeDeviationPx": 0.764,
       "rmsNodeDeviationPx": 0.474,
       "spokeWidth": 4.829,
@@ -10,7 +9,7 @@
       "masterPlacement": {"boardOrigin": {"x": 86.2661, "y": 265.7668}, "boardScale": 3.008079}
     },
     "onecolor-white-v": {
-      "geometry": "master",
+      "geometry": "own",
       "maxNodeDeviationPx": 0.245,
       "rmsNodeDeviationPx": 0.14,
       "spokeWidth": 6.663,
@@ -26,7 +25,7 @@
       "masterPlacement": {"boardOrigin": {"x": 51.016, "y": 487.3391}, "boardScale": 8.536469}
     },
     "lockup-v": {
-      "geometry": "master",
+      "geometry": "own",
       "maxNodeDeviationPx": 0.379,
       "rmsNodeDeviationPx": 0.227,
       "spokeWidth": 6.065,
@@ -34,7 +33,7 @@
       "masterPlacement": {"boardOrigin": {"x": 125.3539, "y": 586.7307}, "boardScale": 5.676303}
     },
     "lockup-h-gradient": {
-      "geometry": "master",
+      "geometry": "own",
       "maxNodeDeviationPx": 0.225,
       "rmsNodeDeviationPx": 0.144,
       "spokeWidth": 5.803,
@@ -50,7 +49,7 @@
       "masterPlacement": {"boardOrigin": {"x": 727.7282, "y": 274.6003}, "boardScale": 7.789717}
     },
     "onecolor-black-h": {
-      "geometry": "own",
+      "geometry": "master",
       "maxNodeDeviationPx": 1.411,
       "rmsNodeDeviationPx": 0.685,
       "spokeWidth": 6.246,
@@ -74,7 +73,7 @@
       "masterPlacement": {"boardOrigin": {"x": 727.6432, "y": 639.1128}, "boardScale": 7.78661}
     },
     "app-icon": {
-      "geometry": "master",
+      "geometry": "own",
       "maxNodeDeviationPx": 0.267,
       "rmsNodeDeviationPx": 0.161,
       "spokeWidth": 5.583,

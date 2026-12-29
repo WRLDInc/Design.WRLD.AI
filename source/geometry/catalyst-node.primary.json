@@ -2,7 +2,7 @@
   "panel": "primary",
   "viewBox": 512,
   "center": {"x": 256.0, "y": 256.0},
-  "core": {"r": 28.891, "ringWidth": 11.979, "color": "mark-core", "ringColor": "mark-core-ring"},
+  "core": {"r": 28.891, "ringWidth": 6.935, "color": "mark-core", "ringColor": "mark-core-ring"},
   "coreGap": 43.761,
   "spokeWidth": 4.823,
   "nodes": [

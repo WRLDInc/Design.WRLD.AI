@@ -34,7 +34,6 @@ OUT = ROOT / 'source' / 'geometry'
 
 VIEWBOX = 512
 MARGIN = 8
-THRESHOLD_PX = 1.0  # panels at most this far from the master use the master
 UP = 8  # upscale for detection, masks and previews
 SUB = 8  # subsamples per board pixel when rendering a model disc
 LUMA = np.array([0.299, 0.587, 0.114])
@@ -266,6 +265,8 @@ def find_core_gap(signal, core, spokes):
         above = np.nonzero(ridge[low:] > (ridge[low] + full) / 2)[0]
         if len(above):
             starts.append(radii[low + above[0]])
+    if not starts:
+        raise ValueError('no spoke rises out of the gap around the core')
     return float(np.median(starts))
 
 
@@ -285,26 +286,114 @@ def disc_interior(rgb, disc, fraction=0.6):
     return rgb[np.hypot(xx - disc[0], yy - disc[1]) <= disc[2] * fraction]
 
 
+def sample_circle(rgb, centre, radius, angles):
+    mx = (centre[0] + radius * np.cos(angles)).astype(np.float32)[None]
+    my = (centre[1] + radius * np.sin(angles)).astype(np.float32)[None]
+    # Cubic, because linear sampling dulls the rim, which is only about 2 px wide.
+    return cv2.remap(rgb.astype(np.float32), mx, my, cv2.INTER_CUBIC)[0]
+
+
+CIRCLE = np.arange(180) * 2 * np.pi / 180
+
+
 def core_profile(rgb, core):
     """Median color on circles from the core centre out to just inside its edge."""
-    angles = np.arange(64) * 2 * np.pi / 64
+    return [(round(float(f), 2), np.median(sample_circle(rgb, core, f * core[2], CIRCLE), axis=0))
+            for f in np.arange(0, 0.91, 0.1)]
+
+
+def find_rim(rgb, core):
+    """Width and color of the bright rim at the core's edge.
+
+    Inside the rim the core shades from its centre color down to a luma minimum. The rim
+    runs from that minimum to the fitted outer edge, and its color is its brightest point.
+    """
+    radii = np.arange(0.5 * core[2], 1.1 * core[2], 0.25)
+    colors = np.array([np.median(sample_circle(rgb, core, r, CIRCLE), axis=0) for r in radii])
+    luma = colors @ LUMA
+    outer = radii > 0.75 * core[2]
+    peak = np.argmax(np.where(outer, luma, -np.inf))
+    inner = np.argmin(luma[:peak + 1])
+    if not 0 < inner < peak:
+        raise ValueError('the core has no rim')
+    return core[2] - radii[inner], colors[peak]
+
+
+def spoke_colors(rgb, core, nodes, names, starts, gap, width):
+    """Full-strength spoke color per node class.
+
+    A spoke is under two pixels wide and JPG chroma is half resolution, so no pixel shows
+    its true color. Blur moves light but keeps the total: the color summed across the
+    spoke, less the ground beside it, divided by the fitted width, is the paint.
+    """
+    reach, side = 4.0, 1.5  # px summed on each side of the spoke, then px of ground
+    # Start where neighbouring spokes, 17 degrees apart at the least, are out of the way.
+    first = (reach + 2) / np.sin(np.radians(17)) - gap
+    yy, xx = np.mgrid[0:rgb.shape[0], 0:rgb.shape[1]]
+    found = {}
+    for node, name, start in zip(nodes, names, starts):
+        dx, dy = np.subtract(node[:2], start)
+        length = np.hypot(dx, dy)
+        along = ((xx - start[0]) * dx + (yy - start[1]) * dy) / length
+        across = np.abs((yy - start[1]) * dx - (xx - start[0]) * dy) / length
+        last = length - node[2] - 3
+        if last - first < 8:
+            continue
+        beside = (along > first) & (along < last)
+        ground = rgb[beside & (across > reach) & (across < reach + side)].mean(0)
+        extra = (rgb[beside & (across < reach)].mean(0) - ground) * 2 * reach
+        found.setdefault(name, []).append((ground + extra / width, last - first))
+    return {name: np.average([c for c, _ in rows_], axis=0, weights=[w for _, w in rows_])
+            for name, rows_ in found.items()}
+
+
+def describe_glow(samples, ground, units):
+    """Glow entry from (distance from the edge in px, color) samples, nearest first.
+
+    color is the board as sampled closest to the edge. Every falloff stop is
+    [distance in 512-units, opacity, paint]: paint at that opacity over ground gives the
+    board's color back, so the stops can be drawn as a radial gradient. Hue drifts outwards.
+    """
     stops = []
-    for fraction in np.arange(0, 0.91, 0.1):
-        r = fraction * core[2]
-        mx = (core[0] + r * np.cos(angles)).astype(np.float32)[None]
-        my = (core[1] + r * np.sin(angles)).astype(np.float32)[None]
-        ring = cv2.remap(rgb.astype(np.float32), mx, my, cv2.INTER_LINEAR)[0]
-        stops.append((round(float(fraction), 2), np.median(ring, axis=0)))
-    return stops
+    for distance, color in samples:
+        extra = np.maximum(color - ground, 0)
+        opacity = float(np.max(extra / (255 - ground)))
+        paint = to_hex(ground + extra / opacity) if opacity > 0.004 else stops[-1][2]
+        stops.append([round(distance * units, 2), round(opacity, 3), paint])
+    distances, opacities = [s[0] for s in stops], np.minimum.accumulate([s[1] for s in stops])
+    half = np.interp(-opacities[0] / 2, -opacities, distances)
+    return {'color': to_hex(samples[0][1]), 'paint': stops[0][2], 'opacity': stops[0][1],
+            'halfRadius': round(float(half), 2), 'ground': to_hex(ground), 'falloff': stops}
 
 
-def ring_width(core, profile):
-    """Edge inwards to where the color is halfway between the ring and the centre."""
-    centre, ring = profile[0][1], profile[-1][1]
-    toward_ring = [np.dot(c - centre, ring - centre) / np.dot(ring - centre, ring - centre)
-                   for _, c in profile]
-    halfway = np.interp(0.5, np.maximum.accumulate(toward_ring), [f for f, _ in profile])
-    return core[2] * (1 - halfway)
+def sample_glows(rgb, core, nodes, gap, units):
+    """The glow around the core, and the fainter one around the nodes.
+
+    Sampling starts where the shape's own blurred edge (core) or the dark fringe that
+    sharpening left around it (nodes) has ended: 1 px and 2.5 px outside the edge.
+    Between the spokes the board never gets back to its bare ground, so the core's glow is
+    measured above the level it settles at there (its "ground").
+    """
+    yy, xx = np.mgrid[0:rgb.shape[0], 0:rgb.shape[1]]
+    reach = max(np.hypot(n[0] - core[0], n[1] - core[1]) + n[2] for n in nodes)
+    ground = np.median(rgb[np.hypot(xx - core[0], yy - core[1]) > 1.25 * reach], axis=0)
+    bearing = np.array([np.arctan2(n[1] - core[1], n[0] - core[0]) for n in nodes])
+    turn = lambda a, b: np.abs((a - b + np.pi) % (2 * np.pi) - np.pi)
+
+    around_core = []
+    for d in (1, 1.5, 2, 2.5, 3, 4, 6, 8, 10, 12, 15, 20):
+        r = core[2] + d
+        clear = r * turn(CIRCLE[:, None], bearing[None]).min(1) > 3  # px from any spoke
+        angles = CIRCLE if r < gap - 1.5 else CIRCLE[clear]
+        around_core.append((d, np.median(sample_circle(rgb, core, r, angles), axis=0)))
+
+    around_nodes = []
+    for d in (2.5, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12):
+        ring = [sample_circle(rgb, n, n[2] + d, CIRCLE[turn(CIRCLE, b) < 1.5])  # facing away
+                for n, b in zip(nodes, bearing) if np.hypot(n[0] - core[0], n[1] - core[1]) > 0.8 * reach]
+        around_nodes.append((d, np.mean(np.concatenate(ring), axis=0)))
+    return (describe_glow(around_core, around_core[-1][1], units),
+            describe_glow(around_nodes, ground, units))
 
 
 # --- one panel --------------------------------------------------------------
@@ -334,10 +423,13 @@ def trace(rgb_board, panels, panel_id):
         names = [hue_class(c) if in_color else panel['mode'] for c in node_rgb]
     colors = {name: to_hex(np.median([c for c, n in zip(node_rgb, names) if n == name], axis=0))
               for name in panel['expectedColors']}
+    starts = [(core[0] + gap * s.ux - o * s.uy, core[1] + gap * s.uy + o * s.ux)
+              for s, o in zip(spokes, offsets)]
     profile = core_profile(rgb, core)
-    has_ring = 'mark-core-ring' in panel.get('coreColors', [])
-    if has_ring:
-        colors['core'], colors['core-ring'] = to_hex(profile[0][1]), to_hex(profile[-1][1])
+    ring = 0.0
+    if 'mark-core-ring' in panel.get('coreColors', []):
+        ring, ring_rgb = find_rim(rgb, core)
+        colors['core'], colors['core-ring'] = to_hex(profile[0][1]), to_hex(ring_rgb)
     else:
         colors['core'] = to_hex(np.median(disc_interior(rgb, core, 0.7), axis=0))
     if in_color:
@@ -345,13 +437,17 @@ def trace(rgb_board, panels, panel_id):
     elif panel['wordmark']:
         colors['wordmark'] = wordmark_color(rgb, panel)
     colors['ground'] = to_hex(np.median(rgb[ok], axis=0))
+    if 'spokeColors' in panel:
+        found = spoke_colors(rgb, core, nodes, names, starts, gap, width)
+        for node_name, spoke_name in zip(panel['expectedColors'], panel['spokeColors']):
+            colors[spoke_name] = to_hex(found[node_name])
+    if 'glow' in panel:
+        units = normalize(np.array([n[:3] for n in nodes]), core[:2])
+        colors.update(zip(panel['glow'], sample_glows(rgb, core, nodes, gap, units)))
 
     return {
         'core': core, 'nodes': nodes, 'names': names, 'gap': gap, 'width': width,
-        'starts': [(core[0] + gap * s.ux - o * s.uy, core[1] + gap * s.uy + o * s.ux)
-                   for s, o in zip(spokes, offsets)],
-        'ring': ring_width(core, profile) if has_ring else 0.0,
-        'colors': colors,
+        'starts': starts, 'ring': ring, 'colors': colors,
     }
 
 
@@ -433,7 +529,7 @@ def average_large(geometries, sources):
     return {'panel': 'master', 'sources': sources, **g}
 
 
-def compare(master, g):
+def compare(master, g, assigned):
     """How far one panel sits from the master, in that panel's own board pixels."""
     to_board = lambda xy: np.array([g['boardOrigin']['x'], g['boardOrigin']['y']]) + xy / g['boardScale']
     with_core = lambda q: np.vstack([rows(q, 'x', 'y'), [[VIEWBOX / 2, VIEWBOX / 2]]])
@@ -441,7 +537,7 @@ def compare(master, g):
     scale, origin = round(1 / k, 6), np.round(shift, 4)
     off = np.hypot(*(to_board(rows(g, 'x', 'y')) - origin - rows(master, 'x', 'y') / scale).T)
     return {
-        'geometry': 'master' if round(off.max(), 3) <= THRESHOLD_PX else 'own',
+        'geometry': assigned,  # chosen in panels.json, not derived from the deviation
         'maxNodeDeviationPx': round(float(off.max()), 3),
         'rmsNodeDeviationPx': round(float(np.sqrt((off ** 2).mean())), 3),
         # Weights in master units. Line weight does not scale with the mark on the board.
@@ -460,6 +556,7 @@ def summarize_colors(panel_colors):
             'mark-blue': primary['mark-blue'], 'mark-cyan': primary['mark-cyan'],
             'mark-core': primary['core'], 'mark-core-ring': primary['core-ring'],
             'mark-core-flat': flat['core'],
+            'mark-spoke-blue': primary['mark-spoke-blue'], 'mark-spoke-cyan': primary['mark-spoke-cyan'],
             'white': panel_colors['onecolor-white-v']['wordmark'],
             'black': panel_colors['onecolor-black-h']['wordmark'],
             'darkgrey': panel_colors['mono-darkgrey']['wordmark'],
@@ -538,8 +635,8 @@ def main():
     if args.all:
         master = average_large(geometries, [k for k, p in panels.items() if p['large']])
         write_json('catalyst-node.master.json', master)
-        compared = {k: compare(master, g) for k, g in geometries.items()}
-        write_json('comparison.json', {'thresholdPx': THRESHOLD_PX, 'panels': compared})
+        compared = {k: compare(master, g, panels[k]['geometry']) for k, g in geometries.items()}
+        write_json('comparison.json', {'panels': compared})
         write_json('colors.json', summarize_colors(colors))
         for panel_id, c in compared.items():
             print(f'{panel_id}: max {c["maxNodeDeviationPx"]} px from master -> {c["geometry"]}')

@@ -7,9 +7,12 @@
     "mode": "color",
     "ground": "dark",
     "large": true,
+    "geometry": "own",
     "expectedNodes": 16,
     "expectedColors": ["mark-blue", "mark-cyan"],
-    "coreColors": ["mark-core", "mark-core-ring"]
+    "coreColors": ["mark-core", "mark-core-ring"],
+    "spokeColors": ["mark-spoke-blue", "mark-spoke-cyan"],
+    "glow": ["mark-glow", "mark-glow-node"]
   },
   "onecolor-white-v": {
     "mark": "catalyst-node",
@@ -19,6 +22,7 @@
     "mode": "white",
     "ground": "dark",
     "large": true,
+    "geometry": "own",
     "expectedNodes": 16,
     "expectedColors": ["white"]
   },
@@ -30,6 +34,7 @@
     "mode": "color",
     "ground": "dark",
     "large": false,
+    "geometry": "master",
     "expectedNodes": 16,
     "expectedColors": ["mark-blue", "mark-cyan"],
     "coreColors": ["mark-core-flat"],
@@ -43,6 +48,7 @@
     "mode": "color",
     "ground": "dark",
     "large": false,
+    "geometry": "own",
     "expectedNodes": 16,
     "expectedColors": ["mark-blue", "mark-cyan"],
     "coreColors": ["mark-core-flat"]
@@ -55,6 +61,7 @@
     "mode": "color",
     "ground": "dark",
     "large": true,
+    "geometry": "own",
     "expectedNodes": 16,
     "expectedColors": ["mark-blue", "mark-cyan"],
     "coreColors": ["mark-core-flat"]
@@ -67,6 +74,7 @@
     "mode": "white",
     "ground": "dark",
     "large": false,
+    "geometry": "master",
     "expectedNodes": 16,
     "expectedColors": ["white"]
   },
@@ -78,6 +86,7 @@
     "mode": "black",
     "ground": "light",
     "large": false,
+    "geometry": "master",
     "expectedNodes": 16,
     "expectedColors": ["black"]
   },
@@ -89,6 +98,7 @@
     "mode": "darkgrey",
     "ground": "dark",
     "large": false,
+    "geometry": "master",
     "expectedNodes": 16,
     "expectedColors": ["darkgrey"]
   },
@@ -100,6 +110,7 @@
     "mode": "lightgrey",
     "ground": "dark",
     "large": false,
+    "geometry": "master",
     "expectedNodes": 16,
     "expectedColors": ["lightgrey"]
   },
@@ -111,6 +122,7 @@
     "mode": "color",
     "ground": "dark",
     "large": true,
+    "geometry": "own",
     "expectedNodes": 16,
     "expectedColors": ["mark-blue", "mark-cyan"],
     "coreColors": ["mark-core-flat"]
