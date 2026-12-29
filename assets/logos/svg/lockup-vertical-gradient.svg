@@ -1,27 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837.43 700.69" role="img">
-<title>WRLD AI</title>
+<title>WRLD.AI</title>
 <defs>
 <radialGradient id="lockup-vertical-gradient--core" gradientUnits="userSpaceOnUse" cx="419.74" cy="242.58" r="30.55"><stop offset="0" stop-color="#8997F9"/><stop offset="0.3" stop-color="#828EFD"/><stop offset="0.4" stop-color="#7884F9"/><stop offset="0.5" stop-color="#6F79F2"/><stop offset="0.6" stop-color="#666CEA"/><stop offset="0.7" stop-color="#6062DD"/><stop offset="0.8" stop-color="#6867D8"/></radialGradient>
 <linearGradient id="lockup-vertical-gradient--wordmark" gradientUnits="userSpaceOnUse" x1="8" y1="539.42" x2="829.43" y2="539.42"><stop offset="0" stop-color="#117CE4"/><stop offset="0.25" stop-color="#1B94E9"/><stop offset="0.56" stop-color="#2AB1E6"/><stop offset="0.7" stop-color="#29BBE5"/><stop offset="0.77" stop-color="#37C9E4"/><stop offset="1" stop-color="#43CDE5"/></linearGradient>
 </defs>
-<g stroke-width="5.8">
-<line data-role="spoke" x1="431.08" y1="201.72" x2="458.32" y2="109.66" stroke="#44C9CE"/>
-<line data-role="spoke" x1="444.83" y1="208.36" x2="556.48" y2="68.15" stroke="#44C9CE"/>
-<line data-role="spoke" x1="455.68" y1="220.06" x2="535.85" y2="173.47" stroke="#267ED8"/>
-<line data-role="spoke" x1="460.84" y1="232.08" x2="640.91" y2="193.2" stroke="#267ED8"/>
-<line data-role="spoke" x1="461.73" y1="248.59" x2="552.53" y2="265.77" stroke="#267ED8"/>
-<line data-role="spoke" x1="457.39" y1="262.12" x2="625.3" y2="342.93" stroke="#44C9CE"/>
-<line data-role="spoke" x1="447.13" y1="274.94" x2="511.5" y2="349.85" stroke="#44C9CE"/>
-<line data-role="spoke" x1="430.78" y1="283.52" x2="476.66" y2="460.46" stroke="#267ED8"/>
-<line data-role="spoke" x1="407.67" y1="283.23" x2="379.95" y2="376.88" stroke="#44C9CE"/>
-<line data-role="spoke" x1="393.42" y1="275.82" x2="283.96" y2="416.09" stroke="#44C9CE"/>
-<line data-role="spoke" x1="382.63" y1="263.16" x2="303.36" y2="313.19" stroke="#267ED8"/>
-<line data-role="spoke" x1="378.37" y1="251.87" x2="199.41" y2="292.26" stroke="#267ED8"/>
-<line data-role="spoke" x1="377.73" y1="236.75" x2="287.03" y2="220.86" stroke="#267ED8"/>
-<line data-role="spoke" x1="382.49" y1="222.19" x2="212.36" y2="143.46" stroke="#44C9CE"/>
-<line data-role="spoke" x1="393.26" y1="209.41" x2="328.14" y2="137.05" stroke="#44C9CE"/>
-<line data-role="spoke" x1="408.12" y1="201.79" x2="362.29" y2="26.57" stroke="#267ED8"/>
-</g>
+<path data-role="spoke" fill="#44C9CE" d="M428.3 200.89 L455.54 108.84 L461.1 110.48 L433.86 202.54 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M442.56 206.56 L554.21 66.35 L558.74 69.96 L447.1 210.17 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M454.23 217.56 L534.39 170.96 L537.3 175.98 L457.14 222.57 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M460.23 229.24 L640.3 190.37 L641.52 196.04 L461.45 234.91 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M462.27 245.74 L553.06 262.92 L551.99 268.62 L461.19 251.44 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M458.64 259.5 L626.56 340.31 L624.05 345.54 L456.13 264.73 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M449.33 273.05 L513.7 347.96 L509.3 351.74 L444.93 276.83 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M433.59 282.79 L479.47 459.73 L473.85 461.19 L427.97 284.24 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M410.46 284.05 L382.73 377.7 L377.17 376.05 L404.89 282.4 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M395.71 277.6 L286.25 417.88 L281.67 414.31 L391.13 274.03 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M384.18 265.61 L304.91 315.65 L301.81 310.74 L381.09 260.71 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M379.01 254.7 L200.05 295.09 L198.77 289.43 L377.73 249.04 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M377.23 239.6 L286.53 223.71 L287.53 218 L378.23 233.89 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M381.27 224.82 L211.15 146.09 L213.58 140.83 L383.71 219.56 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M391.1 211.35 L325.98 138.99 L330.3 135.11 L395.42 207.47 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M405.31 202.52 L359.48 27.3 L365.09 25.84 L410.92 201.06 Z"/>
 <circle data-role="node" cx="458.32" cy="109.66" r="18.17" fill="#3ACEE8"/>
 <circle data-role="node" cx="556.48" cy="68.15" r="18.29" fill="#3ACEE8"/>
 <circle data-role="node" cx="535.85" cy="173.47" r="18.06" fill="#1D7BE4"/>

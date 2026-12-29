@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568.93 554.21" role="img">
-<title>WRLD AI</title>
+<title>WRLD.AI</title>
 <defs>
 <radialGradient id="catalyst-node-color--wide-glow" gradientUnits="userSpaceOnUse" cx="283.54" cy="276.07" r="192.26"><stop offset="0.25" stop-color="#4775FF" stop-opacity="0.079"/><stop offset="0.31" stop-color="#4775FF" stop-opacity="0.088"/><stop offset="0.38" stop-color="#4775FF" stop-opacity="0.088"/><stop offset="0.44" stop-color="#4775FF" stop-opacity="0.083"/><stop offset="0.5" stop-color="#4775FF" stop-opacity="0.067"/><stop offset="0.56" stop-color="#4775FF" stop-opacity="0.038"/><stop offset="0.62" stop-color="#4775FF" stop-opacity="0.026"/><stop offset="0.69" stop-color="#4775FF" stop-opacity="0.025"/><stop offset="0.75" stop-color="#4775FF" stop-opacity="0.022"/><stop offset="0.81" stop-color="#4775FF" stop-opacity="0.017"/><stop offset="0.88" stop-color="#4775FF" stop-opacity="0.011"/><stop offset="0.94" stop-color="#4775FF" stop-opacity="0.008"/><stop offset="1" stop-color="#4775FF" stop-opacity="0.004"/></radialGradient>
 <radialGradient id="catalyst-node-color--node-glow-1" gradientUnits="userSpaceOnUse" cx="323.29" cy="144.73" r="53.77"><stop offset="0.47" stop-color="#5A8BFF" stop-opacity="0.112"/><stop offset="0.5" stop-color="#5A8BFF" stop-opacity="0.099"/><stop offset="0.55" stop-color="#5A8BFF" stop-opacity="0.084"/><stop offset="0.61" stop-color="#5A8BFF" stop-opacity="0.073"/><stop offset="0.66" stop-color="#5A8BFF" stop-opacity="0.059"/><stop offset="0.72" stop-color="#5A8BFF" stop-opacity="0.044"/><stop offset="0.78" stop-color="#5A8BFF" stop-opacity="0.032"/><stop offset="0.83" stop-color="#5A8BFF" stop-opacity="0.022"/><stop offset="0.89" stop-color="#5A8BFF" stop-opacity="0.014"/><stop offset="0.94" stop-color="#5A8BFF" stop-opacity="0.009"/><stop offset="1" stop-color="#5A8BFF" stop-opacity="0.004"/></radialGradient>
@@ -39,24 +39,22 @@
 <circle data-role="glow" cx="191.4" cy="171.28" r="53.92" fill="url(#catalyst-node-color--node-glow-15)"/>
 <circle data-role="glow" cx="225.46" cy="62.3" r="54.3" fill="url(#catalyst-node-color--node-glow-16)"/>
 <circle data-role="glow" cx="283.54" cy="276.07" r="88.97" fill="url(#catalyst-node-color--core-glow)"/>
-<g stroke-width="4.82">
-<line data-role="spoke" x1="296.12" y1="234.16" x2="323.29" y2="144.73" stroke="#44C9CE"/>
-<line data-role="spoke" x1="311.44" y1="242.34" x2="421.06" y2="105.11" stroke="#44C9CE"/>
-<line data-role="spoke" x1="321.21" y1="253.79" x2="401.35" y2="208.02" stroke="#267ED8"/>
-<line data-role="spoke" x1="326.38" y1="267.12" x2="506.9" y2="226.85" stroke="#267ED8"/>
-<line data-role="spoke" x1="326.61" y1="283.86" x2="417.98" y2="298.84" stroke="#267ED8"/>
-<line data-role="spoke" x1="322.64" y1="295.76" x2="491.2" y2="374.89" stroke="#44C9CE"/>
-<line data-role="spoke" x1="312.25" y1="309.1" x2="377.27" y2="382.8" stroke="#44C9CE"/>
-<line data-role="spoke" x1="295.58" y1="318.15" x2="342.93" y2="492.18" stroke="#267ED8"/>
-<line data-role="spoke" x1="272.61" y1="318.47" x2="244.17" y2="408.53" stroke="#44C9CE"/>
-<line data-role="spoke" x1="256.24" y1="310.27" x2="146.87" y2="447.96" stroke="#44C9CE"/>
-<line data-role="spoke" x1="245.83" y1="298.28" x2="166.39" y2="345.75" stroke="#267ED8"/>
-<line data-role="spoke" x1="240.93" y1="286.02" x2="61.98" y2="325.35" stroke="#267ED8"/>
-<line data-role="spoke" x1="240.14" y1="270.38" x2="151.4" y2="255.08" stroke="#267ED8"/>
-<line data-role="spoke" x1="244.76" y1="255.72" x2="75.73" y2="178.09" stroke="#44C9CE"/>
-<line data-role="spoke" x1="255.43" y1="242.52" x2="191.4" y2="171.28" stroke="#44C9CE"/>
-<line data-role="spoke" x1="271.16" y1="234.09" x2="225.46" y2="62.3" stroke="#267ED8"/>
-</g>
+<path data-role="spoke" fill="#44C9CE" d="M293.81 233.46 L320.98 144.03 L325.6 145.43 L298.43 234.86 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M309.55 240.84 L419.18 103.6 L422.95 106.62 L313.32 243.85 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M320.01 251.7 L400.15 205.93 L402.54 210.11 L322.41 255.88 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M325.86 264.77 L506.38 224.5 L507.43 229.2 L326.91 269.48 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M327 281.48 L418.37 296.46 L417.59 301.22 L326.22 286.23 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M323.66 293.58 L492.22 372.71 L490.17 377.07 L321.61 297.94 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M314.06 307.5 L379.08 381.21 L375.46 384.4 L310.45 310.69 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M297.91 317.51 L345.26 491.54 L340.61 492.81 L293.26 318.78 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M274.91 319.2 L246.47 409.26 L241.87 407.81 L270.31 317.75 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M258.13 311.77 L148.76 449.46 L144.98 446.46 L254.35 308.77 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M247.07 300.35 L167.63 347.82 L165.15 343.69 L244.6 296.21 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M241.44 288.37 L62.5 327.7 L61.47 322.99 L240.41 283.66 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M239.73 272.76 L150.99 257.46 L151.81 252.71 L240.55 268 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M243.75 257.91 L74.72 180.29 L76.74 175.9 L245.77 253.53 Z"/>
+<path data-role="spoke" fill="#44C9CE" d="M253.63 244.13 L189.61 172.89 L193.2 169.67 L257.22 240.91 Z"/>
+<path data-role="spoke" fill="#267ED8" d="M268.83 234.71 L223.13 62.92 L227.79 61.68 L273.49 233.47 Z"/>
 <circle data-role="node" cx="323.29" cy="144.73" r="17.72" fill="#3ACEE8"/>
 <circle data-role="node" cx="421.06" cy="105.11" r="17.79" fill="#3ACEE8"/>
 <circle data-role="node" cx="401.35" cy="208.02" r="17.66" fill="#1D7BE4"/>

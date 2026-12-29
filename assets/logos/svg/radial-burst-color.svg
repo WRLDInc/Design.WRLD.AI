@@ -1,29 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501.11 509.88" role="img">
-<title>WRLD AI</title>
+<title>WRLD.AI</title>
 <defs>
 <radialGradient id="radial-burst-color--spoke-blue" gradientUnits="userSpaceOnUse" cx="251.24" cy="253.88" r="186.28"><stop offset="0.48" stop-color="#2398CD"/><stop offset="1" stop-color="#1D99E1"/></radialGradient>
 <radialGradient id="radial-burst-color--spoke-cyan" gradientUnits="userSpaceOnUse" cx="251.24" cy="253.88" r="186.28"><stop offset="0.48" stop-color="#34AFD4"/><stop offset="1" stop-color="#2BC2E3"/></radialGradient>
 <radialGradient id="radial-burst-color--spoke-violet" gradientUnits="userSpaceOnUse" cx="251.24" cy="253.88" r="186.28"><stop offset="0.48" stop-color="#6371E2"/><stop offset="1" stop-color="#7065E6"/></radialGradient>
 <linearGradient id="radial-burst-color--ring" gradientUnits="userSpaceOnUse" x1="207.77" y1="218.07" x2="294.72" y2="289.7"><stop offset="0" stop-color="#4D63D5"/><stop offset="1" stop-color="#5A64E6"/></linearGradient>
 </defs>
-<g stroke-width="16.71" stroke-linecap="round">
-<line data-role="spoke" x1="251.42" y1="162.28" x2="251.42" y2="67.1" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="283.35" y1="170.98" x2="323.23" y2="80.74" stroke="url(#radial-burst-color--spoke-cyan)"/>
-<line data-role="spoke" x1="315.61" y1="188.3" x2="381.78" y2="122.13" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="335.34" y1="219.23" x2="421.23" y2="181.48" stroke="url(#radial-burst-color--spoke-violet)"/>
-<line data-role="spoke" x1="339.76" y1="254.07" x2="434.46" y2="254.07" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="332.84" y1="289.09" x2="421.22" y2="325.7" stroke="url(#radial-burst-color--spoke-cyan)"/>
-<line data-role="spoke" x1="314.66" y1="318.73" x2="381.29" y2="385.36" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="283.55" y1="336.61" x2="322.51" y2="430.66" stroke="url(#radial-burst-color--spoke-violet)"/>
-<line data-role="spoke" x1="249.71" y1="343.51" x2="249.71" y2="440.59" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="215.32" y1="336.52" x2="178.05" y2="426.5" stroke="url(#radial-burst-color--spoke-cyan)"/>
-<line data-role="spoke" x1="186.84" y1="318.52" x2="117.37" y2="387.99" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="167.08" y1="289.35" x2="81.08" y2="324.97" stroke="url(#radial-burst-color--spoke-violet)"/>
-<line data-role="spoke" x1="161.63" y1="254.03" x2="65.66" y2="254.03" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="168.85" y1="220.22" x2="79.68" y2="181.88" stroke="url(#radial-burst-color--spoke-cyan)"/>
-<line data-role="spoke" x1="186.61" y1="190.19" x2="121.38" y2="123.04" stroke="url(#radial-burst-color--spoke-blue)"/>
-<line data-role="spoke" x1="215.72" y1="171.01" x2="179.39" y2="79.39" stroke="url(#radial-burst-color--spoke-violet)"/>
-</g>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M243.07 162.28 L243.07 67.1 A8.36 8.36 0 0 1 251.42 58.75 A8.36 8.36 0 0 1 259.78 67.1 L259.78 162.28 A8.36 8.36 0 0 1 251.42 170.64 A8.36 8.36 0 0 1 243.07 162.28 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-cyan)" d="M275.71 167.61 L315.59 77.37 A8.36 8.36 0 0 1 326.61 73.1 A8.36 8.36 0 0 1 330.88 84.12 L291 174.36 A8.36 8.36 0 0 1 279.98 178.63 A8.36 8.36 0 0 1 275.71 167.61 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M309.7 182.39 L375.87 116.23 A8.36 8.36 0 0 1 387.69 116.23 A8.36 8.36 0 0 1 387.69 128.04 L321.52 194.21 A8.36 8.36 0 0 1 309.7 194.21 A8.36 8.36 0 0 1 309.7 182.39 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-violet)" d="M331.98 211.58 L417.87 173.83 A8.36 8.36 0 0 1 428.88 178.12 A8.36 8.36 0 0 1 424.59 189.13 L338.7 226.87 A8.36 8.36 0 0 1 327.69 222.59 A8.36 8.36 0 0 1 331.98 211.58 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M339.76 245.72 L434.46 245.72 A8.36 8.36 0 0 1 442.82 254.07 A8.36 8.36 0 0 1 434.46 262.43 L339.76 262.43 A8.36 8.36 0 0 1 331.41 254.07 A8.36 8.36 0 0 1 339.76 245.72 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-cyan)" d="M336.04 281.37 L424.42 317.98 A8.36 8.36 0 0 1 428.94 328.89 A8.36 8.36 0 0 1 418.03 333.42 L329.65 296.81 A8.36 8.36 0 0 1 325.13 285.89 A8.36 8.36 0 0 1 336.04 281.37 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M320.57 312.82 L387.2 379.45 A8.36 8.36 0 0 1 387.2 391.27 A8.36 8.36 0 0 1 375.39 391.27 L308.75 324.63 A8.36 8.36 0 0 1 308.75 312.82 A8.36 8.36 0 0 1 320.57 312.82 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-violet)" d="M291.27 333.41 L330.23 427.46 A8.36 8.36 0 0 1 325.7 438.38 A8.36 8.36 0 0 1 314.79 433.86 L275.83 339.81 A8.36 8.36 0 0 1 280.35 328.89 A8.36 8.36 0 0 1 291.27 333.41 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M258.06 343.51 L258.06 440.59 A8.36 8.36 0 0 1 249.71 448.94 A8.36 8.36 0 0 1 241.35 440.59 L241.35 343.51 A8.36 8.36 0 0 1 249.71 335.15 A8.36 8.36 0 0 1 258.06 343.51 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-cyan)" d="M223.04 339.72 L185.77 429.7 A8.36 8.36 0 0 1 174.86 434.22 A8.36 8.36 0 0 1 170.33 423.3 L207.6 333.32 A8.36 8.36 0 0 1 218.52 328.8 A8.36 8.36 0 0 1 223.04 339.72 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M192.74 324.43 L123.28 393.89 A8.36 8.36 0 0 1 111.46 393.89 A8.36 8.36 0 0 1 111.46 382.08 L180.93 312.61 A8.36 8.36 0 0 1 192.74 312.61 A8.36 8.36 0 0 1 192.74 324.43 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-violet)" d="M170.28 297.07 L84.28 332.69 A8.36 8.36 0 0 1 73.36 328.17 A8.36 8.36 0 0 1 77.88 317.25 L163.88 281.63 A8.36 8.36 0 0 1 174.8 286.15 A8.36 8.36 0 0 1 170.28 297.07 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M161.63 262.38 L65.66 262.38 A8.36 8.36 0 0 1 57.31 254.03 A8.36 8.36 0 0 1 65.66 245.67 L161.63 245.67 A8.36 8.36 0 0 1 169.99 254.03 A8.36 8.36 0 0 1 161.63 262.38 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-cyan)" d="M165.55 227.89 L76.38 189.56 A8.36 8.36 0 0 1 72 178.58 A8.36 8.36 0 0 1 82.98 174.21 L172.15 212.54 A8.36 8.36 0 0 1 176.52 223.52 A8.36 8.36 0 0 1 165.55 227.89 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-blue)" d="M180.61 196.01 L115.39 128.86 A8.36 8.36 0 0 1 115.56 117.05 A8.36 8.36 0 0 1 127.37 117.22 L192.6 184.37 A8.36 8.36 0 0 1 192.43 196.19 A8.36 8.36 0 0 1 180.61 196.01 Z"/>
+<path data-role="spoke" fill="url(#radial-burst-color--spoke-violet)" d="M207.96 174.09 L171.62 82.47 A8.36 8.36 0 0 1 176.31 71.63 A8.36 8.36 0 0 1 187.16 76.31 L223.49 167.93 A8.36 8.36 0 0 1 218.81 178.77 A8.36 8.36 0 0 1 207.96 174.09 Z"/>
 <rect data-role="node" x="232.81" y="8" width="34.74" height="34.74" rx="7.52" fill="#95DD6C"/>
 <circle data-role="node" cx="337.54" cy="44.84" r="17.23" fill="#33C0D5"/>
 <rect data-role="node" x="392.95" y="76.53" width="34.74" height="34.74" rx="7.52" fill="#95DD6C" transform="rotate(45 410.32 93.9)"/>
@@ -40,5 +38,5 @@
 <circle data-role="node" cx="42.92" cy="166.93" r="17.23" fill="#33C0D5"/>
 <rect data-role="node" x="74.2" y="75.84" width="34.74" height="34.74" rx="7.52" fill="#95DD6C" transform="rotate(45 91.57 93.22)"/>
 <circle data-role="node" cx="163.54" cy="44.16" r="17.23" fill="#7B67E1"/>
-<circle data-role="ring" cx="251.24" cy="253.88" r="48.26" fill="none" stroke="url(#radial-burst-color--ring)" stroke-width="16.11"/>
+<path data-role="ring" fill="url(#radial-burst-color--ring)" d="M307.56 253.88 A56.32 56.32 0 0 1 251.24 310.2 A56.32 56.32 0 0 1 194.93 253.88 A56.32 56.32 0 0 1 251.24 197.57 A56.32 56.32 0 0 1 307.56 253.88 Z M291.45 253.88 A40.21 40.21 0 0 0 251.24 213.68 A40.21 40.21 0 0 0 211.04 253.88 A40.21 40.21 0 0 0 251.24 294.09 A40.21 40.21 0 0 0 291.45 253.88 Z"/>
 </svg>

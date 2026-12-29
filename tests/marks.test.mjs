@@ -23,6 +23,40 @@ function elements(source, role) {
   }));
 }
 
+const hex = (token) => {
+  assert.ok(tokens.has(token), `no token ${token}`);
+  return tokens.get(token).value;
+};
+const fills = (source, role) => elements(source, role).map((e) => e.fill);
+
+/** Corner points of path data, control points included. Arcs count by their end points. */
+const points = (d) => [...d.replace(/A[\d.]+ [\d.]+ 0 [01] [01]/g, 'L').matchAll(/(-?[\d.]+) (-?[\d.]+)/g)]
+  .map(([, x, y]) => [Number(x), Number(y)]);
+
+/** [offset, color] of every stop in the gradient a fill refers to. */
+function stops(source, fill) {
+  const id = fill.match(/^url\(#(.+)\)$/)?.[1];
+  assert.ok(id, `${fill} is not a gradient`);
+  const body = source.match(new RegExp(`id="${id}"[^>]*>(.*?)</(?:linear|radial)Gradient>`, 's'))[1];
+  return [...body.matchAll(/offset="([^"]+)" stop-color="([^"]+)"/g)].map(([, offset, color]) => [Number(offset), color]);
+}
+const colorsOf = (source, fill) => stops(source, fill).map(([, color]) => color);
+
+/** Token names a panel's color mark is painted with: its own solved ones, or the primary's. */
+function markPaints(panel) {
+  const own = json('source/geometry/paints.json').panels[panel];
+  if (own) return own;
+  assert.equal(panel, 'primary', `${panel} has no paints`);
+  return {
+    'mark-blue': 'mark-blue', 'mark-cyan': 'mark-cyan',
+    'mark-spoke-blue': 'mark-spoke-blue', 'mark-spoke-cyan': 'mark-spoke-cyan',
+    core: [
+      [0, 'mark-core'], [0.3, 'mark-core-30'], [0.4, 'mark-core-40'], [0.5, 'mark-core-50'],
+      [0.6, 'mark-core-60'], [0.7, 'mark-core-70'], [0.8, 'mark-core-80'], [0.9, 'mark-core-ring'],
+    ],
+  };
+}
+
 test('the logo folder holds exactly the planned files', () => {
   const found = readdirSync(new URL('../assets/logos/svg/', import.meta.url)).sort();
   assert.deepEqual(found, FILES.map((name) => `${name}.svg`).sort());
@@ -32,10 +66,10 @@ for (const name of FILES) {
   test(`${name}: self-contained, titled and painted in tokens only`, () => {
     const source = svg(name);
     assert.match(source, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 [\d.]+ [\d.]+" role="img">/);
-    assert.match(source, /<title>WRLD AI<\/title>/);
+    assert.match(source, /<title>WRLD\.AI<\/title>/);
     assert.doesNotMatch(source, /<(image|script|style|foreignObject|text)\b|href=|NaN|undefined|Infinity/);
     const hexes = new Set([...tokens.values()].map((t) => t.value).filter((v) => typeof v === 'string'));
-    const paints = [...source.matchAll(/(?:fill|stroke|stop-color|flood-color)="([^"]+)"/g)].map((m) => m[1]);
+    const paints = [...source.matchAll(/(?:fill|stop-color|flood-color)="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(paints.length > 0);
     for (const paint of paints) {
       if (paint === 'none' || paint.startsWith('url(#')) continue;
@@ -65,12 +99,14 @@ test('one-color files use one color', () => {
   for (const name of FILES) {
     const token = paints[name.split('-').at(-1)];
     if (!token) continue;
-    const used = new Set([...svg(name).matchAll(/(?:fill|stroke)="(#[^"]+)"/g)].map((m) => m[1]));
+    const used = new Set([...svg(name).matchAll(/fill="(#[^"]+)"/g)].map((m) => m[1]));
     assert.deepEqual([...used], [tokens.get(token).value], name);
   }
 });
 
 const catalysts = FILES.filter((name) => /^(catalyst|lockup|app)/.test(name));
+const placements = json('source/geometry/placements.json');
+
 for (const name of catalysts) {
   test(`${name}: 16 nodes on 16 spokes around one core`, () => {
     const nodes = elements(svg(name), 'node');
@@ -79,19 +115,57 @@ for (const name of catalysts) {
     assert.deepEqual([nodes.length, spokes.length, cores.length], [16, 16, 1]);
     const [core] = cores;
     nodes.forEach((node, i) => {
-      assert.deepEqual([spokes[i].x2, spokes[i].y2], [node.cx, node.cy], `spoke ${i} ends on its node`);
-      const start = Math.hypot(spokes[i].x1 - core.cx, spokes[i].y1 - core.cy);
-      assert.ok(start > Number(core.r), `spoke ${i} leaves the gap around the core open`);
+      // A spoke is a four-cornered bar: two corners at its start, two at the centre of its node.
+      const [a, b, c, d, ...rest] = points(spokes[i].d);
+      assert.equal(rest.length, 0);
+      const middle = ([p, q]) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      const end = middle([b, c]);
+      assert.ok(Math.hypot(end[0] - node.cx, end[1] - node.cy) < 0.02, `spoke ${i} ends on its node`);
+      const start = middle([a, d]);
+      assert.ok(Math.hypot(start[0] - core.cx, start[1] - core.cy) > Number(core.r), `spoke ${i} leaves the core's gap open`);
     });
   });
 }
 
-test('color marks paint the nodes in the traced sequence', () => {
-  const { nodes } = json('source/geometry/catalyst-node.primary.json');
-  const expected = nodes.map((n) => tokens.get(n.color).value);
-  for (const name of catalysts.filter((n) => /color|gradient|app-icon/.test(n))) {
-    assert.deepEqual(elements(svg(name), 'node').map((n) => n.fill), expected, name);
+for (const name of catalysts.filter((n) => /color|gradient|app-icon/.test(n))) {
+  test(`${name}: nodes, spokes and core wear their panel's paints`, () => {
+    const source = svg(name);
+    const { nodes } = json('source/geometry/catalyst-node.primary.json');
+    const paints = markPaints(placements[name].panel);
+    assert.deepEqual(fills(source, 'node'), nodes.map((n) => hex(paints[n.color])));
+    assert.deepEqual(fills(source, 'spoke'), nodes.map((n) => hex(paints[n.color.replace('mark-', 'mark-spoke-')])));
+    const [core] = elements(source, 'core');
+    assert.deepEqual(stops(source, core.fill), paints.core.map(([offset, token]) => [offset, hex(token)]));
+  });
+}
+
+test('letters wear the paints of their panel', () => {
+  const horizontal = svg('lockup-horizontal-color');
+  assert.deepEqual(
+    fills(horizontal, 'letter'),
+    ['wrld', 'wrld', 'wrld', 'wrld', 'a', 'i'].map((letters) => hex(`wordmark-h-${letters}`)),
+  );
+  const { panels } = json('source/geometry/wordmark.json');
+  for (const [name, panel, token] of [
+    ['lockup-vertical-color', 'lockup-v', 'wordmark-v'],
+    ['lockup-vertical-gradient', 'lockup-h-gradient', 'wordmark-gradient'],
+    ['wordmark-gradient', 'lockup-h-gradient', 'wordmark-gradient'],
+  ]) {
+    const [fill, ...others] = new Set(fills(svg(name), 'letter'));
+    assert.equal(others.length, 0, `${name}: one gradient runs through all letters`);
+    const expected = panels[panel].stops.map(([offset], i) => [Number(offset.toFixed(2)), hex(`${token}-${i + 1}`)]);
+    assert.deepEqual(stops(svg(name), fill), expected, name);
   }
+});
+
+test('the primary mark glows in its measured paints', () => {
+  const source = svg('catalyst-node-color');
+  const glows = elements(source, 'glow').map((g) => new Set(colorsOf(source, g.fill)));
+  assert.equal(glows.length, 18);
+  const near = ['mark-glow', 'mark-glow-2', 'mark-glow-3', 'mark-glow-4', 'mark-glow-5', 'mark-glow-6'];
+  assert.deepEqual([...glows[0]], [hex('mark-glow-wide')]);
+  for (const glow of glows.slice(1, 17)) assert.deepEqual([...glow], [hex('mark-glow-node')]);
+  assert.deepEqual([...glows[17]], near.map(hex));
 });
 
 for (const [name, panel] of [
@@ -99,21 +173,79 @@ for (const [name, panel] of [
   ['radial-burst-color', 'avatar'], ['social-avatar', 'avatar'],
 ]) {
   test(`${name}: spokes and alternating terminals as traced`, () => {
+    const source = svg(name);
     const g = json(`source/geometry/radial-burst.${panel}.json`);
-    const spokes = elements(svg(name), 'spoke');
-    const nodes = elements(svg(name), 'node');
+    const spokes = elements(source, 'spoke');
+    const nodes = elements(source, 'node');
+    const [ring] = elements(source, 'ring');
     assert.equal(spokes.length, 16);
-    assert.equal(elements(svg(name), 'ring').length, 1);
     assert.deepEqual(nodes.map((n) => n.tag), g.nodes.map((n) => (n.shape === 'square' ? 'rect' : 'circle')));
     nodes.forEach((n, i) => assert.equal(n.tag, i % 2 ? 'circle' : 'rect', `terminal ${i}`));
-    if (panel === 'avatar') {
-      const cycle = ['blue', 'cyan', 'blue', 'violet'];
-      spokes.forEach((s, i) => assert.equal(s.stroke, `url(#${name}--spoke-${cycle[i % 4]})`, `spoke ${i}`));
-      const terminals = ['lime', 'cyan', 'lime', 'violet'];
-      nodes.forEach((n, i) => assert.equal(n.fill, tokens.get(`burst-${terminals[i % 4]}`).value, `terminal ${i}`));
+    if (panel === 'favicon') return; // one color, checked above
+    const cycle = ['blue', 'cyan', 'blue', 'violet'];
+    spokes.forEach((s, i) => assert.deepEqual(
+      colorsOf(source, s.fill),
+      ['inner', 'outer'].map((end) => hex(`burst-spoke-${cycle[i % 4]}-${end}`)), `spoke ${i}`,
+    ));
+    const terminals = ['lime', 'cyan', 'lime', 'violet'];
+    nodes.forEach((n, i) => assert.equal(n.fill, hex(`burst-${terminals[i % 4]}`), `terminal ${i}`));
+    assert.deepEqual(colorsOf(source, ring.fill), [hex('burst-ring-start'), hex('burst-ring-end')]);
+  });
+}
+
+test('tiles and the avatar disc wear their own paints', () => {
+  assert.deepEqual(fills(svg('favicon'), 'tile'), [hex('favicon-tile')]);
+  assert.deepEqual(fills(svg('favicon'), 'border'), [hex('favicon-tile-border')]);
+  const icon = svg('app-icon');
+  assert.deepEqual(colorsOf(icon, fills(icon, 'tile')[0]), [1, 2, 3, 4, 5].map((i) => hex(`mark-tile-${i}`)));
+  assert.deepEqual(colorsOf(icon, fills(icon, 'border')[0]), [hex('mark-tile-border-start'), hex('mark-tile-border-end')]);
+  assert.deepEqual(fills(icon, 'glow'), [hex('mark-tile-glow')]);
+  const avatar = svg('social-avatar');
+  assert.deepEqual(colorsOf(avatar, fills(avatar, 'disc')[0]), [hex('mark-disc-start'), hex('mark-disc-end')]);
+  assert.deepEqual([...new Set(colorsOf(avatar, fills(avatar, 'glow')[0]))], [hex('mark-disc-haze')]);
+});
+
+/** Box of one drawn element, a blurred one with the reach of its glow. */
+function bounds(e, blur) {
+  const n = (key) => Number(e[key]);
+  if (e.tag === 'circle') return [n('cx') - n('r'), n('cy') - n('r'), n('cx') + n('r'), n('cy') + n('r')];
+  if (e.tag === 'path') {
+    const [xs, ys] = [0, 1].map((axis) => points(e.d).map((p) => p[axis]));
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  const reach = e.filter ? 2.5 * blur : 0; // past 2.5 sigma a glow is below 1 percent
+  // A square turned by 45 degrees reaches out by its diagonal, less its rounded corner.
+  const grow = e.transform ? (Math.SQRT2 - 1) * (n('width') / 2 - n('rx')) : 0;
+  return [n('x') - reach - grow, n('y') - reach - grow, n('x') + n('width') + reach + grow, n('y') + n('height') + reach + grow];
+}
+
+for (const name of FILES) {
+  test(`${name}: all artwork and glow lies inside the viewBox, with a margin`, () => {
+    const source = svg(name);
+    const [, width, height] = source.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
+    const blur = Number(source.match(/stdDeviation="([\d.]+)"/)?.[1]);
+    const roles = new Set([...source.matchAll(/data-role="(\w+)"/g)].map((m) => m[1]));
+    const boxes = [...roles].flatMap((role) => elements(source, role)).map((e) => bounds(e, blur));
+    const drawn = source.match(/<(?:circle|rect|path|line|polygon|ellipse)\b/g).length;
+    assert.equal(boxes.length, drawn, 'every shape has a role');
+    const edges = [0, 1].map((i) => Math.min(...boxes.map((b) => b[i])));
+    edges.push(width - Math.max(...boxes.map((b) => b[2])), height - Math.max(...boxes.map((b) => b[3])));
+    for (const edge of edges) {
+      assert.ok(edge > 7.5, `only ${edge} clear at one side`);
+      assert.ok(edge < (blur ? 30 : 8.5), `${edge} clear at one side is not tight`);
     }
   });
 }
+
+test('shapes are filled, never stroked', () => {
+  // Live strokes change weight when a logo is scaled in Illustrator or Figma.
+  for (const name of FILES) assert.doesNotMatch(svg(name), /stroke/, name);
+});
+
+test('a missing glow sample is named', async () => {
+  const { glowStops } = await import('../scripts/render_marks.mjs');
+  assert.throws(() => glowStops('mark-glow', [[4.2, 'mark-glow']], 10), /mark-glow.*4\.2/);
+});
 
 test('wordmarks carry six letters and never a font', () => {
   for (const name of FILES.filter((n) => /^(wordmark|lockup)/.test(n))) {
@@ -126,10 +258,12 @@ test('artwork tokens are the sampled board colors', () => {
   const { colors, panels: sampled } = json('source/geometry/colors.json');
   const { panels } = json('source/geometry/wordmark.json');
   const tiles = json('source/geometry/tiles.json');
-  const { white, black, darkgrey, lightgrey, ...marks } = colors;
+  // mark-core-flat is a plain median; the flat cores are drawn from paints.json instead.
+  const { white, black, darkgrey, lightgrey, 'mark-core-flat': _, ...marks } = colors;
   assert.ok(white && black, 'sampled, but drawn as pure white and black');
   const expected = {
     ...marks,
+    ...json('source/geometry/paints.json').colors,
     'mark-black': black, 'mono-darkgrey': darkgrey, 'mono-lightgrey': lightgrey,
     ...json('source/geometry/radial-burst.avatar.json').colors,
     ...tiles['app-icon'].colors, ...tiles.favicon.colors,
@@ -139,9 +273,7 @@ test('artwork tokens are the sampled board colors', () => {
   };
   // Core shading at a share of the radius, and glow paints from the edge outwards.
   const core = new Map(sampled.primary.coreProfile);
-  const flat = new Map(sampled['lockup-h-gradient'].coreProfile);
   for (const f of [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]) expected[`mark-core-${f * 100}`] = core.get(f);
-  for (const f of [0, 0.3, 0.4, 0.6, 0.7, 0.8]) expected[`mark-core-flat-${f * 100}`] = flat.get(f);
   sampled.primary['mark-glow'].falloff.filter(([d]) => [3, 6.01, 9.01, 12.02, 18.02, 24.03].includes(d))
     .forEach(([, , hex], i) => { expected[i ? `mark-glow-${i + 1}` : 'mark-glow'] = hex; });
   expected['mark-glow-node'] = sampled.primary['mark-glow-node'].paint;

@@ -3,6 +3,8 @@
 // All coordinates start out in the 512-space of a panel's mark (see scripts/trace/trace_mark.py):
 // a lockup is its mark at 512-space size with the wordmark placed as measured on the board.
 // A file's viewBox is the bounding box of its artwork, glow included, plus MARGIN on each side.
+// Everything is a filled shape: live strokes change weight when a logo is scaled in Illustrator
+// or Figma.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -15,6 +17,7 @@ const comparison = geometry('comparison').panels;
 const samples = geometry('colors').panels.primary;
 const wordmark = geometry('wordmark');
 const tiles = geometry('tiles');
+const solvedPaints = geometry('paints').panels;
 
 const MARGIN = 8;
 const WORDMARK_HEIGHT = 256; // cap height of the standalone wordmark files
@@ -27,15 +30,16 @@ const ONE_COLOR = {
   lightgrey: { token: 'mono-lightgrey', mark: 'mono-lightgrey', lockup: 'mono-lightgrey' },
 };
 
-// Core shading, as [share of the core radius, token]. Only the primary mark has the bright rim.
-const CORE_GLOWING = [
-  [0, 'mark-core'], [0.3, 'mark-core-30'], [0.4, 'mark-core-40'], [0.5, 'mark-core-50'],
-  [0.6, 'mark-core-60'], [0.7, 'mark-core-70'], [0.8, 'mark-core-80'], [0.9, 'mark-core-ring'],
-];
-const CORE_FLAT = [
-  [0, 'mark-core-flat-0'], [0.3, 'mark-core-flat-30'], [0.4, 'mark-core-flat-40'], [0.5, 'mark-core-flat'],
-  [0.6, 'mark-core-flat-60'], [0.7, 'mark-core-flat-70'], [0.8, 'mark-core-flat-80'],
-];
+// Tokens of the primary mark. core is its shading, as [share of the core radius, token].
+// The other color panels have their own in paints.json.
+const PRIMARY_PAINTS = {
+  'mark-blue': 'mark-blue', 'mark-cyan': 'mark-cyan',
+  'mark-spoke-blue': 'mark-spoke-blue', 'mark-spoke-cyan': 'mark-spoke-cyan',
+  core: [
+    [0, 'mark-core'], [0.3, 'mark-core-30'], [0.4, 'mark-core-40'], [0.5, 'mark-core-50'],
+    [0.6, 'mark-core-60'], [0.7, 'mark-core-70'], [0.8, 'mark-core-80'], [0.9, 'mark-core-ring'],
+  ],
+};
 // Glow paints from the shape's edge outwards, as [distance in 512-space, token].
 const CORE_GLOW = [
   [3, 'mark-glow'], [6.01, 'mark-glow-2'], [9.01, 'mark-glow-3'], [12.02, 'mark-glow-4'],
@@ -57,7 +61,32 @@ function paint(token) {
 const n2 = (value) => String(Number(value.toFixed(2)) + 0); // + 0 turns -0 into 0
 const attributes = (all) => Object.entries(all).map(([key, v]) => ` ${key}="${typeof v === 'number' ? n2(v) : v}"`).join('');
 const element = (tag, role, rest) => `<${tag}${role ? ` data-role="${role}"` : ''}${attributes(rest)}/>`;
-const group = (rest, children) => `<g${attributes(rest)}>\n${children.join('\n')}\n</g>`;
+
+const at = (x, y) => `${n2(x)} ${n2(y)}`;
+// Curves are quarter circles: rounded end points can shift the centre of a half circle visibly.
+const quarter = (r, sweep, x, y) => `A${n2(r)} ${n2(r)} 0 0 ${sweep} ${at(x, y)}`;
+
+/** A straight line as a filled bar, with square ends or, for capped lines, round ones. */
+function bar(d, line, width, round) {
+  const [x1, y1, x2, y2] = [d.x(line.x1), d.y(line.y1), d.x(line.x2), d.y(line.y2)];
+  const r = width / 2;
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const [ux, uy] = [((x2 - x1) / length) * r, ((y2 - y1) / length) * r]; // half the width, along the line
+  const end = (x, y, side) => (round
+    ? `${quarter(r, 1, x + side * ux, y + side * uy)} ${quarter(r, 1, x - side * uy, y + side * ux)}`
+    : `L${at(x - side * uy, y + side * ux)}`);
+  return `M${at(x1 + uy, y1 - ux)} L${at(x2 + uy, y2 - ux)} ${end(x2, y2, 1)} L${at(x1 - uy, y1 + ux)} ${round ? `${end(x1, y1, -1)} ` : ''}Z`;
+}
+
+/** A ring as two circles drawn in opposite directions, so any fill rule leaves it open. */
+function ringPath(x, y, outer, inner) {
+  const circle = (r, sweep) => {
+    const side = sweep ? 1 : -1;
+    const corners = [[x, y + side * r], [x - r, y], [x, y - side * r], [x + r, y]];
+    return `M${at(x + r, y)} ${corners.map((corner) => quarter(r, sweep, ...corner)).join(' ')} Z`;
+  };
+  return `${circle(outer, 1)} ${circle(inner, 0)}`;
+}
 
 /** Collects one file: its artwork, its gradients and the box they fill, in shifted coordinates. */
 class Drawing {
@@ -95,7 +124,7 @@ class Drawing {
     const size = `0 0 ${n2(this.box[2] - this.box[0])} ${n2(this.box[3] - this.box[1])}`;
     return [
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${size}" role="img">`,
-      '<title>WRLD AI</title>',
+      '<title>WRLD.AI</title>',
       ...(this.defs.length ? [`<defs>\n${this.defs.join('\n')}\n</defs>`] : []),
       ...this.body,
       '</svg>\n',
@@ -119,7 +148,7 @@ function catalyst(panel) {
   if (comparison[panel].geometry === 'own') return own;
   const { spokeWidth, coreRadius, masterPlacement } = comparison[panel];
   const master = geometry('catalyst-node.master');
-  return { ...master, spokeWidth, core: { ...master.core, r: coreRadius }, ...masterPlacement };
+  return { ...master, panel, spokeWidth, core: { ...master.core, r: coreRadius }, ...masterPlacement };
 }
 
 const glowReach = (falloff) => falloff.at(-1)[0];
@@ -130,33 +159,40 @@ const catalystBox = (g, glow) => (glow
   )
   : around(g.nodes));
 
-function drawGlow(d, id, name, paints, { x, y, r }) {
+/** Gradient stops of a glow around a shape of radius r, with the opacities measured in colors.json. */
+export function glowStops(name, paints, r) {
   const { falloff } = samples[name];
-  const reach = r + glowReach(falloff);
-  const stops = paints.map(([distance, token]) => {
-    const [, opacity] = falloff.find(([at]) => at === distance);
-    return [(r + distance) / reach, token, opacity];
+  return paints.map(([distance, token]) => {
+    const sample = falloff.find(([at]) => at === distance);
+    if (!sample) throw new Error(`colors.json has no ${name} sample at distance ${distance}`);
+    return [(r + distance) / (r + glowReach(falloff)), token, sample[1]];
   });
-  return element('circle', 'glow', { cx: d.x(x), cy: d.y(y), r: reach, fill: d.radial(id, x, y, reach, stops) });
+}
+
+function drawGlow(d, id, name, paints, { x, y, r }) {
+  const reach = r + glowReach(samples[name].falloff);
+  return element('circle', 'glow', {
+    cx: d.x(x), cy: d.y(y), r: reach, fill: d.radial(id, x, y, reach, glowStops(name, paints, r)),
+  });
 }
 
 function drawCatalyst(d, g, { mode, glow }) {
-  const inColor = mode === 'color';
-  const flat = inColor ? null : oneColor(mode);
+  const flat = mode === 'color' ? null : oneColor(mode);
+  const paints = solvedPaints[g.panel] ?? PRIMARY_PAINTS;
   if (glow) {
     d.body.push(drawGlow(d, 'wide-glow', 'mark-glow-wide', WIDE_GLOW, { ...g.center, r: g.core.r }));
     d.body.push(...g.nodes.map((n, i) => drawGlow(d, `node-glow-${i + 1}`, 'mark-glow-node', NODE_GLOW, n)));
     d.body.push(drawGlow(d, 'core-glow', 'mark-glow', CORE_GLOW, { ...g.center, r: g.core.r }));
   }
-  d.body.push(group({ 'stroke-width': g.spokeWidth }, g.nodes.map((n) => element('line', 'spoke', {
-    x1: d.x(n.x1), y1: d.y(n.y1), x2: d.x(n.x), y2: d.y(n.y),
-    stroke: flat ?? paint(n.color.replace('mark-', 'mark-spoke-')),
-  }))));
+  d.body.push(...g.nodes.map((n) => element('path', 'spoke', {
+    fill: flat ?? paint(paints[n.color.replace('mark-', 'mark-spoke-')]),
+    d: bar(d, { x1: n.x1, y1: n.y1, x2: n.x, y2: n.y }, g.spokeWidth),
+  })));
   d.body.push(...g.nodes.map((n) => element('circle', 'node', {
-    cx: d.x(n.x), cy: d.y(n.y), r: n.r, fill: flat ?? paint(n.color),
+    cx: d.x(n.x), cy: d.y(n.y), r: n.r, fill: flat ?? paint(paints[n.color]),
   })));
   const { x, y } = g.center;
-  const fill = flat ?? d.radial('core', x, y, g.core.r, glow ? CORE_GLOWING : CORE_FLAT);
+  const fill = flat ?? d.radial('core', x, y, g.core.r, paints.core);
   d.body.push(element('circle', 'core', { cx: d.x(x), cy: d.y(y), r: g.core.r, fill }));
 }
 
@@ -250,9 +286,9 @@ function drawBurst(d, g) {
     ringPaint = paint(g.ring.color);
     spokePaint = paint;
   }
-  d.body.push(group({ 'stroke-width': g.spokeWidth, 'stroke-linecap': g.spokeCap }, g.spokes.map((s) => element('line', 'spoke', {
-    x1: d.x(s.x1), y1: d.y(s.y1), x2: d.x(s.x2), y2: d.y(s.y2), stroke: spokePaint(s.color),
-  }))));
+  d.body.push(...g.spokes.map((s) => element('path', 'spoke', {
+    fill: spokePaint(s.color), d: bar(d, s, g.spokeWidth, g.spokeCap === 'round'),
+  })));
   d.body.push(...g.nodes.map((n) => {
     const [cx, cy] = [d.x(n.x), d.y(n.y)];
     if (n.shape === 'circle') return element('circle', 'node', { cx, cy, r: n.r, fill: paint(n.color) });
@@ -262,9 +298,7 @@ function drawBurst(d, g) {
       ...(turn ? { transform: `rotate(${turn} ${n2(cx)} ${n2(cy)})` } : {}),
     });
   }));
-  d.body.push(element('circle', 'ring', {
-    cx: d.x(x), cy: d.y(y), r: g.ring.r, fill: 'none', stroke: ringPaint, 'stroke-width': g.ring.width,
-  }));
+  d.body.push(element('path', 'ring', { fill: ringPaint, d: ringPath(d.x(x), d.y(y), outer, outer - g.ring.width) }));
 }
 
 function burstDrawing(name, panel) {
@@ -290,13 +324,14 @@ function avatarDrawing(name) {
 
 // --- tiles -----------------------------------------------------------------
 
-/** Tile face with its border stroked just inside the edge. */
+/** Tile face on top of a slightly larger tile that shows as its border. */
 function drawTile(d, t, face, border) {
-  const half = t.borderWidth / 2;
-  d.body.push(element('rect', 'tile', {
-    x: d.x(t.x + half), y: d.y(t.y + half), width: t.width - t.borderWidth, height: t.height - t.borderWidth,
-    rx: t.corner - half, fill: face, stroke: border, 'stroke-width': t.borderWidth,
-  }));
+  for (const [role, inset, fill] of [['border', 0, border], ['tile', t.borderWidth, face]]) {
+    d.body.push(element('rect', role, {
+      x: d.x(t.x + inset), y: d.y(t.y + inset), width: t.width - 2 * inset, height: t.height - 2 * inset,
+      rx: t.corner - inset, fill,
+    }));
+  }
 }
 
 function faviconDrawing(name) {

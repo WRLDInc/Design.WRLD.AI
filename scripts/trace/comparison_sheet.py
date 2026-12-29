@@ -69,7 +69,7 @@ def main():
     heights = [sum(left.height + LABEL + GAP for _, left, _ in rows) for rows in columns]
     sheet = Image.new('RGB', (sum(2 * w + GAP for w in widths) + 3 * PAD, max(heights) + HEADER + PAD), PAGE)
     draw = ImageDraw.Draw(sheet)
-    draw.text((PAD, 44), 'WRLD AI logos: brand board and redrawn files', INK, font(60))
+    draw.text((PAD, 44), 'WRLD.AI logos: brand board and redrawn files', INK, font(60))
     x = PAD
     for rows, width in zip(columns, widths):
         y = HEADER
