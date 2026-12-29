@@ -86,6 +86,25 @@ test('text contrast', () => {
   }
 });
 
+test('ink variants of the hues pass as small text', () => {
+  for (const theme of ['dark', 'light']) {
+    for (const name of ['accent-ink', 'success-ink']) {
+      for (const bg of ['surface-0', 'surface-1', 'surface-2']) {
+        const ratio = contrast(hex(name, theme), hex(bg, theme));
+        assert.ok(ratio >= 4.5, `${theme}: ${name} on ${bg} is ${ratio.toFixed(2)}, needs 4.5`);
+      }
+    }
+  }
+});
+
+test('css exposes the type families', () => {
+  const css = buildCss(tokens);
+  for (const key of ['display', 'body', 'mono']) {
+    assert.ok(tokens.type.families[key], `no type.families.${key}`);
+    assert.ok(css.includes(`  --font-${key}: ${tokens.type.families[key]};`), key);
+  }
+});
+
 test('css in sync', () => {
   assert.equal(buildCss(tokens), read('tokens/tokens.css'));
 });

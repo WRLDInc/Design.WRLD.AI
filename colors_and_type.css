@@ -1,0 +1,215 @@
+/* ============================================================
+   WRLD.AI - colors_and_type.css
+   Drop-in foundation: fonts, design tokens and element styles.
+   Colors and font families come from tokens/tokens.json (via
+   tokens/tokens.css). Sizes follow its type groups.
+   ============================================================ */
+
+@import "./tokens/tokens.css";
+
+/* -------- Fonts (all provisional) --------
+   The brand board names WRLD Gothic Bold (display) and WRLD Mono
+   (technical labels). No files exist yet, so these stand in:
+   Barlow Semi Condensed for WRLD Gothic Bold and Ubuntu Mono for
+   WRLD Mono. Barlow is the provisional body face.
+   Licenses: fonts/OFL.txt (Barlow), fonts/UFL.txt (Ubuntu Mono). */
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("./fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("./fonts/BarlowSemiCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("./fonts/Barlow-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("./fonts/Barlow-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("./fonts/UbuntuMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("./fonts/UbuntuMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------- Reduced motion -------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 1ms;
+    --duration-default: 1ms;
+    --duration-emphasis: 1ms;
+    --duration-reveal: 1ms;
+  }
+}
+
+/* -------- Element styles -------- */
+html,
+body {
+  background: var(--surface-0);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin: 0 0 var(--space-4);
+}
+
+h1 {
+  font-size: 3rem;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h5 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+h6 {
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: pretty;
+  margin: 0 0 var(--space-4);
+}
+
+/* 500 is the heaviest Barlow shipped; avoids synthetic bold. */
+b,
+strong {
+  font-weight: 500;
+}
+
+small {
+  font-size: 0.875rem;
+}
+
+a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness var(--duration-default) var(--ease-standard);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 400;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.35em;
+}
+
+pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Technical label above a heading. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--space-8) 0;
+}

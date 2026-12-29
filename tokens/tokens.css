@@ -16,8 +16,10 @@
   --ink: #FAFAFA;
   --ink-muted: #A1A1AA;
   --accent: var(--electric-blue);
+  --accent-ink: #3399F5;
   --focus: var(--cyan);
   --success: var(--optimization-lime);
+  --success-ink: var(--optimization-lime);
   --emphasis: var(--ultraviolet);
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.30);
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.40), 0 1px 2px 0 rgb(0 0 0 / 0.20);
@@ -40,8 +42,10 @@
   --ink: var(--near-black);
   --ink-muted: #52525B;
   --accent: var(--electric-blue);
+  --accent-ink: #0066C0;
   --focus: var(--electric-blue);
   --success: var(--optimization-lime);
+  --success-ink: #3A7415;
   --emphasis: var(--ultraviolet);
   --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.04);
@@ -76,4 +80,7 @@
   --ease-enter: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-precise: cubic-bezier(0.83, 0, 0.17, 1);
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }

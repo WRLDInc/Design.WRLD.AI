@@ -28,11 +28,15 @@ export function buildCss(tokens) {
     .flatMap(([, body]) => body.tokens)
     .map((token) => declare(token, String(token.value)));
 
+  const fontFamilies = Object.entries(tokens.type.families).map(
+    ([key, stack]) => `  --font-${key}: ${stack};`,
+  );
+
   return [
     '/* WRLD.AI - generated from tokens.json */\n',
     themeBlock(`:root,\n[data-theme="${first}"]`, first),
     ...rest.map((theme) => themeBlock(`[data-theme="${theme}"]`, theme)),
-    block(':root', flat),
+    block(':root', [...flat, ...fontFamilies]),
   ].join('\n');
 }
 
