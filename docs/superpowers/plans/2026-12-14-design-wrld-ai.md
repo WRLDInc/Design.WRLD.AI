@@ -43,11 +43,11 @@
 ### Task 1: Repo bootstrap and text-hygiene gate
 
 **Files:**
-- Create: `package.json`, `.gitignore`, `LICENSE` (adapt from ds-ref), `README.md` (stub: title and positioning line), `source/WRLD_AI_Mockups.jpg`, `tests/hygiene.test.mjs`, `tests/_util.mjs`
+- Create: `package.json`, `.gitignore`, `LICENSE` (adapt from ds-ref), `README.md` (stub: title and positioning line), `source/README.md` (board checksum; the image itself stays local), `tests/hygiene.test.mjs`, `tests/_util.mjs`
 - Existing: `docs/superpowers/specs/...`, `docs/superpowers/plans/...`
 
 **Interfaces:**
-- Produces: `tests/_util.mjs` exports `listAuthoredFiles(root: string): string[]`. It returns every file with extension `.md .html .css .json .mjs .js .txt .jsonc .svg .webmanifest` under root, excluding `node_modules/ dist/ .git/ .superpowers/ source/`, `LICENSE`, and third-party license files `fonts/*.txt`. Also produces `npm test` = `node --test tests/`.
+- Produces: `tests/_util.mjs` exports `listAuthoredFiles(root: string): string[]`. It returns every file with extension `.md .html .css .json .mjs .js .txt .jsonc .svg .webmanifest` under root, excluding `node_modules/ dist/ .git/ .superpowers/ source/`, `LICENSE`, and third-party license files `fonts/*.txt`. Also produces `npm test` = `node --test "tests/**/*.test.mjs"`.
 
 - [ ] **Step 1:** The git repo already exists on `main` with a remote; do not re-init. Set `package.json`: name `@wrldinc/design-wrld-ai`, version `0.1.0`, `"type":"module"`, engines node `>=22`. Scripts: `test`, `build` (`node scripts/build_site.mjs`), `tokens` (`node scripts/build_tokens.mjs`), `deploy` (`npm run build && npx wrangler deploy`), `dev`. devDependencies: `wrangler` `4.123.0`. Set `.gitignore`: `node_modules/ dist/ .wrangler/ .DS_Store`.
 - [ ] **Step 2: Write the failing tests** in `tests/hygiene.test.mjs`:
@@ -110,7 +110,7 @@
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Implement tracing. Upscale the crop 8x with Lanczos. Threshold on saturation and value to separate the mark from the `#0F0F0F` ground. Find the satellite nodes with `cv2.HoughCircles` or contour circularity > 0.75. Take the core as the largest blob nearest the centroid. Get the spoke width from the median distance-transform ridge along each center-to-node segment. Classify each node as blue or cyan by hue, and record the median sampled hex of each class, the core and the ring in `source/geometry/colors.json` (use the largest panels; sample node interiors, not edges). Record each panel's counts by eye at 8x in `panels.json` before running, so the test compares detection against human truth.
 - [ ] **Step 4:** Run tests. Expected: PASS. Also run `trace_mark.py` in `--preview` mode, which draws the detected circles and spokes on the 8x crop. Look at every preview PNG yourself: each detected node must sit on a board node. (The SVG IoU check happens in Task 5, once the renderer exists.)
-- [ ] **Step 5:** Commit `feat(marks): traced Catalyst Node geometry per board panel` (geometry JSON, scripts and overlays).
+- [ ] **Step 5:** Commit `feat(marks): traced Catalyst Node geometry per board panel` (geometry JSON and scripts; board crops and overlay PNGs are git-ignored).
 
 ### Task 5: Render marks, wordmark and lockups to SVG
 

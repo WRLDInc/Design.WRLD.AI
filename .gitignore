@@ -5,5 +5,8 @@ dist/
 .superpowers/
 
 # Brand board: local reference only, never published
-source/WRLD_AI_Mockups.jpg
+
+# The brand board and anything cropped from it stay local: this repo is public.
+source/**/*.jpg
+source/**/*.png
 .claude/
