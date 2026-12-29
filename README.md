@@ -248,18 +248,24 @@ If you need something that is not in the set, build it from the tokens and keep 
 
 ## Using this system
 
-**In a web page.** Copy `colors_and_type.css`, `tokens/tokens.css` and the `fonts/` folder into your project and keep their relative positions. To use the components, copy `components/components.css` too. TopBar also needs the two lockups it shows, `assets/logos/svg/lockup-horizontal-color.svg` and `assets/logos/svg/lockup-horizontal-black.svg`. Then load the stylesheets in this order:
+**In a web page.** Copy `colors_and_type.css`, `tokens/tokens.css` and the `fonts/` folder into your project and keep their relative positions. To use the components, copy `components/components.css` too. TopBar also needs the two lockups it shows, `assets/logos/svg/lockup-horizontal-color.svg` and `assets/logos/svg/lockup-horizontal-black.svg`. Then start each page from this, with the stylesheets in this order:
 
 ```html
+<!doctype html>
 <html lang="en" data-theme="dark">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page name - WRLD.AI</title>
     <link rel="stylesheet" href="colors_and_type.css">
     <link rel="stylesheet" href="components/components.css">
   </head>
+  <body>
+  </body>
 </html>
 ```
 
-The first file gives you the fonts, every token as a CSS variable, and base styles for headings, text, links, code and focus. The second adds the component classes. Dark is the default. Set `data-theme="light"` on `<html>` to switch the page. You can also set it on one section; give that section its own `surface-0` background and `ink` text color.
+The first file gives you the fonts, every token as a CSS variable, and base styles for the page, headings, text, links, code and focus. The page has no margin, so give your content its own padding. The second adds the component classes. Dark is the default. Set `data-theme="light"` on `<html>` to switch the page. You can also set it on one section; give that section its own `surface-0` background and `ink` text color.
 
 ```css
 .notice {

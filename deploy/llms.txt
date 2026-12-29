@@ -1,6 +1,6 @@
 # WRLD.AI Design System
 
-> The brand book, logo files, tokens, fonts and components for WRLD.AI, the Managed AI Service Provider from WRLD. Everything on this site is public and read-only. The source is https://github.com/WRLDInc/Design.WRLD.AI.
+> The brand book, logo files, tokens, fonts and components for WRLD.AI, the Managed AI Service Provider from WRLD. Everything here is public to read. Use is limited to WRLD staff, contractors and authorized partners: https://github.com/WRLDInc/Design.WRLD.AI/blob/main/LICENSE. The source is https://github.com/WRLDInc/Design.WRLD.AI.
 
 Positioning line, always exact: Managed Intelligence. Measurable Efficiency.
 Descriptor: WRLD.AI - Managed AI Service Provider
@@ -31,7 +31,7 @@ Descriptor: WRLD.AI - Managed AI Service Provider
 - [colors_and_type.css](https://design.wrld.ai/colors_and_type.css): tokens, fonts and base element styles. Load this first.
 - [components.css](https://design.wrld.ai/components/components.css): the component classes. Load it second.
 
-These files can be linked from any site. The fonts load across sites too.
+WRLD sites and authorized partners can link these files directly. The fonts load across sites too.
 
 ## Components
 

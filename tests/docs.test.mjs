@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contrast, listAuthoredFiles } from './_util.mjs';
+import { contrast, listAuthoredFiles, STARTER_PAGE } from './_util.mjs';
 
 const root = new URL('..', import.meta.url);
 const path = (rel, base = root) => fileURLToPath(new URL(rel, base));
@@ -108,6 +108,15 @@ test('type table: names and values are right', () => {
   assert.deepEqual(
     rows.map(([, ...values]) => values),
     styles.map((style) => [style.name, style.fontSize, style.lineHeight, style.fontWeight]),
+  );
+});
+
+test('starter page in the README is a complete document', () => {
+  const page = read('README.md').match(/^```html\n([\s\S]*?)^```/m)?.[1] ?? '';
+  for (const [part, pattern] of Object.entries(STARTER_PAGE)) assert.match(page, pattern, part);
+  assert.deepEqual(
+    [...page.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
+    ['colors_and_type.css', 'components/components.css'],
   );
 });
 

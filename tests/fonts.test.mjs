@@ -127,6 +127,10 @@ test('each theme sets its color-scheme', () => {
   assert.equal(rule('[data-theme="light"]')['color-scheme'], 'light');
 });
 
+test('the page has no margin of its own', () => {
+  assert.equal(rule('body').margin, '0');
+});
+
 test('small follows the body-small style', () => {
   const style = type.groups.flatMap((g) => g.styles).find((s) => s.name === 'body-small');
   assert.equal(rule('small')['font-size'], style.fontSize);

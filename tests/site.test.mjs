@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createContext, runInContext } from 'node:vm';
-import { contrast } from './_util.mjs';
+import { contrast, STARTER_PAGE } from './_util.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
@@ -214,6 +214,34 @@ test('token section says what the snippet links', () => {
   const linked = [...textOf(part.match(/<code id="snippet">[\s\S]*?<\/code>/)[0]).matchAll(/href="[^"]*\/([\w.]+)"/g)].map((m) => m[1]);
   assert.deepEqual(linked, ['colors_and_type.css', 'components.css']);
   assert.match(textOf(part.match(/<h2[\s\S]*?<\/h2>/)[0]), /two stylesheets/i);
+});
+
+test('starter page behind "Copy markup" is a complete document', () => {
+  const page = decode(section('tokens').match(/<code id="snippet">([\s\S]*?)<\/code>/)[1]);
+  for (const [part, pattern] of Object.entries(STARTER_PAGE)) assert.match(page, pattern, part);
+});
+
+test('images keep the shape of their file', () => {
+  for (const img of [html, notFound].flatMap((page) => tags(page, 'img'))) {
+    const src = attr(img, 'src');
+    if (!src.endsWith('.svg')) continue;
+    const [, , width, height] = read(src.slice(1)).match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+    const [w, h] = ['width', 'height'].map((name) => Number(attr(img, name)));
+    // Whole numbers, so one side may be rounded from the other.
+    const off = Math.min(Math.abs(w - (h * width) / height), Math.abs(h - (w * height) / width));
+    assert.ok(off <= 0.5, `${img}: the file is ${width} by ${height}`);
+  }
+});
+
+// LICENSE limits use to WRLD staff, contractors and authorized partners.
+test('page footer and llms.txt say who may use this, and invite no one else', () => {
+  const license = 'https://github.com/WRLDInc/Design.WRLD.AI/blob/main/LICENSE';
+  const footer = html.match(/<footer class="foot">[\s\S]*?<\/footer>/)[0];
+  for (const text of [footer, read('llms.txt')]) {
+    assert.ok(text.includes(license));
+    assert.match(text, /WRLD staff, contractors and authorized partners/);
+  }
+  assert.doesNotMatch(read('llms.txt') + textOf(html), /any site|anyone|take what you need|free to use/i);
 });
 
 test('fonts are called provisional where they are named', () => {

@@ -31,6 +31,15 @@ export function listAuthoredFiles(root) {
   return found.sort();
 }
 
+/** What the copy-paste page needs, or phones lay it out 980px wide in quirks mode. */
+export const STARTER_PAGE = {
+  doctype: /^<!doctype html>\s*<html lang="en" data-theme="dark">/,
+  'charset first in head': /<head>\s*<meta charset="utf-8">/,
+  viewport: /<meta name="viewport"\s+content="width=device-width, initial-scale=1">/,
+  title: /<title>[^<]*WRLD\.AI[^<]*<\/title>/,
+  body: /<\/head>\s*<body>[\s\S]*<\/body>\s*<\/html>\s*$/,
+};
+
 /** WCAG 2.x contrast ratio between two #rrggbb colors. */
 export function contrast(hexA, hexB) {
   const luminance = (hex) => {
