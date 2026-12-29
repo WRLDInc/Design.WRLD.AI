@@ -1,0 +1,60 @@
+# Working in this repository
+
+This is the WRLD.AI design system: brand book, tokens, fonts and logos. It is public. Read [README.md](README.md) for the brand rules. This file covers how to change the repository without breaking it.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `README.md` | The brand book. It is also the front page of the Claude design system, so it must make sense alone |
+| `SKILL.md` | Entry point for agents that use the system in other projects |
+| `brand/wrld-ai.md` | WRLD.AI positioning, claims and copy rules |
+| `brand/CLAUDE.md` | Rules shared by all WRLD brands, adapted from WRLDInc/DesignSystem |
+| `tokens/tokens.json` | Source of truth for color, type, spacing, radius, shadow and motion |
+| `tokens/tokens.css` | Generated from it |
+| `colors_and_type.css` | Font faces and base element styles, written by hand |
+| `fonts/` | Font files and their licenses |
+| `assets/logos/` | Logo files, all generated. Its README lists each one |
+| `source/geometry/` | Measured geometry the logos are drawn from |
+| `scripts/` | Token and logo generators. `scripts/trace/` holds the tools that measured the brand board |
+| `tests/` | Checks for all of the above |
+| `docs/CHANGELOG.md` | What changed |
+
+## Commands
+
+Node 22 or later. The tests and generators use only what ships with Node.
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs every check. Run it before each commit |
+| `npm run tokens` | Rebuilds `tokens/tokens.css` from `tokens/tokens.json` |
+| `npm run marks` | Redraws `assets/logos/svg/` from `source/geometry/` and the tokens |
+| `python3 scripts/export_pngs.py` | Rebuilds `assets/logos/png/` and `assets/logos/favicons/`. Needs `resvg_py` and Pillow. Run it after `npm run marks` |
+
+## Never edit by hand
+
+| File | Change this instead |
+| --- | --- |
+| `tokens/tokens.css` | `tokens/tokens.json`, then `npm run tokens` |
+| `assets/logos/svg/` | `scripts/render_marks.mjs` or the artwork tokens, then `npm run marks` |
+| `assets/logos/png/` and `assets/logos/favicons/` | The SVGs, then the export script |
+| `source/geometry/` | Nothing, normally. The scripts in `scripts/trace/` measured it, and `npm run marks` writes `placements.json`. Tidying a number there changes an approved logo |
+
+## Rules
+
+- **The brand board stays out of git.** `source/WRLD_AI_Mockups.jpg` and every crop or overlay made from it are local only. `.gitignore` covers them. Do not force-add them, and do not copy them elsewhere in the tree.
+- **The logos are approved as drawn.** Do not even out spokes, swap marks or snap artwork colors to the palette. A change to a logo, a palette color or an approved claim needs a yes from Ridgeway Lawrence (@Ridgelawrence).
+- **Artwork tokens stay in artwork.** `mark-*`, `burst-*`, `wordmark-*`, `mono-*` and `favicon-tile*` never appear in interface CSS. Interface CSS uses role tokens, not hex values.
+- **Plain ASCII punctuation in every text file.** No long dashes, curly quotes or ellipsis characters.
+- **Say "AI-assisted".** `npm test` fails on the banned alternative.
+- **Write `WRLD.AI` in text.** Use lowercase only in a real URL.
+- **Call the fonts provisional** wherever you name them: Barlow Semi Condensed, Barlow and Ubuntu Mono.
+- **Nothing private.** No email addresses, phone numbers, registration numbers, keys, client names or results.
+- **Contrast.** 4.5:1 for text; 3:1 for text at 24px and up, icons and focus rings. Check both themes with `contrast()` in `tests/_util.mjs`.
+
+## When you change something
+
+- **A token value.** Edit the JSON, run `npm run tokens`, and update the tables in `README.md`. Tests compare them. An artwork token also needs `npm run marks` and the export script.
+- **A new logo file.** Add it to `scripts/render_marks.mjs` and list it in `assets/logos/README.md`.
+- **A doc.** Every path, link and token name you cite must exist. `tests/docs.test.mjs` checks the README and the other entry points.
+- **Anything a user of the system would notice.** Add a line to `docs/CHANGELOG.md`.

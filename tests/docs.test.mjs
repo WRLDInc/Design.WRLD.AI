@@ -1,0 +1,152 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { contrast } from './_util.mjs';
+
+const root = new URL('..', import.meta.url);
+const path = (rel, base = root) => fileURLToPath(new URL(rel, base));
+const read = (rel) => (existsSync(path(rel)) ? readFileSync(path(rel), 'utf8') : '');
+
+const DOCS = [
+  'README.md', 'CLAUDE.md', 'SKILL.md', 'brand/wrld-ai.md', 'brand/CLAUDE.md',
+  'assets/logos/README.md', 'docs/CHANGELOG.md',
+];
+const POSITIONING = 'Managed Intelligence. Measurable Efficiency.';
+const APPROVED_CLAIMS = [
+  'Agents built on OpenAI and Microsoft Copilot platforms.',
+  'Tuned on a client-by-client basis by the WRLD team.',
+  'Automates repetitive tasks and surfaces insights from your data.',
+  'Integrates with Microsoft 365 and the Power Platform.',
+];
+
+const tokens = JSON.parse(read('tokens/tokens.json'));
+const names = new Set(
+  Object.values(tokens).flatMap((family) => family?.tokens ?? []).map((token) => token.name),
+);
+const colors = new Map(tokens.color.tokens.map((token) => [token.name, token.value]));
+/** Hex value of a color token in a theme, aliases followed. */
+function hex(name, theme) {
+  const value = colors.get(name);
+  const themed = typeof value === 'string' ? value : value?.[theme];
+  const alias = themed?.match(/^\{(.+)\}$/)?.[1];
+  return alias ? hex(alias, theme) : themed;
+}
+
+const withoutFences = (text) => text.replace(/^```[\s\S]*?^```/gm, '');
+const codeSpans = (text) => [...withoutFences(text).matchAll(/`([^`\n]+)`/g)].map((m) => m[1]);
+/** Cells of every table row in `text` whose first cell is one backticked name. */
+const tokenRows = (text) =>
+  text
+    .split('\n')
+    .filter((line) => /^\| `[^`]+` \|/.test(line))
+    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim().replaceAll('`', '')));
+const section = (text, heading) => text.split(/^## /m).find((part) => part.startsWith(`${heading}\n`)) ?? '';
+
+test('every doc exists', () => {
+  assert.deepEqual(DOCS.filter((doc) => read(doc) === ''), []);
+});
+
+test('README sections, in order', () => {
+  const headings = [...withoutFences(read('README.md')).matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  assert.deepEqual(headings, [
+    'Positioning', 'Voice', 'Color', 'Typography', 'Marks', 'Clear space and minimum size',
+    'Iconography', 'Components', 'Using this system', 'Changes from WRLD.Design',
+  ]);
+});
+
+// Any lone kebab-case or single lowercase word in backticks reads as a token name.
+test('every token name cited in the README exists', () => {
+  const themes = new Set(tokens.color.themes.map((theme) => theme.id));
+  const cited = codeSpans(read('README.md'))
+    .map((span) => span.replace(/^--/, ''))
+    .filter((span) => /^[a-z][a-z0-9]*(-[a-z0-9]+)*(-\*)?$/.test(span) && !themes.has(span));
+  assert.ok(cited.length > 0, 'README cites no tokens');
+  const known = (name) =>
+    name.endsWith('*') ? [...names].some((n) => n.startsWith(name.slice(0, -1))) : names.has(name);
+  assert.deepEqual(cited.filter((name) => !known(name)), []);
+});
+
+test('every var() in the docs is a real custom property', () => {
+  const fonts = Object.keys(tokens.type.families).map((key) => `font-${key}`);
+  for (const doc of DOCS) {
+    const used = [...read(doc).matchAll(/var\(--([\w-]+)\)/g)].map((m) => m[1]);
+    assert.deepEqual(used.filter((name) => !names.has(name) && !fonts.includes(name)), [], doc);
+  }
+});
+
+test('palette table: values and contrast ratios are right', () => {
+  const rows = tokenRows(section(read('README.md'), 'Color')).filter((row) => /^#/.test(row[1]) && row.length === 5);
+  assert.deepEqual(
+    rows.map(([name]) => name),
+    ['electric-blue', 'cyan', 'warm-amber', 'ultraviolet', 'optimization-lime', 'white', 'near-black'],
+  );
+  for (const [name, value, , onDark, onWhite] of rows) {
+    assert.equal(value, hex(name, 'dark'), name);
+    assert.equal(onDark, `${contrast(value, hex('near-black', 'dark')).toFixed(2)}:1`, `${name} on near-black`);
+    assert.equal(onWhite, `${contrast(value, hex('white', 'dark')).toFixed(2)}:1`, `${name} on white`);
+  }
+});
+
+test('role table: dark and light values are right', () => {
+  const rows = tokenRows(section(read('README.md'), 'Color')).filter((row) => /^#/.test(row[1]) && row.length === 4);
+  const roles = [...colors.keys()].slice(7, [...colors.keys()].indexOf('mark-blue'));
+  assert.deepEqual(rows.map(([name]) => name).sort(), roles.sort());
+  for (const [name, dark, light] of rows) {
+    assert.deepEqual([dark, light], [hex(name, 'dark'), hex(name, 'light')], name);
+  }
+});
+
+test('every assets/ path cited exists', () => {
+  for (const doc of DOCS) {
+    const cited = [...read(doc).matchAll(/(?<![\w/.-])assets\/[\w./-]*/g)].map((m) => m[0].replace(/\.$/, ''));
+    assert.deepEqual(cited.filter((file) => !existsSync(path(file))), [], doc);
+  }
+  assert.match(read('README.md'), /assets\/logos\/svg\/\S+\.svg/);
+});
+
+test('every relative link resolves', () => {
+  for (const doc of DOCS) {
+    const links = [...read(doc).matchAll(/\]\(([^)#\s]+)[^)]*\)/g)].map((m) => m[1]);
+    const local = links.filter((href) => !/^[a-z]+:/.test(href));
+    const here = new URL(doc, root);
+    assert.deepEqual(local.filter((href) => !existsSync(path(href, here))), [], doc);
+  }
+});
+
+test('logo README lists every SVG and every favicon file, and nothing else', () => {
+  const spans = codeSpans(read('assets/logos/README.md'));
+  for (const folder of ['svg', 'favicons']) {
+    const listed = spans.filter((span) => span.startsWith(`${folder}/`) && span !== `${folder}/`);
+    const present = readdirSync(path(`assets/logos/${folder}/`)).map((file) => `${folder}/${file}`);
+    assert.deepEqual([...new Set(listed)].sort(), present.sort());
+  }
+});
+
+test('positioning line and approved claims are quoted exactly', () => {
+  for (const doc of ['README.md', 'brand/wrld-ai.md']) {
+    const text = read(doc);
+    assert.ok(text.includes(POSITIONING), `${doc}: positioning line`);
+    assert.ok(text.includes('WRLD.AI - Managed AI Service Provider'), `${doc}: descriptor`);
+    for (const claim of APPROVED_CLAIMS) assert.ok(text.includes(claim), `${doc}: ${claim}`);
+  }
+  assert.doesNotMatch(read('brand/wrld-ai.md'), /neural network diagram/i);
+  assert.match(read('brand/CLAUDE.md'), /^\| \*\*WRLD\.AI\*\* \| Managed AI Service Provider \|/m);
+});
+
+test('fonts are called provisional wherever they are named', () => {
+  // brand/CLAUDE.md names Ubuntu Mono as the parent brand's own face, which is final.
+  for (const doc of DOCS.filter((name) => name !== 'brand/CLAUDE.md')) {
+    if (/Barlow|Ubuntu Mono/.test(read(doc))) assert.match(read(doc), /provisional/i, doc);
+  }
+});
+
+test('docs are plain ASCII and carry no contact or registration details', () => {
+  for (const doc of DOCS) {
+    const text = read(doc);
+    assert.doesNotMatch(text, /[^\x00-\x7F]/, `${doc}: non-ASCII character`);
+    assert.doesNotMatch(text, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i, `${doc}: email address`);
+    assert.doesNotMatch(text, /\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/, `${doc}: phone number`);
+    assert.doesNotMatch(text, /\b(EIN|DUNS)\b|\b\d{2}-\d{7}\b/, `${doc}: registration number`);
+  }
+});
