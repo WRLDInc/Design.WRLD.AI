@@ -27,9 +27,7 @@
 - `dist/` must never contain `.git`, `wrangler.jsonc`, `scripts/`, `source/`, `tests/`, `docs/`, `node_modules/`.
 - Each mark variant matches its own panel on the board. The two marks (Catalyst Node, Radial Burst) are never merged.
 - Text contrast 4.5:1, or 3:1 at 24px and up and for icons and focus rings, in both themes.
-- Commit messages end with these two lines, after a blank line:
-  `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
-  `Claude-Session: https://claude.ai/code/session_015JGVMhcB33ZjtcadpMTEAD`
+- Commit messages end with the attribution lines the session gives the author of that commit.
 - Do not write anyone's email address into a file.
 
 ## Review Focus
@@ -51,11 +49,11 @@
 **Interfaces:**
 - Produces: `tests/_util.mjs` exports `listAuthoredFiles(root: string): string[]`. It returns every file with extension `.md .html .css .json .mjs .js .txt .jsonc .svg .webmanifest` under root, excluding `node_modules/ dist/ .git/ .superpowers/ source/`, `LICENSE`, and third-party license files `fonts/*.txt`. Also produces `npm test` = `node --test tests/`.
 
-- [ ] **Step 1:** The git repo already exists on `main` with a remote; do not re-init. Set `package.json`: name `@wrldinc/design-wrld-ai`, version `0.1.0`, `"type":"module"`, engines node `>=20`. Scripts: `test`, `build` (`node scripts/build_site.mjs`), `tokens` (`node scripts/build_tokens.mjs`), `deploy` (`npm run build && npx wrangler deploy`), `dev`. devDependencies: `wrangler` `4.123.0`. Set `.gitignore`: `node_modules/ dist/ .wrangler/ .DS_Store`.
+- [ ] **Step 1:** The git repo already exists on `main` with a remote; do not re-init. Set `package.json`: name `@wrldinc/design-wrld-ai`, version `0.1.0`, `"type":"module"`, engines node `>=22`. Scripts: `test`, `build` (`node scripts/build_site.mjs`), `tokens` (`node scripts/build_tokens.mjs`), `deploy` (`npm run build && npx wrangler deploy`), `dev`. devDependencies: `wrangler` `4.123.0`. Set `.gitignore`: `node_modules/ dist/ .wrangler/ .DS_Store`.
 - [ ] **Step 2: Write the failing tests** in `tests/hygiene.test.mjs`:
-  - `no non-ASCII punctuation in authored files`: for each file, assert no match of `/[--''""...]/`. The message names file and line.
+  - `no non-ASCII punctuation in authored files`: for each file, assert no match of `/[\u2013\u2014\u2018\u2019\u201C\u201D\u2026]/`. The message names file and line.
   - `never says AI-powered`: assert no `/ai-powered/i`. Excludes `tests/` and `docs/superpowers/`, which have to name the banned term.
-  - `source image is present and is the board`: `source/WRLD_AI_Mockups.jpg` exists and its size equals the uploaded file's byte length.
+  - `board image matches its recorded checksum`: `source/README.md` records the SHA-256 of `WRLD_AI_Mockups.jpg`; when the local image exists its hash must match, and the test skips when it is absent. The image is git-ignored: the repo is public and the spec says the board is never published.
 - [ ] **Step 3:** Run `npm test`. Expected: FAIL (source image missing).
 - [ ] **Step 4:** Copy the board into `source/`. Write the README stub.
 - [ ] **Step 5:** Run `npm test`. Expected: PASS. If the spec itself fails hygiene, fix the spec's punctuation.

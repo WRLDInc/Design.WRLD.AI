@@ -3,3 +3,7 @@ dist/
 .wrangler/
 .DS_Store
 .superpowers/
+
+# Brand board: local reference only, never published
+source/WRLD_AI_Mockups.jpg
+.claude/

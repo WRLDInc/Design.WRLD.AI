@@ -1,0 +1,20 @@
+{
+  "name": "@wrldinc/design-wrld-ai",
+  "version": "0.1.0",
+  "description": "WRLD.AI design system - tokens, logos, and reference implementations.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "build": "node scripts/build_site.mjs",
+    "tokens": "node scripts/build_tokens.mjs",
+    "deploy": "npm run build && npx wrangler deploy",
+    "dev": "npm run build && npx wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "4.123.0"
+  }
+}
