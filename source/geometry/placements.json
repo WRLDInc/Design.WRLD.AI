@@ -15,6 +15,7 @@
   "radial-burst-white": {"panel":"favicon","rect":[1146.267,623.1636,1228.8346,706.3583]},
   "radial-burst-color": {"panel":"avatar","rect":[1147.2665,463.8313,1227.734,545.7071]},
   "app-icon": {"panel":"app-icon","rect":[1079.7601,229.5112,1294.8822,444.1405]},
+  "app-icon-tile": {"panel":"app-icon","rect":[1123.3193,272.824,1251.323,400.8277]},
   "social-avatar": {"panel":"avatar","rect":[1131.3687,448.4809,1243.8769,560.9891]},
   "favicon": {"panel":"favicon","rect":[1132.961,610.2784,1242.4124,719.1563]}
 }

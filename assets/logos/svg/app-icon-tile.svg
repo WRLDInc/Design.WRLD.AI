@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 631.43 631.43" role="img">
+<title>WRLD.AI</title>
+<defs>
+<linearGradient id="app-icon-tile--face" gradientUnits="userSpaceOnUse" x1="272.18" y1="-17.39" x2="359.25" y2="648.83"><stop offset="0" stop-color="#373A3F"/><stop offset="0.25" stop-color="#303338"/><stop offset="0.5" stop-color="#26292D"/><stop offset="0.75" stop-color="#1F2227"/><stop offset="1" stop-color="#1A1D21"/></linearGradient>
+<linearGradient id="app-icon-tile--border" gradientUnits="userSpaceOnUse" x1="0" y1="1.22" x2="0" y2="630.22"><stop offset="0" stop-color="#595F60"/><stop offset="1" stop-color="#3C3E4B"/></linearGradient>
+<radialGradient id="app-icon-tile--core" gradientUnits="userSpaceOnUse" cx="314.93" cy="315.18" r="29.92"><stop offset="0" stop-color="#7A9BF6"/><stop offset="0.5" stop-color="#6488F1"/><stop offset="0.8" stop-color="#6475ED"/></radialGradient>
+</defs>
+<rect data-role="border" x="0" y="1.22" width="631.43" height="629" rx="138.84" fill="url(#app-icon-tile--border)"/>
+<rect data-role="tile" x="9.41" y="10.63" width="612.6" height="610.17" rx="129.43" fill="url(#app-icon-tile--face)"/>
+<path data-role="spoke" fill="#4DAECF" d="M324.73 273.64 L352.21 181.12 L357.58 182.71 L330.09 275.23 Z"/>
+<path data-role="spoke" fill="#4DAECF" d="M339.75 280.51 L448.99 139.23 L453.41 142.65 L344.17 283.93 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M349.9 290.59 L430.93 242.67 L433.78 247.48 L352.74 295.41 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M355.94 303.36 L535.22 262.01 L536.48 267.46 L357.19 308.81 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M357.2 320.5 L449.28 334.38 L448.45 339.91 L356.37 326.03 Z"/>
+<path data-role="spoke" fill="#4DAECF" d="M354.28 331.69 L523.05 413.16 L520.62 418.2 L351.85 336.72 Z"/>
+<path data-role="spoke" fill="#4DAECF" d="M344.92 345.6 L410.25 421.43 L406.02 425.08 L340.68 349.25 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M329.86 355.33 L375.49 532.09 L370.07 533.48 L324.44 356.73 Z"/>
+<path data-role="spoke" fill="#4DAECF" d="M307.61 357.47 L279.24 450.16 L273.89 448.52 L302.26 355.83 Z"/>
+<path data-role="spoke" fill="#4DAECF" d="M291.15 350.7 L180.9 491.06 L176.51 487.6 L286.75 347.25 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M279.62 339.09 L200.62 388.33 L197.66 383.58 L276.66 334.34 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M274.19 328.43 L94.33 366.83 L93.16 361.37 L273.02 322.96 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M272.45 310.7 L183.02 295.14 L183.98 289.63 L273.41 305.19 Z"/>
+<path data-role="spoke" fill="#4DAECF" d="M277.25 295.33 L107.01 219.1 L109.29 214 L279.54 290.23 Z"/>
+<path data-role="spoke" fill="#4DAECF" d="M285.64 284.22 L220.31 211.02 L224.49 207.3 L289.81 280.49 Z"/>
+<path data-role="spoke" fill="#3780C9" d="M300.93 274.79 L254.62 98.09 L260.03 96.67 L306.34 273.38 Z"/>
+<circle data-role="node" cx="354.89" cy="181.91" r="17.43" fill="#31C4DA"/>
+<circle data-role="node" cx="451.2" cy="140.94" r="18.24" fill="#31C4DA"/>
+<circle data-role="node" cx="432.36" cy="245.08" r="17.57" fill="#1E7BD4"/>
+<circle data-role="node" cx="535.85" cy="264.74" r="18" fill="#1E7BD4"/>
+<circle data-role="node" cx="448.87" cy="337.14" r="18.41" fill="#1E7BD4"/>
+<circle data-role="node" cx="521.83" cy="415.68" r="17.98" fill="#31C4DA"/>
+<circle data-role="node" cx="408.13" cy="423.25" r="17.98" fill="#31C4DA"/>
+<circle data-role="node" cx="372.78" cy="532.78" r="18.16" fill="#1E7BD4"/>
+<circle data-role="node" cx="276.57" cy="449.34" r="18.26" fill="#31C4DA"/>
+<circle data-role="node" cx="178.7" cy="489.33" r="18.08" fill="#31C4DA"/>
+<circle data-role="node" cx="199.14" cy="385.96" r="18.1" fill="#1E7BD4"/>
+<circle data-role="node" cx="93.74" cy="364.1" r="17.71" fill="#1E7BD4"/>
+<circle data-role="node" cx="183.5" cy="292.38" r="17.42" fill="#1E7BD4"/>
+<circle data-role="node" cx="108.15" cy="216.55" r="18.42" fill="#31C4DA"/>
+<circle data-role="node" cx="222.4" cy="209.16" r="17.82" fill="#31C4DA"/>
+<circle data-role="node" cx="257.32" cy="97.38" r="18.11" fill="#1E7BD4"/>
+<circle data-role="core" cx="314.93" cy="315.18" r="29.92" fill="url(#app-icon-tile--core)"/>
+</svg>

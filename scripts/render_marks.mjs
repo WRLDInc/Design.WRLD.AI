@@ -2,7 +2,8 @@
 //
 // All coordinates start out in the 512-space of a panel's mark (see scripts/trace/trace_mark.py):
 // a lockup is its mark at 512-space size with the wordmark placed as measured on the board.
-// A file's viewBox is the bounding box of its artwork, glow included, plus MARGIN on each side.
+// A file's viewBox is the bounding box of its artwork, glow included, plus MARGIN on each side;
+// app-icon-tile alone is cut square at the edge of its tile, for platform icons.
 // Everything is a filled shape: live strokes change weight when a logo is scaled in Illustrator
 // or Figma.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -91,9 +92,9 @@ function ringPath(x, y, outer, inner) {
 /** Collects one file: its artwork, its gradients and the box they fill, in shifted coordinates. */
 class Drawing {
   /** box is [x0, y0, x1, y1] of the artwork, in 512-space. */
-  constructor(name, box) {
+  constructor(name, box, margin = MARGIN) {
     this.name = name;
-    this.box = [box[0] - MARGIN, box[1] - MARGIN, box[2] + MARGIN, box[3] + MARGIN];
+    this.box = [box[0] - margin, box[1] - margin, box[2] + margin, box[3] + margin];
     this.x = (value) => value - this.box[0];
     this.y = (value) => value - this.box[1];
     this.defs = [];
@@ -342,24 +343,42 @@ function faviconDrawing(name) {
   return d;
 }
 
+/** The app icon's tile and mark. behind adds whatever lies under the tile. */
+function drawAppTile(d, t, behind = () => {}) {
+  const [x0, y0, , y1] = rectBox(t);
+  const { from, to, stops } = t.faceGradient;
+  const face = d.linear('face', from, to, stops.map((offset, i) => [offset, `mark-tile-${i + 1}`]));
+  const border = d.linear('border', [x0, y0], [x0, y1], [[0, 'mark-tile-border-start'], [1, 'mark-tile-border-end']]);
+  behind();
+  drawTile(d, t, face, border);
+  drawCatalyst(d, catalyst('app-icon'), { mode: 'color', glow: false });
+}
+
 function appIconDrawing(name) {
   const t = tiles['app-icon'];
   const reach = 2.75 * t.glow.sigma; // where the glow falls below 1/500
   const [x0, y0, x1, y1] = rectBox(t);
   const d = new Drawing(name, [x0 - reach, y0 - reach, x1 + reach, y1 + reach]);
-  const { from, to, stops } = t.faceGradient;
-  const face = d.linear('face', from, to, stops.map((offset, i) => [offset, `mark-tile-${i + 1}`]));
-  const border = d.linear('border', [x0, y0], [x0, y1], [[0, 'mark-tile-border-start'], [1, 'mark-tile-border-end']]);
-  const area = { x: 0, y: 0, width: d.x(d.box[2]), height: d.y(d.box[3]) };
-  d.defs.push(`<filter${attributes({
-    id: `${name}--glow`, filterUnits: 'userSpaceOnUse', ...area, 'color-interpolation-filters': 'sRGB',
-  })}><feGaussianBlur${attributes({ stdDeviation: t.glow.sigma })}/></filter>`);
-  d.body.push(element('rect', 'glow', {
-    x: d.x(t.x), y: d.y(t.y), width: t.width, height: t.height, rx: t.corner,
-    fill: paint('mark-tile-glow'), 'fill-opacity': t.glow.opacity, filter: `url(#${name}--glow)`,
-  }));
-  drawTile(d, t, face, border);
-  drawCatalyst(d, catalyst('app-icon'), { mode: 'color', glow: false });
+  drawAppTile(d, t, () => {
+    const area = { x: 0, y: 0, width: d.x(d.box[2]), height: d.y(d.box[3]) };
+    d.defs.push(`<filter${attributes({
+      id: `${name}--glow`, filterUnits: 'userSpaceOnUse', ...area, 'color-interpolation-filters': 'sRGB',
+    })}><feGaussianBlur${attributes({ stdDeviation: t.glow.sigma })}/></filter>`);
+    d.body.push(element('rect', 'glow', {
+      x: d.x(t.x), y: d.y(t.y), width: t.width, height: t.height, rx: t.corner,
+      fill: paint('mark-tile-glow'), 'fill-opacity': t.glow.opacity, filter: `url(#${name}--glow)`,
+    }));
+  });
+  return d;
+}
+
+/** A square as wide as the tile's longer side, the tile centred in it, and no glow. */
+function appTileDrawing(name) {
+  const t = tiles['app-icon'];
+  const side = Math.max(t.width, t.height);
+  const [x, y] = [t.x - (side - t.width) / 2, t.y - (side - t.height) / 2];
+  const d = new Drawing(name, [x, y, x + side, y + side], 0);
+  drawAppTile(d, t);
   return d;
 }
 
@@ -383,6 +402,7 @@ function drawings() {
   add('favicon', burstDrawing('radial-burst-white', 'favicon'));
   add('avatar', burstDrawing('radial-burst-color', 'avatar'));
   add('app-icon', appIconDrawing('app-icon'));
+  add('app-icon', appTileDrawing('app-icon-tile'));
   add('avatar', avatarDrawing('social-avatar'));
   add('favicon', faviconDrawing('favicon'));
   return list;

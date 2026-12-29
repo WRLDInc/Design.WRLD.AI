@@ -13,7 +13,7 @@ const FILES = [
   ...['gradient', ...MODES].map((mode) => `wordmark-${mode}`),
   ...['color', ...MODES].map((mode) => `lockup-horizontal-${mode}`),
   ...['color', 'white', 'gradient'].map((mode) => `lockup-vertical-${mode}`),
-  'radial-burst-white', 'radial-burst-color', 'app-icon', 'social-avatar', 'favicon',
+  'radial-burst-white', 'radial-burst-color', 'app-icon', 'app-icon-tile', 'social-avatar', 'favicon',
 ];
 
 /** Attributes of every element with this data-role, in document order. */
@@ -200,6 +200,9 @@ test('tiles and the avatar disc wear their own paints', () => {
   assert.deepEqual(colorsOf(icon, fills(icon, 'tile')[0]), [1, 2, 3, 4, 5].map((i) => hex(`mark-tile-${i}`)));
   assert.deepEqual(colorsOf(icon, fills(icon, 'border')[0]), [hex('mark-tile-border-start'), hex('mark-tile-border-end')]);
   assert.deepEqual(fills(icon, 'glow'), [hex('mark-tile-glow')]);
+  const tile = svg('app-icon-tile');
+  assert.deepEqual(colorsOf(tile, fills(tile, 'tile')[0]), [1, 2, 3, 4, 5].map((i) => hex(`mark-tile-${i}`)));
+  assert.deepEqual(colorsOf(tile, fills(tile, 'border')[0]), [hex('mark-tile-border-start'), hex('mark-tile-border-end')]);
   const avatar = svg('social-avatar');
   assert.deepEqual(colorsOf(avatar, fills(avatar, 'disc')[0]), [hex('mark-disc-start'), hex('mark-disc-end')]);
   assert.deepEqual([...new Set(colorsOf(avatar, fills(avatar, 'glow')[0]))], [hex('mark-disc-haze')]);
@@ -219,7 +222,32 @@ function bounds(e, blur) {
   return [n('x') - reach - grow, n('y') - reach - grow, n('x') + n('width') + reach + grow, n('y') + n('height') + reach + grow];
 }
 
-for (const name of FILES) {
+test('app-icon-tile is the app icon without its glow, cut square at the tile edge', () => {
+  const [tile, icon] = [svg('app-icon-tile'), svg('app-icon')];
+  assert.doesNotMatch(tile, /data-role="glow"|<filter/);
+  const [, width, height] = tile.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
+  assert.equal(width, height);
+  const [border] = elements(tile, 'border');
+  assert.equal(width, Number(border.width));
+  assert.equal(Number(border.x), 0);
+  assert.ok(Math.abs(Number(border.y) * 2 + Number(border.height) - height) < 0.02, 'tile is centred');
+  // Same artwork: every shape of the icon, moved by one offset.
+  const [from] = elements(icon, 'border');
+  const [dx, dy] = [from.x - border.x, from.y - border.y];
+  for (const role of ['border', 'tile', 'node', 'core', 'spoke']) {
+    const [a, b] = [elements(tile, role), elements(icon, role)];
+    assert.equal(a.length, b.length, role);
+    a.forEach((shape, i) => {
+      for (const key of ['r', 'rx', 'width', 'height']) assert.equal(shape[key], b[i][key], `${role} ${key}`);
+      const moved = shape.d ? points(shape.d) : [[Number(shape.x ?? shape.cx), Number(shape.y ?? shape.cy)]];
+      const was = b[i].d ? points(b[i].d) : [[Number(b[i].x ?? b[i].cx), Number(b[i].y ?? b[i].cy)]];
+      moved.forEach(([x, y], k) => assert.ok(Math.abs(was[k][0] - x - dx) < 0.02 && Math.abs(was[k][1] - y - dy) < 0.02, `${role} ${i} moved`));
+    });
+  }
+});
+
+// The tile file is cut at the tile's edge; every other file keeps a margin.
+for (const name of FILES.filter((n) => n !== 'app-icon-tile')) {
   test(`${name}: all artwork and glow lies inside the viewBox, with a margin`, () => {
     const source = svg(name);
     const [, width, height] = source.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
@@ -236,6 +264,17 @@ for (const name of FILES) {
     }
   });
 }
+
+test('app-icon-tile: artwork fills the square without leaving it', () => {
+  const source = svg('app-icon-tile');
+  const [, side] = source.match(/viewBox="0 0 ([\d.]+) /).map(Number);
+  const roles = new Set([...source.matchAll(/data-role="(\w+)"/g)].map((m) => m[1]));
+  const boxes = [...roles].flatMap((role) => elements(source, role)).map((e) => bounds(e));
+  assert.equal(boxes.length, source.match(/<(?:circle|rect|path|line|polygon|ellipse)\b/g).length);
+  const edges = [0, 1].map((i) => Math.min(...boxes.map((b) => b[i])));
+  edges.push(side - Math.max(...boxes.map((b) => b[2])), side - Math.max(...boxes.map((b) => b[3])));
+  for (const edge of edges) assert.ok(edge >= -0.02 && edge < 1.5, `${edge} at one side`);
+});
 
 test('shapes are filled, never stroked', () => {
   // Live strokes change weight when a logo is scaled in Illustrator or Figma.
