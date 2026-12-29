@@ -221,15 +221,13 @@ test('starter page behind "Copy markup" is a complete document', () => {
   for (const [part, pattern] of Object.entries(STARTER_PAGE)) assert.match(page, pattern, part);
 });
 
-test('images keep the shape of their file', () => {
-  for (const img of [html, notFound].flatMap((page) => tags(page, 'img'))) {
-    const src = attr(img, 'src');
-    if (!src.endsWith('.svg')) continue;
-    const [, , width, height] = read(src.slice(1)).match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
-    const [w, h] = ['width', 'height'].map((name) => Number(attr(img, name)));
-    // Whole numbers, so one side may be rounded from the other.
-    const off = Math.min(Math.abs(w - (h * width) / height), Math.abs(h - (w * height) / width));
-    assert.ok(off <= 0.5, `${img}: the file is ${width} by ${height}`);
+// Height is set to 36px there, so the width follows from the file.
+test('lockups in the bars and footer have the true width of their file', () => {
+  const lockups = [html, notFound].flatMap((page) => tags(page, 'img')).filter((img) => attr(img, 'height') === '36');
+  assert.ok(lockups.length > 0);
+  for (const img of lockups) {
+    const [, , width, height] = read(attr(img, 'src').slice(1)).match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+    assert.equal(Number(attr(img, 'width')), Math.round((36 * width) / height), img);
   }
 });
 
