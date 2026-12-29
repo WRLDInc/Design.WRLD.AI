@@ -22,9 +22,11 @@
 | **WRLD.One** | WRLD brand | Ask Ridgeway Lawrence before writing about it |
 | **WRLD.AI** | Managed AI Service Provider | AI-assisted agents and automations that WRLD plans, builds, runs and looks after |
 | **WRLD.Services** | MSP, managed IT | IT management, network security, cloud, data backup |
-| **WRLD.Support** | 24/7 support | Technical support, troubleshooting, SLA-backed response |
+| **WRLD.Support** | 24/7 support | Technical support, troubleshooting, SLA-backed response (parent-brand claim, see below) |
 | **WRLD.Press** | WordPress premium | WordPress plugins, premium hosting for WordPress clients |
 | **WRLD.Tel** | UCaaS and VoIP | Business phone and unified communications |
+
+**Parent-brand claims.** "24/7" and "SLA-backed" describe WRLD.Support. WRLD.AI copy must not use either without sign-off from Ridgeway Lawrence (@Ridgelawrence on GitHub).
 
 **HQ:** 4707 Algiers St. Ste 101, Dallas TX 75207
 

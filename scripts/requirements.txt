@@ -1,0 +1,15 @@
+# Python packages for the scripts here and in trace/, at the versions used to
+# check this repository. Python 3.12 or later.
+#
+#   pip install -r scripts/requirements.txt
+
+# export_pngs.py, export_social_card.py
+pillow==13.0.0
+resvg_py==0.6.0
+
+# trace/, besides the two above
+fonttools==4.67.0
+numpy==2.5.3
+opencv-python==5.0.0.93
+scipy==1.18.1
+skia-pathops==0.9.2

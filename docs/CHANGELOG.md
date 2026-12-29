@@ -2,7 +2,7 @@
 
 Changes to the WRLD.AI design system that someone using it would notice.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-29
 
 ### Added
 
@@ -12,8 +12,7 @@ Changes to the WRLD.AI design system that someone using it would notice.
 - **Fonts, all provisional.** Barlow Semi Condensed stands in for WRLD Gothic Bold and Ubuntu Mono for WRLD Mono. Barlow is the body face.
 - **Logos.** Catalyst Node, Radial Burst, wordmarks, horizontal and vertical lockups, app icon and social avatar, as SVG and PNG, plus a favicon set.
 - **Starter components.** Button, Badge, Card, StatTile, Eyebrow and TopBar in `components/`, as plain HTML and CSS for both themes.
-
-- **Website.** <https://design.wrld.ai> shows and serves the system: logo downloads, color, type, tokens, live components and a guide for agents at `/llms.txt`. The stylesheets, tokens, fonts and logos can be linked from other sites.
+- **Website.** <https://design.wrld.ai> shows and serves the system: logo downloads, color, type, tokens, live components and a guide for agents at `/llms.txt`. The stylesheets, tokens, fonts and logos can be linked from other WRLD sites.
 
 ### Known limits
 

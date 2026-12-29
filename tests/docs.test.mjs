@@ -207,6 +207,30 @@ test('ClickUp, which is not an approved integration, is in no published text', (
   assert.deepEqual(published.filter((file) => /clickup/i.test(read(file))), []);
 });
 
+// 24/7 and SLA-backed are parent-brand claims, and WRLD.AI needs sign-off for both.
+test('federation brief keeps parent-brand service claims out of WRLD.AI copy', () => {
+  const lines = read('brand/CLAUDE.md').split('\n');
+  const row = lines.find((line) => line.startsWith('| **WRLD.Support**'));
+  assert.match(row, /24\/7.*SLA-backed.*parent-brand claim/i);
+  const note = lines.find((line) => line.startsWith('**Parent-brand claims.**')) ?? '';
+  assert.match(note, /24\/7.*SLA-backed.*WRLD\.AI.*sign-off/);
+});
+
+test('SKILL.md and CLAUDE.md name every group of artwork tokens', () => {
+  const artwork = tokens.color.tokens.filter((token) => token.usage.startsWith('Artwork only.'));
+  const groups = new Set(artwork.map(({ name }) => (name.startsWith('favicon-tile') ? 'favicon-tile' : `${name.split('-')[0]}-`)));
+  assert.ok(groups.has('favicon-tile'));
+  for (const doc of ['SKILL.md', 'CLAUDE.md']) {
+    for (const group of groups) assert.ok(read(doc).includes(`\`${group}`), `${doc}: ${group}`);
+  }
+});
+
+test('changelog has a dated section for the package version', () => {
+  const { version } = JSON.parse(read('package.json'));
+  assert.match(read('docs/CHANGELOG.md'), new RegExp(`^## \\[${version.replaceAll('.', '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'));
+  assert.doesNotMatch(read('docs/CHANGELOG.md'), /^- .*\n\n- /m, 'blank line inside a list');
+});
+
 test('README and SKILL.md cover the components that exist', () => {
   const css = read('components/components.css');
   const folders = readdirSync(path('components/'), { withFileTypes: true }).filter((e) => e.isDirectory());

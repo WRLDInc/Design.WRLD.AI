@@ -1,6 +1,7 @@
 {
   "name": "@wrldinc/design-wrld-ai",
   "version": "0.1.0",
+  "private": true,
   "description": "WRLD.AI design system - tokens, logos, and reference implementations.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",

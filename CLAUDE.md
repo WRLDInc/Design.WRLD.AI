@@ -29,7 +29,7 @@ This is the WRLD.AI design system: brand book, tokens, fonts and logos. It is pu
 
 ## Commands
 
-Node 22.19 or later. The `npm` commands below use only what ships with Node, except `dev` and `deploy`, which need Wrangler (`npm ci` installs the pinned version). The image exports are Python scripts and need two packages.
+Node 22.19 or later. The `npm` commands below use only what ships with Node, except `dev` and `deploy`, which need Wrangler (`npm ci` installs the pinned version). The image exports and `scripts/trace/` are Python: `pip install -r scripts/requirements.txt` installs the pinned packages.
 
 | Command | What it does |
 | --- | --- |
@@ -40,7 +40,7 @@ Node 22.19 or later. The `npm` commands below use only what ships with Node, exc
 | `python3 scripts/export_social_card.py` | Redraws `assets/social/og-card.png`. Needs Pillow. Run it after the PNG export |
 | `npm run build` | Assembles `dist/` and fails if anything in it points at a missing file |
 | `npm run dev` | Builds, then serves `dist/` locally with its response headers |
-| `npm run deploy` | Builds and publishes to <https://design.wrld.ai>. Normally a push to `main` does this |
+| `npm run deploy` | Builds and publishes to <https://design.wrld.ai>. Once Workers Builds is connected, a push to `main` does this for you |
 | `npx wrangler deploy --dry-run` | Checks the Worker config without publishing. Build first |
 
 ## Never edit by hand

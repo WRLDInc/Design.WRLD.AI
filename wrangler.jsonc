@@ -3,7 +3,8 @@
   // design.wrld.ai - the WRLD.AI design system, served by a Cloudflare Worker
   // with static assets, in the WRLD Inc. account.
   //
-  // Workers Builds deploys it from WRLDInc/Design.WRLD.AI, branch main.
+  // Once Workers Builds is connected, it deploys each push to main of
+  // WRLDInc/Design.WRLD.AI. Until then, `npm run deploy` does it by hand.
   // docs/CLOUDFLARE_DEPLOY.md has the dashboard fields and the runbook.
   //
   // NEVER CHANGE "name". It must stay identical to the Worker name in the

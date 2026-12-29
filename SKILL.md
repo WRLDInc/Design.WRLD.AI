@@ -30,7 +30,7 @@ Read `README.md` first. It is the source of truth for the name, voice, color, ty
 - **Dark first.** The ground is `#0F0F0F`. Check light as well.
 - **Two marks, two jobs.** The Catalyst Node is the logo and the app icon. The Radial Burst is the social avatar and the favicon. Never merge or swap them, and never even out the spokes.
 - **Match the logo to the ground.** Color lockups go on near-black. Use black or dark grey on light.
-- **Role tokens, with two exceptions.** Use `accent-ink` for blue text and `success-ink` for positive figures. The exceptions are `near-black` for the label on an `accent` or amber button, and `warm-amber` for upgrade and purchase moments. Tokens that start with `mark-`, `burst-`, `wordmark-` or `mono-` are for artwork.
+- **Role tokens, with two exceptions.** Use `accent-ink` for blue text and `success-ink` for positive figures. The exceptions are `near-black` for the label on an `accent` or amber button, and `warm-amber` for upgrade and purchase moments. Tokens that start with `mark-`, `burst-`, `wordmark-`, `mono-` or `favicon-tile` are for artwork.
 - **Approved claims only.** No invented customers, results, prices or percentages. `brand/wrld-ai.md` lists what needs sign-off and from whom. Say "AI-assisted".
 - **No emoji, no decorative gradients, no glowing brains.** Icons are Lucide, 1.5px stroke, in the text color.
 - **Plain ASCII punctuation.**

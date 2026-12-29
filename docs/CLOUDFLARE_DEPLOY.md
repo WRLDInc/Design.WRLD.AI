@@ -1,6 +1,6 @@
 # Deploying design.wrld.ai
 
-How `WRLDInc/Design.WRLD.AI` becomes <https://design.wrld.ai>: a Cloudflare Worker with static assets, built and deployed by Workers Builds on each push to `main`.
+How `WRLDInc/Design.WRLD.AI` becomes <https://design.wrld.ai>: a Cloudflare Worker with static assets. The first deploy is done by hand. Once Workers Builds is connected, it builds and deploys each push to `main`. Without that connection, a push only runs the checks, and `npm run deploy` publishes.
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ Only what the build script lists, plus `deploy/`, reaches `dist/`. That keeps `.
 
 ## First deploy
 
-The Worker does not exist until the first deploy, which is done once by hand, before connecting the repository.
+The first deploy creates the Worker. It is done once, by hand, before connecting the repository. If **Workers & Pages** already lists `wrldaidesign`, skip to the next section.
 
 1. In the `wrld.ai` zone, under **DNS** > **Records**, check that nothing already uses the name `design`. Cloudflare cannot add a custom domain over an existing `CNAME`. A deploy run from a script also answers Wrangler's conflict questions with yes, so it can take over a record or a domain without asking.
 2. From a clean checkout of `main`, signed in to the WRLD Inc. account:
@@ -72,6 +72,8 @@ Connecting does not build anything by itself. Push a commit to `main` to start t
 
 ## Check that a push deployed
 
+This needs Workers Builds to be connected.
+
 1. On GitHub, open the status icon next to the commit on `main`. It has one check run from the tests and one from Cloudflare. **Details** on the Cloudflare one opens the build.
 2. In the dashboard: **Workers & Pages** > **wrldaidesign** > **Deployments**. The active deployment's time should match the push. **View build history**, at the bottom of that tab, has the logs, kept for 90 days.
 3. Load the page or file you changed. Browsers keep tokens, stylesheets and `assets/` for an hour and fonts for a year, so allow for the cache. A changed font needs a new file name.
@@ -85,7 +87,7 @@ npx wrangler deployments list
 npx wrangler rollback <version-id>
 ```
 
-A rollback changes what is served, not the repository. The next push to `main` deploys the newest code again, so revert the bad commit (`git revert`) and push.
+A rollback changes what is served, not the repository. The next deploy, by push or by hand, publishes the newest code again, so revert the bad commit (`git revert`) and push.
 
 ## The name must not change
 
