@@ -23,7 +23,7 @@ This is the WRLD.AI design system: brand book, tokens, fonts and logos. It is pu
 
 ## Commands
 
-Node 22 or later. The tests and generators use only what ships with Node.
+Node 22 or later. The `npm` commands below use only what ships with Node. The PNG export is a Python script and needs two packages.
 
 | Command | What it does |
 | --- | --- |
@@ -45,7 +45,7 @@ Node 22 or later. The tests and generators use only what ships with Node.
 
 - **The brand board stays out of git.** `source/WRLD_AI_Mockups.jpg` and every crop or overlay made from it are local only. `.gitignore` covers them. Do not force-add them, and do not copy them elsewhere in the tree.
 - **The logos are approved as drawn.** Do not even out spokes, swap marks or snap artwork colors to the palette. A change to a logo, a palette color or an approved claim needs a yes from Ridgeway Lawrence (@Ridgelawrence).
-- **Artwork tokens stay in artwork.** `mark-*`, `burst-*`, `wordmark-*`, `mono-*` and `favicon-tile*` never appear in interface CSS. Interface CSS uses role tokens, not hex values.
+- **Artwork tokens stay in artwork.** `mark-*`, `burst-*`, `wordmark-*`, `mono-*` and `favicon-tile*` never appear in interface CSS. Interface CSS uses tokens, never hex values, and a role token wherever one fits.
 - **Plain ASCII punctuation in every text file.** No long dashes, curly quotes or ellipsis characters.
 - **Say "AI-assisted".** `npm test` fails on the banned alternative.
 - **Write `WRLD.AI` in text.** Use lowercase only in a real URL.

@@ -141,7 +141,6 @@ These belong to the parent brand. WRLD.AI has its own line: Managed Intelligence
 1. Work out which WRLD brand the piece is for.
 2. If it is WRLD.AI, use this repository: the brand book, the WRLD.AI brief, and the tokens and logos here.
 3. If it is another WRLD brand, use the canonical file and that brand's brief in WRLDInc/DesignSystem.
-4. If it covers both, each brand keeps its own logo. Pick one brand to lead, and use its colors and type for the page.
-5. Set the tone from the table above.
+4. Set the tone from the table above.
 
 If a request conflicts with this brief, say so and ask. Do not quietly override a brand decision for a one-off.

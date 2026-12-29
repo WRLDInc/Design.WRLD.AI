@@ -42,9 +42,12 @@ Use these as written.
 
 ## Claims that need sign-off
 
-- Any specific model name or version. Confirm with Ridgeway Lawrence before publishing.
-- Any vendor, platform or integration that is not in the approved list above.
+Ridgeway Lawrence (@Ridgelawrence on GitHub) signs these off before they are published:
+
+- A specific model name or version.
+- A vendor, platform or integration that is not covered by the approved claims.
 - Response times, uptime, coverage hours or prices.
+- A named customer, a customer quote or a customer result. The customer has to agree as well.
 
 ## Forbidden claims
 
@@ -52,14 +55,13 @@ Use these as written.
 - A specific productivity percentage without a case study that can be cited.
 - "Revolutionary", "game-changing" or "10x".
 - Any suggestion that WRLD.AI replaces the client's team.
-- A named customer, quote or result that the customer has not agreed to.
 
 ## What every piece needs
 
 **A concrete example workflow.** Name the task and the tool:
 
 - "Draft client status updates from Outlook."
-- "Summarize weekly tickets from ClickUp."
+- "Summarize the week's messages in a Teams channel."
 
 These are examples of the kind of work, not a list of finished products.
 

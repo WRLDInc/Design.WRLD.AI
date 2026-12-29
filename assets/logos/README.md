@@ -47,7 +47,7 @@ For tall or centered spaces. There is no version for light grounds. Use the hori
 | File | Use on | For |
 | --- | --- | --- |
 | `svg/lockup-vertical-color.svg` | Near-black | First choice |
-| `svg/lockup-vertical-gradient.svg` | Near-black | The same layout with a smoother blue to turquoise run across the letters |
+| `svg/lockup-vertical-gradient.svg` | Near-black | A separate drawing with a smaller wordmark, 1.72 times as wide as the mark (2.02 times in the color version). It has the proportions of the white version, and a smoother run from blue to turquoise |
 | `svg/lockup-vertical-white.svg` | Dark | One-color use |
 
 ## Wordmarks

@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contrast } from './_util.mjs';
+import { contrast, listAuthoredFiles } from './_util.mjs';
 
 const root = new URL('..', import.meta.url);
 const path = (rel, base = root) => fileURLToPath(new URL(rel, base));
@@ -149,4 +150,41 @@ test('docs are plain ASCII and carry no contact or registration details', () => 
     assert.doesNotMatch(text, /\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/, `${doc}: phone number`);
     assert.doesNotMatch(text, /\b(EIN|DUNS)\b|\b\d{2}-\d{7}\b/, `${doc}: registration number`);
   }
+});
+
+test('README and brief list the same claims for sign-off, and say who signs off', () => {
+  const list = (doc, heading) => {
+    const part = read(doc).split(/^#{2,3} /m).find((text) => text.startsWith(`${heading}\n`)) ?? '';
+    assert.match(part, /Ridgeway Lawrence \(@Ridgelawrence on GitHub\)/, doc);
+    return part.split('\n').filter((line) => line.startsWith('- '));
+  };
+  const brief = list('brand/wrld-ai.md', 'Claims that need sign-off');
+  assert.ok(brief.length > 0, 'brief lists nothing');
+  assert.deepEqual(list('README.md', 'What needs sign-off'), brief);
+});
+
+// Example copy may only name tools the approved claims cover.
+test('ClickUp, which is not an approved integration, is in no published text', () => {
+  const published = listAuthoredFiles(path('.'))
+    .map((file) => relative(path('.'), file).split(sep).join('/'))
+    .filter((file) => !/^(tests|docs)\//.test(file));
+  assert.deepEqual(published.filter((file) => /clickup/i.test(read(file))), []);
+});
+
+test('README and SKILL.md cover the components that exist', () => {
+  const css = read('components/components.css');
+  const folders = readdirSync(path('components/'), { withFileTypes: true }).filter((e) => e.isDirectory());
+  const listed = section(read('README.md'), 'Components');
+  for (const { name } of folders) assert.ok(listed.includes(`| ${name} |`), `README: ${name}`);
+  for (const doc of ['README.md', 'SKILL.md']) {
+    assert.ok(read(doc).includes('components/components.css'), doc);
+    const cited = [...read(doc).matchAll(/\.(wai-[a-z][\w-]*)/g)].map((m) => m[1]);
+    assert.deepEqual(cited.filter((name) => !new RegExp(`\\.${name}(?![\\w-])`).test(css)), [], doc);
+  }
+});
+
+test('success note sends icons on light to success-ink', () => {
+  assert.ok(contrast(hex('success', 'light'), hex('surface-0', 'light')) < 3);
+  const { usage } = tokens.color.tokens.find((token) => token.name === 'success');
+  assert.match(usage, /icons on light[^.]*success-ink|On light[^.]*success-ink[^.]*icons/i);
 });

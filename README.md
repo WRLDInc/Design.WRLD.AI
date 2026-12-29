@@ -46,7 +46,7 @@ Confident, direct and warm. Write like someone who does the work and can explain
 | Write | Not |
 | --- | --- |
 | "The agent drafts your client status updates from Outlook. You review and send." | "Revolutionary AI that 10x's your team overnight." |
-| "A weekly summary of your ClickUp tickets, ready to read." | "Unlock the power of intelligent automation." |
+| "A weekly summary of your Teams channel, ready to read." | "Unlock the power of intelligent automation." |
 | "We scope the agent with you, run a pilot, then move it to production." | "Go fully autonomous in days." |
 | "Start a conversation" | "Buy now" |
 
@@ -59,7 +59,14 @@ These claims are approved. Use them as written.
 - "Automates repetitive tasks and surfaces insights from your data."
 - "Integrates with Microsoft 365 and the Power Platform."
 
-Ask the brand owner before you publish a specific model name or version.
+### What needs sign-off
+
+Ridgeway Lawrence (@Ridgelawrence on GitHub) signs these off before they are published:
+
+- A specific model name or version.
+- A vendor, platform or integration that is not covered by the approved claims.
+- Response times, uptime, coverage hours or prices.
+- A named customer, a customer quote or a customer result. The customer has to agree as well.
 
 ### What we never say
 
@@ -208,7 +215,18 @@ Use [Lucide](https://lucide.dev) icons. WRLD.AI has no icon set of its own.
 
 ## Components
 
-The starter set has six components: Button, Badge, Card, StatTile, Eyebrow and TopBar. They are plain HTML and CSS, with class names that start with `.wai-`. They use the role tokens above, so they follow the theme without extra code.
+The starter set has six components: Button, Badge, Card, StatTile, Eyebrow and TopBar. They are plain HTML and CSS, styled by `components/components.css`. Their colors come from the tokens, so they follow the theme without extra code.
+
+| Component | Class | Variants | Use it for |
+| --- | --- | --- | --- |
+| Button | `.wai-btn` | `.wai-btn--primary`, `.wai-btn--secondary`, `.wai-btn--ghost`. Always add one | Actions, and links that need the weight of a button |
+| Badge | `.wai-badge` | `.wai-badge--accent`, `.wai-badge--success` | The state or type of the thing beside it |
+| Card | `.wai-card` | `.wai-card--link` makes the whole card one link | One agent, workflow or step, in a set |
+| StatTile | `.wai-stat` | `.wai-stat__delta--up` and `.wai-stat__delta--down`, on the change line | One figure and how it changed |
+| Eyebrow | `.wai-eyebrow` | None | The short label above a heading |
+| TopBar | `.wai-topbar` | None. It shows the right logo for the theme | The site header |
+
+Each one has a folder in `components/` with its markup, states and rules, such as `components/Button/README.md`, and a `preview.html` you can open.
 
 If you need something that is not in the set, build it from the tokens and keep to these values:
 
@@ -230,17 +248,18 @@ If you need something that is not in the set, build it from the tokens and keep 
 
 ## Using this system
 
-**In a web page.** Copy `colors_and_type.css`, `tokens/tokens.css` and the `fonts/` folder into your project and keep their relative positions. Then load one file:
+**In a web page.** Copy `colors_and_type.css`, `tokens/tokens.css` and the `fonts/` folder into your project and keep their relative positions. To use the components, copy `components/components.css` too. TopBar also needs the two lockups it shows, `assets/logos/svg/lockup-horizontal-color.svg` and `assets/logos/svg/lockup-horizontal-black.svg`. Then load the stylesheets in this order:
 
 ```html
 <html lang="en" data-theme="dark">
   <head>
     <link rel="stylesheet" href="colors_and_type.css">
+    <link rel="stylesheet" href="components/components.css">
   </head>
 </html>
 ```
 
-You get the fonts, every token as a CSS variable, and base styles for headings, text, links, code and focus. Dark is the default. Set `data-theme="light"` on `<html>` to switch the page. You can also set it on one section; give that section its own `surface-0` background and `ink` text color.
+The first file gives you the fonts, every token as a CSS variable, and base styles for headings, text, links, code and focus. The second adds the component classes. Dark is the default. Set `data-theme="light"` on `<html>` to switch the page. You can also set it on one section; give that section its own `surface-0` background and `ink` text color.
 
 ```css
 .notice {
@@ -273,10 +292,10 @@ You get the fonts, every token as a CSS variable, and base styles for headings, 
 
 | Topic | WRLD.Design | WRLD.AI |
 | --- | --- | --- |
-| Positioning | AI assistant product | Managed AI Service Provider, with the line "Managed Intelligence. Measurable Efficiency." |
+| Positioning | Describes WRLD.AI as an AI assistant product | Managed AI Service Provider, with the line "Managed Intelligence. Measurable Efficiency." |
 | Palette | Blue, sky and amber over greyscale | Adds `ultraviolet` and `optimization-lime` |
 | Use of color | Accents on interactive moments only | Also carries meaning at rest: primary buttons, success and emphasis |
 | Theme | Dark and light as equals, near-black `#0A0A0A` | Dark first, near-black `#0F0F0F` |
 | Logo | 18-ray WRLD starburst | Catalyst Node, with the Radial Burst for avatar and favicon |
-| Node imagery | "No neural network diagrams" | That rule is replaced: the Catalyst Node is the primary mark. Glowing brains and decorative node art are still out |
+| Node imagery | Neural network diagrams are ruled out | That rule is replaced: the Catalyst Node is the primary mark. Glowing brains and decorative node art are still out |
 | Type | Montserrat, Ubuntu, Ubuntu Mono | Barlow Semi Condensed, Barlow, Ubuntu Mono, all provisional |
