@@ -13,6 +13,8 @@ Changes to the WRLD.AI design system that someone using it would notice.
 - **Logos.** Catalyst Node, Radial Burst, wordmarks, horizontal and vertical lockups, app icon and social avatar, as SVG and PNG, plus a favicon set.
 - **Starter components.** Button, Badge, Card, StatTile, Eyebrow and TopBar in `components/`, as plain HTML and CSS for both themes.
 
+- **Website.** <https://design.wrld.ai> shows and serves the system: logo downloads, color, type, tokens, live components and a guide for agents at `/llms.txt`. The stylesheets, tokens, fonts and logos can be linked from other sites.
+
 ### Known limits
 
 - At 16 px the Radial Burst favicon reads as a soft disc. It is legible from 32 px.

@@ -1,0 +1,59 @@
+# WRLD.AI Design System
+
+> The brand book, logo files, tokens, fonts and components for WRLD.AI, the Managed AI Service Provider from WRLD. Everything on this site is public and read-only. The source is https://github.com/WRLDInc/Design.WRLD.AI.
+
+Positioning line, always exact: Managed Intelligence. Measurable Efficiency.
+Descriptor: WRLD.AI - Managed AI Service Provider
+
+## Rules to keep
+
+- Write WRLD.AI in text. Only the logo artwork reads WRLD AI.
+- Dark first, on #0F0F0F. Light is the second theme: data-theme="light" on the html element.
+- Build with role tokens such as accent, ink and surface-1, not hex values. Use accent-ink for blue text.
+- The label on an accent button is near-black. White on Electric Blue does not pass contrast.
+- The Catalyst Node is the logo. The Radial Burst is for the social avatar and the favicon only. Never merge, redraw, recolor or crop them, and never even out the spokes.
+- Color logo files go on near-black. On light, use black or dark grey.
+- All three typefaces are provisional: Barlow Semi Condensed, Barlow and Ubuntu Mono. WRLD Gothic Bold and WRLD Mono do not exist as files yet.
+- Say "AI-assisted". Use only the approved claims in the WRLD.AI brief. Never invent a customer, a price, a result or a percentage.
+- Sentence case for buttons and labels. No emoji. Plain ASCII punctuation.
+
+## Read first
+
+- [Brand book](https://design.wrld.ai/README.md): positioning, voice, color, type, marks, components and how to use the system.
+- [WRLD.AI brief](https://design.wrld.ai/brand/wrld-ai.md): approved claims, claims that need sign-off, and what every piece of copy needs.
+- [Rules shared by all WRLD brands](https://design.wrld.ai/brand/CLAUDE.md): names, values and voice.
+- [Agent skill](https://github.com/WRLDInc/Design.WRLD.AI/blob/main/SKILL.md): how to work with this system step by step.
+
+## Tokens and stylesheets
+
+- [tokens.json](https://design.wrld.ai/tokens/tokens.json): every value with a usage note, for both themes.
+- [tokens.css](https://design.wrld.ai/tokens/tokens.css): the same values as CSS variables.
+- [colors_and_type.css](https://design.wrld.ai/colors_and_type.css): tokens, fonts and base element styles. Load this first.
+- [components.css](https://design.wrld.ai/components/components.css): the component classes. Load it second.
+
+These files can be linked from any site. The fonts load across sites too.
+
+## Components
+
+- [Button](https://design.wrld.ai/components/Button/README.md)
+- [Badge](https://design.wrld.ai/components/Badge/README.md)
+- [Card](https://design.wrld.ai/components/Card/README.md)
+- [StatTile](https://design.wrld.ai/components/StatTile/README.md)
+- [Eyebrow](https://design.wrld.ai/components/Eyebrow/README.md)
+- [TopBar](https://design.wrld.ai/components/TopBar/README.md)
+
+## Logos
+
+- [Every logo file and where it goes](https://design.wrld.ai/assets/logos/README.md)
+- [Horizontal lockup, for near-black](https://design.wrld.ai/assets/logos/svg/lockup-horizontal-color.svg)
+- [Horizontal lockup, for light](https://design.wrld.ai/assets/logos/svg/lockup-horizontal-black.svg)
+- [Catalyst Node, for near-black](https://design.wrld.ai/assets/logos/svg/catalyst-node-color.svg)
+- [Catalyst Node, for light](https://design.wrld.ai/assets/logos/svg/catalyst-node-black.svg)
+- [Social avatar](https://design.wrld.ai/assets/logos/png/social-avatar-1024.png)
+
+Each SVG at /assets/logos/svg/NAME.svg also comes as a transparent PNG at /assets/logos/png/NAME-512.png, NAME-1024.png and NAME-2048.png.
+
+## Help
+
+- [Report an issue](https://github.com/WRLDInc/Design.WRLD.AI/issues/new)
+- [WRLD.Design](https://wrld.design): the parent system, for every other WRLD brand.

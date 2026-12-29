@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WRLD.AI Design System</title>
+    <meta name="description" content="Logo files, color, type, tokens and components for WRLD.AI, the Managed AI Service Provider from WRLD, with the rules for using them.">
+    <link rel="canonical" href="https://design.wrld.ai/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WRLD.AI Design System">
+    <meta property="og:url" content="https://design.wrld.ai/">
+    <meta property="og:title" content="WRLD.AI Design System">
+    <meta property="og:description" content="Logo files, color, type, tokens and components for WRLD.AI, with the rules for using them.">
+    <meta property="og:image" content="https://design.wrld.ai/assets/social/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Managed Intelligence. Measurable Efficiency. Beside it, the WRLD.AI Catalyst Node.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WRLD.AI Design System">
+    <meta name="twitter:description" content="Logo files, color, type, tokens and components for WRLD.AI, with the rules for using them.">
+    <meta name="twitter:image" content="https://design.wrld.ai/assets/social/og-card.png">
+    <meta name="theme-color" content="#0F0F0F">
+    <script src="/site.js"></script>
+    <link rel="icon" href="/assets/logos/favicons/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/logos/favicons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/logos/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/logos/favicons/site.webmanifest">
+    <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/tokens/tokens.css" as="style">
+    <link rel="stylesheet" href="/colors_and_type.css">
+    <link rel="stylesheet" href="/components/components.css">
+    <link rel="stylesheet" href="/site.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top" data-header>
+      <div class="wrap top__bar">
+        <a class="top__home" href="/" aria-label="WRLD.AI Design System home">
+          <img class="on-dark" src="/assets/logos/svg/lockup-horizontal-color.svg" width="149" height="36" alt="">
+          <img class="on-light" src="/assets/logos/svg/lockup-horizontal-black.svg" width="140" height="36" alt="">
+        </a>
+        <nav class="menu" id="menu" aria-label="Main" data-theme="dark" popover>
+          <ul>
+            <li><a href="#logo">Logo</a></li>
+            <li><a href="#color">Color</a></li>
+            <li><a href="#type">Type</a></li>
+            <li><a href="#tokens">Tokens</a></li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#voice">Voice</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li class="menu__talk"><a href="https://wrld.tech/contact">Talk to us</a></li>
+          </ul>
+        </nav>
+        <div class="top__end">
+          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme">
+            <svg class="icon on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="wai-btn wai-btn--secondary top__talk" href="https://wrld.tech/contact">Talk to us</a>
+          <button class="icon-btn top__menu" type="button" popovertarget="menu" aria-label="Menu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="wrap hero__in">
+          <div class="hero__text">
+            <h1 id="hero-title"><span>Managed Intelligence.</span> <span>Measurable Efficiency.</span></h1>
+            <p class="lede">This is the WRLD.AI design system: the logos, color, type, tokens and components for anything we make.</p>
+            <div class="row">
+              <a class="wai-btn wai-btn--primary" href="#logo">Get the logo files</a>
+              <a class="wai-btn wai-btn--secondary" href="#tokens">Use the tokens</a>
+            </div>
+          </div>
+          <div class="hero__mark">
+            <img class="on-dark" src="/assets/logos/svg/catalyst-node-color.svg" width="569" height="554" alt="">
+            <img class="on-light" src="/assets/logos/svg/catalyst-node-black.svg" width="495" height="487" alt="">
+          </div>
+        </div>
+        <p class="wrap hero__base">WRLD.AI - Managed AI Service Provider</p>
+      </section>
+
+      <section class="part" id="logo" aria-labelledby="logo-title">
+        <div class="wrap">
+          <div class="part__head">
+            <h2 id="logo-title">Two marks, two jobs</h2>
+            <p class="lede">They are never merged, swapped or shown side by side as one logo. Every file below sits on the ground it was drawn for.</p>
+          </div>
+          <div class="ruled marks">
+            <div class="mark">
+              <div class="mark__ground" data-theme="light"><img src="/assets/logos/svg/catalyst-node-black.svg" width="495" height="487" alt=""></div>
+              <div class="mark__about">
+                <h3>Catalyst Node</h3>
+                <p>The logo: sixteen nodes on spokes of uneven length around one core, and the unevenness is the design.</p>
+              </div>
+            </div>
+            <div class="mark">
+              <div class="mark__ground" data-theme="dark"><img src="/assets/logos/svg/radial-burst-color.svg" width="501" height="510" alt=""></div>
+              <div class="mark__about">
+                <h3>Radial Burst</h3>
+                <p>The social avatar and favicon, and nothing else: sixteen spokes around an open ring, ending in squares and circles.</p>
+              </div>
+            </div>
+          </div>
+
+        <div class="files">
+          <h3 id="files-lockup-h">Horizontal lockups</h3>
+          <p class="files__note">The default logo.</p>
+          <ul class="ruled files__grid" aria-labelledby="files-lockup-h">
+            <li class="file file--half">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/lockup-horizontal-color.svg" width="480" height="116" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Color</p>
+                <p class="file__note">First choice on near-black</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-horizontal-color.svg" download>SVG<span class="sr"> of the color horizontal lockup</span></a> <a href="/assets/logos/png/lockup-horizontal-color-1024.png" download>PNG<span class="sr"> of the color horizontal lockup</span></a></p>
+              </div>
+            </li>
+            <li class="file file--half">
+              <div class="file__ground" data-theme="light"><img src="/assets/logos/svg/lockup-horizontal-black.svg" width="480" height="123" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Black</p>
+                <p class="file__note">First choice on light</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-horizontal-black.svg" download>SVG<span class="sr"> of the black horizontal lockup</span></a> <a href="/assets/logos/png/lockup-horizontal-black-1024.png" download>PNG<span class="sr"> of the black horizontal lockup</span></a></p>
+              </div>
+            </li>
+            <li class="file file--third">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/lockup-horizontal-white.svg" width="400" height="104" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">White</p>
+                <p class="file__note">One color, on dark</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-horizontal-white.svg" download>SVG<span class="sr"> of the white horizontal lockup</span></a> <a href="/assets/logos/png/lockup-horizontal-white-1024.png" download>PNG<span class="sr"> of the white horizontal lockup</span></a></p>
+              </div>
+            </li>
+            <li class="file file--third">
+              <div class="file__ground" data-theme="light"><img src="/assets/logos/svg/lockup-horizontal-darkgrey.svg" width="400" height="104" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Dark grey</p>
+                <p class="file__note">Quiet use on light</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-horizontal-darkgrey.svg" download>SVG<span class="sr"> of the dark grey horizontal lockup</span></a> <a href="/assets/logos/png/lockup-horizontal-darkgrey-1024.png" download>PNG<span class="sr"> of the dark grey horizontal lockup</span></a></p>
+              </div>
+            </li>
+            <li class="file file--third">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/lockup-horizontal-lightgrey.svg" width="400" height="104" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Light grey</p>
+                <p class="file__note">Quiet use on dark</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-horizontal-lightgrey.svg" download>SVG<span class="sr"> of the light grey horizontal lockup</span></a> <a href="/assets/logos/png/lockup-horizontal-lightgrey-1024.png" download>PNG<span class="sr"> of the light grey horizontal lockup</span></a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="files">
+          <h3 id="files-node">Catalyst Node</h3>
+          <p class="files__note">The mark alone, 24px or larger.</p>
+          <ul class="ruled files__grid" aria-labelledby="files-node">
+            <li class="file file--third">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/catalyst-node-color.svg" width="400" height="390" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Color</p>
+                <p class="file__note">Large, on near-black</p>
+                <p class="file__links"><a href="/assets/logos/svg/catalyst-node-color.svg" download>SVG<span class="sr"> of the color Catalyst Node</span></a> <a href="/assets/logos/png/catalyst-node-color-1024.png" download>PNG<span class="sr"> of the color Catalyst Node</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="light"><img src="/assets/logos/svg/catalyst-node-black.svg" width="400" height="393" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Black</p>
+                <p class="file__note">On light</p>
+                <p class="file__links"><a href="/assets/logos/svg/catalyst-node-black.svg" download>SVG<span class="sr"> of the black Catalyst Node</span></a> <a href="/assets/logos/png/catalyst-node-black-1024.png" download>PNG<span class="sr"> of the black Catalyst Node</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/catalyst-node-white.svg" width="400" height="396" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">White</p>
+                <p class="file__note">On dark</p>
+                <p class="file__links"><a href="/assets/logos/svg/catalyst-node-white.svg" download>SVG<span class="sr"> of the white Catalyst Node</span></a> <a href="/assets/logos/png/catalyst-node-white-1024.png" download>PNG<span class="sr"> of the white Catalyst Node</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="light"><img src="/assets/logos/svg/catalyst-node-darkgrey.svg" width="400" height="393" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Dark grey</p>
+                <p class="file__note">Quiet, on light</p>
+                <p class="file__links"><a href="/assets/logos/svg/catalyst-node-darkgrey.svg" download>SVG<span class="sr"> of the dark grey Catalyst Node</span></a> <a href="/assets/logos/png/catalyst-node-darkgrey-1024.png" download>PNG<span class="sr"> of the dark grey Catalyst Node</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/catalyst-node-lightgrey.svg" width="400" height="393" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Light grey</p>
+                <p class="file__note">Quiet, on dark</p>
+                <p class="file__links"><a href="/assets/logos/svg/catalyst-node-lightgrey.svg" download>SVG<span class="sr"> of the light grey Catalyst Node</span></a> <a href="/assets/logos/png/catalyst-node-lightgrey-1024.png" download>PNG<span class="sr"> of the light grey Catalyst Node</span></a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="files">
+          <h3 id="files-lockup-v">Vertical lockups</h3>
+          <p class="files__note">For tall or centered spaces. There is no version for light grounds.</p>
+          <ul class="ruled files__grid" aria-labelledby="files-lockup-v">
+            <li class="file file--third">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/lockup-vertical-color.svg" width="400" height="296" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Color</p>
+                <p class="file__note">First choice on near-black</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-vertical-color.svg" download>SVG<span class="sr"> of the color vertical lockup</span></a> <a href="/assets/logos/png/lockup-vertical-color-1024.png" download>PNG<span class="sr"> of the color vertical lockup</span></a></p>
+              </div>
+            </li>
+            <li class="file file--third">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/lockup-vertical-gradient.svg" width="400" height="335" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Gradient</p>
+                <p class="file__note">Smaller wordmark, on near-black</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-vertical-gradient.svg" download>SVG<span class="sr"> of the gradient vertical lockup</span></a> <a href="/assets/logos/png/lockup-vertical-gradient-1024.png" download>PNG<span class="sr"> of the gradient vertical lockup</span></a></p>
+              </div>
+            </li>
+            <li class="file file--third">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/lockup-vertical-white.svg" width="400" height="334" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">White</p>
+                <p class="file__note">One color, on dark</p>
+                <p class="file__links"><a href="/assets/logos/svg/lockup-vertical-white.svg" download>SVG<span class="sr"> of the white vertical lockup</span></a> <a href="/assets/logos/png/lockup-vertical-white-1024.png" download>PNG<span class="sr"> of the white vertical lockup</span></a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="files">
+          <h3 id="files-wordmark">Wordmarks</h3>
+          <p class="files__note">The name alone, where the Catalyst Node is already on the page.</p>
+          <ul class="ruled files__grid" aria-labelledby="files-wordmark">
+            <li class="file file--third">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/wordmark-gradient.svg" width="400" height="78" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Gradient</p>
+                <p class="file__note">On near-black</p>
+                <p class="file__links"><a href="/assets/logos/svg/wordmark-gradient.svg" download>SVG<span class="sr"> of the gradient wordmark</span></a> <a href="/assets/logos/png/wordmark-gradient-1024.png" download>PNG<span class="sr"> of the gradient wordmark</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="light"><img src="/assets/logos/svg/wordmark-black.svg" width="400" height="79" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Black</p>
+                <p class="file__note">On light</p>
+                <p class="file__links"><a href="/assets/logos/svg/wordmark-black.svg" download>SVG<span class="sr"> of the black wordmark</span></a> <a href="/assets/logos/png/wordmark-black-1024.png" download>PNG<span class="sr"> of the black wordmark</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/wordmark-white.svg" width="400" height="79" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">White</p>
+                <p class="file__note">On dark</p>
+                <p class="file__links"><a href="/assets/logos/svg/wordmark-white.svg" download>SVG<span class="sr"> of the white wordmark</span></a> <a href="/assets/logos/png/wordmark-white-1024.png" download>PNG<span class="sr"> of the white wordmark</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="light"><img src="/assets/logos/svg/wordmark-darkgrey.svg" width="400" height="80" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Dark grey</p>
+                <p class="file__note">Quiet, on light</p>
+                <p class="file__links"><a href="/assets/logos/svg/wordmark-darkgrey.svg" download>SVG<span class="sr"> of the dark grey wordmark</span></a> <a href="/assets/logos/png/wordmark-darkgrey-1024.png" download>PNG<span class="sr"> of the dark grey wordmark</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/wordmark-lightgrey.svg" width="400" height="80" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Light grey</p>
+                <p class="file__note">Quiet, on dark</p>
+                <p class="file__links"><a href="/assets/logos/svg/wordmark-lightgrey.svg" download>SVG<span class="sr"> of the light grey wordmark</span></a> <a href="/assets/logos/png/wordmark-lightgrey-1024.png" download>PNG<span class="sr"> of the light grey wordmark</span></a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="files-pair">
+        <div class="files files--app">
+          <h3 id="files-app">App icon</h3>
+          <p class="files__note">The Catalyst Node on a tile.</p>
+          <ul class="ruled files__grid" aria-labelledby="files-app">
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/app-icon.svg" width="400" height="399" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">With glow</p>
+                <p class="file__note">On a dark page or slide</p>
+                <p class="file__links"><a href="/assets/logos/svg/app-icon.svg" download>SVG<span class="sr"> of the app icon with glow</span></a> <a href="/assets/logos/png/app-icon-1024.png" download>PNG<span class="sr"> of the app icon with glow</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="light"><img src="/assets/logos/svg/app-icon-tile.svg" width="400" height="400" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Tile alone</p>
+                <p class="file__note">Anywhere else</p>
+                <p class="file__links"><a href="/assets/logos/svg/app-icon-tile.svg" download>SVG<span class="sr"> of the app icon tile</span></a> <a href="/assets/logos/png/app-icon-tile-1024.png" download>PNG<span class="sr"> of the app icon tile</span></a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="files files--burst">
+          <h3 id="files-burst">Radial Burst</h3>
+          <p class="files__note">Social avatar and favicon only.</p>
+          <ul class="ruled files__grid" aria-labelledby="files-burst">
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/social-avatar.svg" width="400" height="400" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Social avatar</p>
+                <p class="file__note">Upload the PNG</p>
+                <p class="file__links"><a href="/assets/logos/svg/social-avatar.svg" download>SVG<span class="sr"> of the social avatar</span></a> <a href="/assets/logos/png/social-avatar-1024.png" download>PNG<span class="sr"> of the social avatar</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/favicon.svg" width="400" height="398" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Favicon</p>
+                <p class="file__note">Browser tab</p>
+                <p class="file__links"><a href="/assets/logos/svg/favicon.svg" download>SVG<span class="sr"> of the favicon</span></a> <a href="/assets/logos/png/favicon-1024.png" download>PNG<span class="sr"> of the favicon</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/radial-burst-color.svg" width="400" height="407" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">Color, no disc</p>
+                <p class="file__note">For avatar sizes</p>
+                <p class="file__links"><a href="/assets/logos/svg/radial-burst-color.svg" download>SVG<span class="sr"> of the color Radial Burst</span></a> <a href="/assets/logos/png/radial-burst-color-1024.png" download>PNG<span class="sr"> of the color Radial Burst</span></a></p>
+              </div>
+            </li>
+            <li class="file">
+              <div class="file__ground" data-theme="dark"><img src="/assets/logos/svg/radial-burst-white.svg" width="400" height="403" alt="" loading="lazy"></div>
+              <div class="file__about">
+                <p class="file__name">White, no tile</p>
+                <p class="file__note">For favicon sizes</p>
+                <p class="file__links"><a href="/assets/logos/svg/radial-burst-white.svg" download>SVG<span class="sr"> of the white Radial Burst</span></a> <a href="/assets/logos/png/radial-burst-white-1024.png" download>PNG<span class="sr"> of the white Radial Burst</span></a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        </div>
+
+          <p class="note">PNG downloads are transparent, 1024px on the longest side. The 512px and 2048px sizes are in <a href="https://github.com/WRLDInc/Design.WRLD.AI/tree/main/assets/logos/png">the PNG folder on GitHub</a>.</p>
+
+          <div class="ruled rules">
+            <div>
+              <h3>Do</h3>
+              <ul>
+                <li>Match the file to the ground: color on near-black, black or dark grey on light.</li>
+                <li>Leave clear space on every side equal to the outer diameter of the core ring. That is about one eighth of the width of the Catalyst Node.</li>
+                <li>Keep the horizontal lockup 120px wide or more. Below that, use the Catalyst Node alone, down to 24px.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Do not</h3>
+              <ul>
+                <li>Even out the spokes, or redraw, recolor, rotate, stretch or crop a mark.</li>
+                <li>Build a lockup from separate files, or add a shadow to one.</li>
+                <li>Type the name as a logo. The artwork reads WRLD AI; in text it is always WRLD.AI.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" id="color" aria-labelledby="color-title">
+        <div class="wrap">
+          <div class="part__head">
+            <h2 id="color-title">Near-black ground, blue action</h2>
+            <p class="lede">Seven brand colors. Press one to copy its value. The ratios are WCAG contrast: text needs 4.5:1, and large text, icons and focus rings need 3:1.</p>
+          </div>
+          <ul class="ruled swatches">
+          <li class="swatch swatch--near-black">
+            <h3 class="swatch__name">Near-Black</h3>
+            <p class="swatch__token"><code>near-black</code></p>
+            <p class="swatch__job">Ground on dark, text on light</p>
+            <dl class="swatch__ratios">
+              <div><dt>On near-black</dt> <dd>1.00:1</dd></div>
+              <div><dt>On white</dt> <dd>19.17:1</dd></div>
+            </dl>
+            <button class="swatch__copy" type="button" data-copy="#0F0F0F"><span class="sr">Copy </span><span data-copy-label>#0F0F0F</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </li>
+          <li class="swatch swatch--white">
+            <h3 class="swatch__name">White</h3>
+            <p class="swatch__token"><code>white</code></p>
+            <p class="swatch__job">Ground on light</p>
+            <dl class="swatch__ratios">
+              <div><dt>On near-black</dt> <dd>19.17:1</dd></div>
+              <div><dt>On white</dt> <dd>1.00:1</dd></div>
+            </dl>
+            <button class="swatch__copy" type="button" data-copy="#FFFFFF"><span class="sr">Copy </span><span data-copy-label>#FFFFFF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </li>
+          <li class="swatch swatch--electric-blue">
+            <h3 class="swatch__name">Electric Blue</h3>
+            <p class="swatch__token"><code>electric-blue</code></p>
+            <p class="swatch__job">Primary action</p>
+            <dl class="swatch__ratios">
+              <div><dt>On near-black</dt> <dd>4.81:1</dd></div>
+              <div><dt>On white</dt> <dd>3.98:1</dd></div>
+            </dl>
+            <button class="swatch__copy" type="button" data-copy="#007FEE"><span class="sr">Copy </span><span data-copy-label>#007FEE</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </li>
+          <li class="swatch swatch--cyan">
+            <h3 class="swatch__name">Cyan</h3>
+            <p class="swatch__token"><code>cyan</code></p>
+            <p class="swatch__job">Signal, and focus on dark</p>
+            <dl class="swatch__ratios">
+              <div><dt>On near-black</dt> <dd>7.50:1</dd></div>
+              <div><dt>On white</dt> <dd>2.56:1</dd></div>
+            </dl>
+            <button class="swatch__copy" type="button" data-copy="#00ADEE"><span class="sr">Copy </span><span data-copy-label>#00ADEE</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </li>
+          <li class="swatch swatch--ultraviolet">
+            <h3 class="swatch__name">Ultraviolet</h3>
+            <p class="swatch__token"><code>ultraviolet</code></p>
+            <p class="swatch__job">Emphasis, used sparingly</p>
+            <dl class="swatch__ratios">
+              <div><dt>On near-black</dt> <dd>4.21:1</dd></div>
+              <div><dt>On white</dt> <dd>4.55:1</dd></div>
+            </dl>
+            <button class="swatch__copy" type="button" data-copy="#6C5CFF"><span class="sr">Copy </span><span data-copy-label>#6C5CFF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </li>
+          <li class="swatch swatch--optimization-lime">
+            <h3 class="swatch__name">Optimization Lime</h3>
+            <p class="swatch__token"><code>optimization-lime</code></p>
+            <p class="swatch__job">Success and metrics</p>
+            <dl class="swatch__ratios">
+              <div><dt>On near-black</dt> <dd>12.58:1</dd></div>
+              <div><dt>On white</dt> <dd>1.52:1</dd></div>
+            </dl>
+            <button class="swatch__copy" type="button" data-copy="#9BE564"><span class="sr">Copy </span><span data-copy-label>#9BE564</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </li>
+          <li class="swatch swatch--warm-amber">
+            <h3 class="swatch__name">Restrained Warm Amber</h3>
+            <p class="swatch__token"><code>warm-amber</code></p>
+            <p class="swatch__job">Upgrade and purchase moments only</p>
+            <dl class="swatch__ratios">
+              <div><dt>On near-black</dt> <dd>8.04:1</dd></div>
+              <div><dt>On white</dt> <dd>2.38:1</dd></div>
+            </dl>
+            <button class="swatch__copy" type="button" data-copy="#EE9300"><span class="sr">Copy </span><span data-copy-label>#EE9300</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+          </li>
+          </ul>
+
+          <div class="part__sub">
+            <h3 id="roles-title">Build with roles, not brand names</h3>
+            <p>A role changes with the theme, so one stylesheet works on both. The label on an <code>accent</code> fill is <code>near-black</code>, because white on Electric Blue does not pass.</p>
+          </div>
+          <table class="roles" aria-labelledby="roles-title">
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Dark</th>
+                <th scope="col">Light</th>
+                <th scope="col">Use it for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>surface-0</code></th>
+                <td><span class="chip role--surface-0" data-theme="dark"></span>#0F0F0F</td>
+                <td><span class="chip role--surface-0" data-theme="light"></span>#FFFFFF</td>
+                <td>Page background</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>surface-1</code></th>
+                <td><span class="chip role--surface-1" data-theme="dark"></span>#18181B</td>
+                <td><span class="chip role--surface-1" data-theme="light"></span>#FAFAFA</td>
+                <td>Cards, top bar</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>surface-2</code></th>
+                <td><span class="chip role--surface-2" data-theme="dark"></span>#27272A</td>
+                <td><span class="chip role--surface-2" data-theme="light"></span>#F4F4F5</td>
+                <td>Inset tiles, code blocks</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>border</code></th>
+                <td><span class="chip role--border" data-theme="dark"></span>#3F3F46</td>
+                <td><span class="chip role--border" data-theme="light"></span>#E4E4E7</td>
+                <td>Dividers and card edges</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ink</code></th>
+                <td><span class="chip role--ink" data-theme="dark"></span>#FAFAFA</td>
+                <td><span class="chip role--ink" data-theme="light"></span>#0F0F0F</td>
+                <td>Main text</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ink-muted</code></th>
+                <td><span class="chip role--ink-muted" data-theme="dark"></span>#A1A1AA</td>
+                <td><span class="chip role--ink-muted" data-theme="light"></span>#52525B</td>
+                <td>Secondary text</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>accent</code></th>
+                <td><span class="chip role--accent" data-theme="dark"></span>#007FEE</td>
+                <td><span class="chip role--accent" data-theme="light"></span>#007FEE</td>
+                <td>Primary button fill</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>accent-ink</code></th>
+                <td><span class="chip role--accent-ink" data-theme="dark"></span>#3399F5</td>
+                <td><span class="chip role--accent-ink" data-theme="light"></span>#0066C0</td>
+                <td>Links and any blue text</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>focus</code></th>
+                <td><span class="chip role--focus" data-theme="dark"></span>#00ADEE</td>
+                <td><span class="chip role--focus" data-theme="light"></span>#007FEE</td>
+                <td>Focus rings</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>success</code></th>
+                <td><span class="chip role--success" data-theme="dark"></span>#9BE564</td>
+                <td><span class="chip role--success" data-theme="light"></span>#9BE564</td>
+                <td>Success fills, and success icons on dark</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>success-ink</code></th>
+                <td><span class="chip role--success-ink" data-theme="dark"></span>#9BE564</td>
+                <td><span class="chip role--success-ink" data-theme="light"></span>#3A7415</td>
+                <td>Positive figures, success text, and success icons on light</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>emphasis</code></th>
+                <td><span class="chip role--emphasis" data-theme="dark"></span>#6C5CFF</td>
+                <td><span class="chip role--emphasis" data-theme="light"></span>#6C5CFF</td>
+                <td>Sparing emphasis: large text or an icon</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="part" id="type" aria-labelledby="type-title">
+        <div class="wrap">
+          <div class="part__head">
+            <h2 id="type-title">Three provisional faces</h2>
+            <p class="lede">The brand calls for WRLD Gothic Bold and WRLD Mono. Those files do not exist yet, so other faces stand in. When they arrive, the tokens change and your CSS stays the same.</p>
+          </div>
+          <div class="ruled faces">
+            <article class="face">
+              <div class="face__about">
+                <h3>Barlow Semi Condensed</h3>
+                <p>Headings, in capitals. Provisional: it stands in for WRLD Gothic Bold.</p>
+                <p class="face__use">600 and 700<br><code>var(--font-display)</code></p>
+              </div>
+              <div class="face__show">
+                <p class="face__display">The agent drafts.<br>You review and send.</p>
+                <p class="face__sizes"><span>48</span> <span>36</span> <span>28</span> <span>22</span> <span>18</span> <span>16</span></p>
+                <p class="face__small">Heading sizes 1 to 6, in pixels.</p>
+              </div>
+            </article>
+            <article class="face">
+              <div class="face__about">
+                <h3>Barlow</h3>
+                <p>Body text and interface. Provisional: the brand has not named a body face.</p>
+                <p class="face__use">400 and 500<br><code>var(--font-body)</code></p>
+              </div>
+              <div class="face__show">
+                <p class="face__body">The agent drafts your client status updates from Outlook. <strong>You review and send.</strong> We scope the agent with you, run a pilot, then move it to production.</p>
+                <p class="face__small">Small text is 14px, for notes and captions.</p>
+              </div>
+            </article>
+            <article class="face">
+              <div class="face__about">
+                <h3>Ubuntu Mono</h3>
+                <p>Code and technical labels. Provisional: it stands in for WRLD Mono.</p>
+                <p class="face__use">400 and 700<br><code>var(--font-mono)</code></p>
+              </div>
+              <div class="face__show">
+                <pre class="face__mono" tabindex="0" role="region" aria-label="Code specimen"><code>.notice {
+  color: var(--ink);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}</code></pre>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" id="tokens" aria-labelledby="tokens-title">
+        <div class="wrap">
+          <div class="part__head">
+            <h2 id="tokens-title">Link one stylesheet, get every value</h2>
+            <p class="lede">Color for both themes, type, spacing, radius, shadow and motion. The same set comes as CSS variables and as JSON with a usage note on each value.</p>
+          </div>
+          <div class="use">
+            <div class="use__code">
+              <pre tabindex="0" role="region" aria-label="Markup that loads the design system"><code id="snippet">&lt;html lang="en" data-theme="dark"&gt;
+  &lt;head&gt;
+    &lt;link rel="stylesheet"
+      href="https://design.wrld.ai/colors_and_type.css"&gt;
+    &lt;link rel="stylesheet"
+      href="https://design.wrld.ai/components/components.css"&gt;
+  &lt;/head&gt;
+&lt;/html&gt;</code></pre>
+              <button class="wai-btn wai-btn--secondary use__copy" type="button" data-copy-from="snippet"><span data-copy-label>Copy markup</span></button>
+            </div>
+            <ul class="use__files">
+              <li><a href="/tokens/tokens.json">tokens.json</a><span>The source of truth, for other tools and for agents.</span></li>
+              <li><a href="/tokens/tokens.css">tokens.css</a><span>The same values as CSS variables, for both themes.</span></li>
+              <li><a href="/colors_and_type.css">colors_and_type.css</a><span>The tokens, plus fonts and base styles. Start here.</span></li>
+            </ul>
+          </div>
+          <div class="ruled scales">
+            <div>
+              <h3>Spacing</h3>
+              <ul class="scale">
+              <li><code>space-1</code> <span class="scale__px">4px</span> <span class="scale__bar scale__bar--1"></span></li>
+              <li><code>space-2</code> <span class="scale__px">8px</span> <span class="scale__bar scale__bar--2"></span></li>
+              <li><code>space-3</code> <span class="scale__px">12px</span> <span class="scale__bar scale__bar--3"></span></li>
+              <li><code>space-4</code> <span class="scale__px">16px</span> <span class="scale__bar scale__bar--4"></span></li>
+              <li><code>space-5</code> <span class="scale__px">20px</span> <span class="scale__bar scale__bar--5"></span></li>
+              <li><code>space-6</code> <span class="scale__px">24px</span> <span class="scale__bar scale__bar--6"></span></li>
+              <li><code>space-8</code> <span class="scale__px">32px</span> <span class="scale__bar scale__bar--8"></span></li>
+              <li><code>space-10</code> <span class="scale__px">40px</span> <span class="scale__bar scale__bar--10"></span></li>
+              <li><code>space-12</code> <span class="scale__px">48px</span> <span class="scale__bar scale__bar--12"></span></li>
+              <li><code>space-16</code> <span class="scale__px">64px</span> <span class="scale__bar scale__bar--16"></span></li>
+              <li><code>space-20</code> <span class="scale__px">80px</span> <span class="scale__bar scale__bar--20"></span></li>
+              <li><code>space-30</code> <span class="scale__px">120px</span> <span class="scale__bar scale__bar--30"></span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Radius</h3>
+              <ul class="corners">
+              <li><span class="corner corner--sm"></span> <code>radius-sm</code> <span class="corners__px">4px</span> <span class="corners__use">Inputs</span></li>
+              <li><span class="corner corner--md"></span> <code>radius-md</code> <span class="corners__px">8px</span> <span class="corners__use">Buttons</span></li>
+              <li><span class="corner corner--lg"></span> <code>radius-lg</code> <span class="corners__px">12px</span> <span class="corners__use">Cards and tiles</span></li>
+              <li><span class="corner corner--pill"></span> <code>radius-pill</code> <span class="corners__px">9999px</span> <span class="corners__use">Badges</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" id="components" aria-labelledby="components-title">
+        <div class="wrap">
+          <div class="part__head">
+            <h2 id="components-title">Six starter components</h2>
+            <p class="lede">Plain HTML and CSS, running live in the theme you are looking at. Switch it at the top of the page and they follow.</p>
+          </div>
+          <div class="ruled lives">
+          <article class="live live--full">
+            <div class="live__stage">
+              <header class="wai-topbar">
+                <a class="wai-topbar__home" href="#components" aria-label="WRLD.AI home, example">
+                  <img class="wai-topbar__logo wai-topbar__logo--on-dark" src="/assets/logos/svg/lockup-horizontal-color.svg" width="149" height="36" alt="" loading="lazy">
+                  <img class="wai-topbar__logo wai-topbar__logo--on-light" src="/assets/logos/svg/lockup-horizontal-black.svg" width="141" height="36" alt="" loading="lazy">
+                </a>
+                <div class="wai-topbar__menu">
+                  <nav class="wai-topbar__nav" aria-label="Example">
+                    <a class="wai-topbar__link" href="#components" aria-current="page">Services</a>
+                    <a class="wai-topbar__link" href="#components">Agents</a>
+                  </nav>
+                  <a class="wai-btn wai-btn--secondary" href="#components">Start a conversation</a>
+                </div>
+              </header>
+            </div>
+            <div class="live__about">
+              <h3>TopBar</h3>
+              <p>The logo, up to four links and one action. It shows the right logo for the theme.</p>
+              <a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/components/TopBar/README.md">TopBar README</a>
+            </div>
+          </article>
+          <article class="live">
+            <div class="live__stage">
+              <div class="row">
+                <button class="wai-btn wai-btn--primary" type="button">Approve draft</button>
+                <button class="wai-btn wai-btn--secondary" type="button">Edit first</button>
+                <button class="wai-btn wai-btn--ghost" type="button">Skip</button>
+                <button class="wai-btn wai-btn--secondary" type="button" disabled>Sent</button>
+              </div>
+            </div>
+            <div class="live__about">
+              <h3>Button</h3>
+              <p>Starts an action. One primary button in a view, never two.</p>
+              <a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/components/Button/README.md">Button README</a>
+            </div>
+          </article>
+          <article class="live">
+            <div class="live__stage">
+              <div class="row">
+                <span class="wai-badge">Scoping</span>
+                <span class="wai-badge wai-badge--accent">In pilot</span>
+                <span class="wai-badge wai-badge--success">In production</span>
+              </div>
+            </div>
+            <div class="live__about">
+              <h3>Badge</h3>
+              <p>The state or type of the thing beside it, always in words.</p>
+              <a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/components/Badge/README.md">Badge README</a>
+            </div>
+          </article>
+          <article class="live">
+            <div class="live__stage">
+              <article class="wai-card">
+                <span class="wai-badge wai-badge--accent">In pilot</span>
+                <h4 class="wai-card__title">Ticket summary agent</h4>
+                <p class="wai-card__text">Drafts a weekly summary of your support inbox in Outlook. A team lead reads it before it goes out.</p>
+                <div class="wai-card__actions">
+                  <button class="wai-btn wai-btn--secondary" type="button">Review draft</button>
+                </div>
+              </article>
+            </div>
+            <div class="live__about">
+              <h3>Card</h3>
+              <p>One agent, workflow or step, in a set people scan.</p>
+              <a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/components/Card/README.md">Card README</a>
+            </div>
+          </article>
+          <article class="live">
+            <div class="live__stage">
+              <div>
+                <p class="wai-eyebrow">Agent scoping</p>
+                <h4 class="live__heading">Who checks the work</h4>
+              </div>
+            </div>
+            <div class="live__about">
+              <h3>Eyebrow</h3>
+              <p>The short label above a heading, used where the heading alone does not say where you are.</p>
+              <a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/components/Eyebrow/README.md">Eyebrow README</a>
+            </div>
+          </article>
+          <article class="live live--full">
+            <div class="live__stage">
+              <div class="wai-stats">
+                <div class="wai-stat">
+                  <p class="wai-stat__label">Tickets summarized this week</p>
+                  <p class="wai-stat__value">42</p>
+                  <p class="wai-stat__delta wai-stat__delta--up"><svg class="wai-stat__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg> Up 6 from last week</p>
+                  <p class="wai-stat__note">Sample data</p>
+                </div>
+                <div class="wai-stat">
+                  <p class="wai-stat__label">Drafts waiting for review</p>
+                  <p class="wai-stat__value">3</p>
+                  <p class="wai-stat__delta wai-stat__delta--down"><svg class="wai-stat__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg> Down 2 from last week</p>
+                  <p class="wai-stat__note">Sample data</p>
+                </div>
+                <div class="wai-stat">
+                  <p class="wai-stat__label">Status updates drafted</p>
+                  <p class="wai-stat__value">18</p>
+                  <p class="wai-stat__delta"><svg class="wai-stat__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg> No change from last week</p>
+                  <p class="wai-stat__note">Sample data</p>
+                </div>
+              </div>
+            </div>
+            <div class="live__about">
+              <h3>StatTile</h3>
+              <p>One figure and how it changed. Tiles inside <code>.wai-stats</code> line up across a row.</p>
+              <a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/components/StatTile/README.md">StatTile README</a>
+            </div>
+          </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" id="voice" aria-labelledby="voice-title">
+        <div class="wrap">
+          <div class="part__head">
+            <h2 id="voice-title">Say what the work is</h2>
+            <p class="lede">Confident, direct and warm. Name the task, the tool and who checks the result. Make AI sound useful, not magical.</p>
+          </div>
+          <table class="voice" aria-label="Copy to write, and copy to avoid">
+            <thead>
+              <tr><th scope="col">Write</th><th scope="col">Not</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>"The agent drafts your client status updates from Outlook. You review and send."</td><td>"Revolutionary AI that 10x's your team overnight."</td></tr>
+              <tr><td>"A weekly summary of your Teams channel, ready to read."</td><td>"Unlock the power of intelligent automation."</td></tr>
+              <tr><td>"We scope the agent with you, run a pilot, then move it to production."</td><td>"Go fully autonomous in days."</td></tr>
+              <tr><td>"Start a conversation"</td><td>"Buy now"</td></tr>
+            </tbody>
+          </table>
+          <div class="line">
+            <h3>The approved line</h3>
+            <div>
+              <p class="line__text">Managed Intelligence. Measurable Efficiency.</p>
+              <p>Use it exactly as written, with both periods and both capitals, and never put a percentage after it. The descriptor beside it is WRLD.AI - Managed AI Service Provider.</p>
+              <button class="wai-btn wai-btn--secondary" type="button" data-copy="Managed Intelligence. Measurable Efficiency."><span data-copy-label>Copy the line</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" id="resources" aria-labelledby="resources-title">
+        <div class="wrap">
+          <div class="part__head">
+            <h2 id="resources-title">Source and guides</h2>
+            <p class="lede">This site is built from one public repository. Read the brand book first; it stands on its own.</p>
+          </div>
+          <ul class="ruled links">
+            <li><h3><a href="/README.md">Brand book</a></h3><p>The full rules: positioning, voice, color, type, marks and components.</p></li>
+            <li><h3><a href="https://github.com/WRLDInc/Design.WRLD.AI">GitHub repository</a></h3><p>Tokens, fonts, logos, components and the scripts that make them.</p></li>
+            <li><h3><a href="https://github.com/WRLDInc/Design.WRLD.AI/issues/new">Report an issue</a></h3><p>Something is wrong or missing. Say what you were making.</p></li>
+            <li><h3><a href="/llms.txt">llms.txt</a></h3><p>A plain-text guide to this site for AI agents.</p></li>
+            <li><h3><a href="https://github.com/WRLDInc/Design.WRLD.AI/blob/main/SKILL.md">SKILL.md</a></h3><p>The skill that lets an agent design for WRLD.AI.</p></li>
+            <li><h3><a href="https://wrld.design">WRLD.Design</a></h3><p>The parent system, for every other WRLD brand.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="wrap">
+          <h2 id="closing-title">Building something for WRLD.AI?</h2>
+          <p class="lede">Take what you need from the system, or tell us what you are making and we will help you design it.</p>
+          <div class="row">
+            <a class="wai-btn wai-btn--primary" href="https://wrld.tech/contact">Start a conversation</a>
+            <a class="wai-btn wai-btn--secondary" href="/README.md">Read the brand book</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <div class="foot__logo">
+          <img class="on-dark" src="/assets/logos/svg/lockup-horizontal-color.svg" width="149" height="36" alt="">
+          <img class="on-light" src="/assets/logos/svg/lockup-horizontal-black.svg" width="140" height="36" alt="">
+        </div>
+        <nav aria-label="WRLD sites">
+          <ul>
+            <li><a href="https://wrld.ai">WRLD.AI</a></li>
+            <li><a href="https://wrld.tech">WRLD.Tech</a></li>
+            <li><a href="https://wrld.host">WRLD.Host</a></li>
+            <li><a href="https://wrld.design">WRLD.Design</a></li>
+            <li><a href="https://wrld.one">WRLD.One</a></li>
+          </ul>
+        </nav>
+        <p>(c) 2026 WRLD Inc.</p>
+      </div>
+    </footer>
+    <p class="sr" role="status" data-copy-status></p>
+  </body>
+</html>

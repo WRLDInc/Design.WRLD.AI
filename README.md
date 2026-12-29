@@ -222,7 +222,7 @@ The starter set has six components: Button, Badge, Card, StatTile, Eyebrow and T
 | Button | `.wai-btn` | `.wai-btn--primary`, `.wai-btn--secondary`, `.wai-btn--ghost`. Always add one | Actions, and links that need the weight of a button |
 | Badge | `.wai-badge` | `.wai-badge--accent`, `.wai-badge--success` | The state or type of the thing beside it |
 | Card | `.wai-card` | `.wai-card--link` makes the whole card one link | One agent, workflow or step, in a set |
-| StatTile | `.wai-stat` | `.wai-stat__delta--up` and `.wai-stat__delta--down`, on the change line | One figure and how it changed |
+| StatTile | `.wai-stat` | `.wai-stat__delta--up` and `.wai-stat__delta--down`, on the change line | One figure and how it changed. Put tiles side by side in one `.wai-stats`, so their lines start level |
 | Eyebrow | `.wai-eyebrow` | None | The short label above a heading |
 | TopBar | `.wai-topbar` | None. It shows the right logo for the theme | The site header |
 

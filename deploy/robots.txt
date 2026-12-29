@@ -1,0 +1,3 @@
+# WRLD.AI Design System. Public reference material. Guide for agents: /llms.txt
+User-agent: *
+Allow: /

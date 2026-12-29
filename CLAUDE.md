@@ -16,14 +16,17 @@ This is the WRLD.AI design system: brand book, tokens, fonts and logos. It is pu
 | `fonts/` | Font files and their licenses |
 | `components/` | Starter components. `components.css` holds every style, and each folder has a `README.md` and a `preview.html` |
 | `assets/logos/` | Logo files, all generated. Its README lists each one |
+| `assets/social/` | The card shown when the site is shared, generated |
+| `deploy/` | The site at <https://design.wrld.ai>: `index.html`, `site.css`, `site.js`, `404.html`, `llms.txt`, `robots.txt` and response headers in `_headers`. Written by hand, served from the web root |
 | `source/geometry/` | Measured geometry the logos are drawn from |
-| `scripts/` | Token and logo generators. `scripts/trace/` holds the tools that measured the brand board |
+| `scripts/` | Token, logo and share card generators, and `build_site.mjs`, which assembles the site. `scripts/trace/` holds the tools that measured the brand board |
+| `dist/` | The built site. Git-ignored, rebuilt by every build and by `npm test` |
 | `tests/` | Checks for all of the above |
 | `docs/CHANGELOG.md` | What changed |
 
 ## Commands
 
-Node 22 or later. The `npm` commands below use only what ships with Node. The PNG export is a Python script and needs two packages.
+Node 22 or later. The `npm` commands below use only what ships with Node, except `dev` and `deploy`, which fetch Wrangler. The image exports are Python scripts and need two packages.
 
 | Command | What it does |
 | --- | --- |
@@ -31,6 +34,10 @@ Node 22 or later. The `npm` commands below use only what ships with Node. The PN
 | `npm run tokens` | Rebuilds `tokens/tokens.css` from `tokens/tokens.json` |
 | `npm run marks` | Redraws `assets/logos/svg/` from `source/geometry/` and the tokens |
 | `python3 scripts/export_pngs.py` | Rebuilds `assets/logos/png/` and `assets/logos/favicons/`. Needs `resvg_py` and Pillow. Run it after `npm run marks` |
+| `python3 scripts/export_social_card.py` | Redraws `assets/social/og-card.png`. Needs Pillow. Run it after the PNG export |
+| `npm run build` | Assembles `dist/` and fails if anything in it points at a missing file |
+| `npm run dev` | Builds, then serves `dist/` locally with its response headers |
+| `npm run deploy` | Builds and publishes to <https://design.wrld.ai> |
 
 ## Never edit by hand
 
@@ -39,6 +46,8 @@ Node 22 or later. The `npm` commands below use only what ships with Node. The PN
 | `tokens/tokens.css` | `tokens/tokens.json`, then `npm run tokens` |
 | `assets/logos/svg/` | `scripts/render_marks.mjs` or the artwork tokens, then `npm run marks` |
 | `assets/logos/png/` and `assets/logos/favicons/` | The SVGs, then the export script |
+| `assets/social/og-card.png` | `scripts/export_social_card.py` |
+| `dist/` | The file it was copied from |
 | `source/geometry/` | Nothing, normally. The scripts in `scripts/trace/` measured it, and `npm run marks` writes `placements.json`. Tidying a number there changes an approved logo |
 
 ## Rules
@@ -58,5 +67,7 @@ Node 22 or later. The `npm` commands below use only what ships with Node. The PN
 - **A token value.** Edit the JSON, run `npm run tokens`, and update the tables in `README.md`. Tests compare them. An artwork token also needs `npm run marks` and the export script.
 - **A new logo file.** Add it to `scripts/render_marks.mjs` and list it in `assets/logos/README.md`.
 - **A component.** Update its `README.md` and `preview.html` with the CSS. Line 1 of a preview is its `@dsCard` comment, and `height` must fit the content at 480px wide. Look at it in both themes and at 375px. `tests/components.test.mjs` checks the rest.
+- **The site.** What is published is the `PUBLISH` list in `scripts/build_site.mjs` plus `deploy/`. Nothing else ships. Scripts and styles must be files, because the security policy in `deploy/_headers` blocks inline ones. No requests to other sites. The page repeats token values, contrast ratios and the voice table; `tests/site.test.mjs` fails when they drift.
+- **A font file.** Add its name to `deploy/_headers`. Never replace a font under the same name: browsers keep it for a year.
 - **A doc.** Every path, link and token name you cite must exist. `tests/docs.test.mjs` checks the README and the other entry points.
 - **Anything a user of the system would notice.** Add a line to `docs/CHANGELOG.md`.
