@@ -11,3 +11,6 @@ dist/
 source/**/*.jpg
 source/**/*.png
 .claude/
+
+# Planning notes stay local: working papers, not part of the design system.
+docs/superpowers/

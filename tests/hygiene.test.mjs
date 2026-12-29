@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 
 // En dash, em dash, curly single and double quotes, ellipsis.
 const BANNED_PUNCTUATION = /[\u2013\u2014\u2018\u2019\u201C\u201D\u2026]/;
-const BANNED_TERM = /ai-powered/i;
+const BANNED_TERM = /ai[- ]powered/i;
 
 function findLines(files, pattern) {
   const hits = [];
@@ -31,8 +31,13 @@ test('no non-ASCII punctuation in authored files', () => {
   assert.equal(hits.length, 0, `non-ASCII punctuation at:\n${hits.join('\n')}`);
 });
 
+test('the banned term is caught with a hyphen or a space', () => {
+  for (const text of ['AI-powered', 'an ai powered agent']) assert.match(text, BANNED_TERM);
+  assert.doesNotMatch('AI-assisted', BANNED_TERM);
+});
+
 test('never says AI-powered', () => {
-  // tests/ and docs/superpowers/ have to name the banned term.
+  // tests/ and docs/superpowers/ (local planning notes, git-ignored) have to name the banned term.
   const files = listAuthoredFiles(root).filter((file) => {
     const path = relative(root, file).split(sep).join('/');
     return !path.startsWith('tests/') && !path.startsWith('docs/superpowers/');
