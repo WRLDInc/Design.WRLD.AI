@@ -1,0 +1,118 @@
+{
+  "primary": {
+    "mark": "catalyst-node",
+    "crop": [60, 250, 290, 450],
+    "wordmark": null,
+    "exclude": [],
+    "mode": "color",
+    "ground": "dark",
+    "large": true,
+    "expectedNodes": 16,
+    "expectedColors": ["mark-blue", "mark-cyan"],
+    "coreColors": ["mark-core", "mark-core-ring"]
+  },
+  "onecolor-white-v": {
+    "mark": "catalyst-node",
+    "crop": [417, 274, 602, 430],
+    "wordmark": [417, 387, 602, 430],
+    "exclude": [],
+    "mode": "white",
+    "ground": "dark",
+    "large": true,
+    "expectedNodes": 16,
+    "expectedColors": ["white"]
+  },
+  "lockup-h": {
+    "mark": "catalyst-node",
+    "crop": [49, 486, 291, 550],
+    "wordmark": [114, 486, 291, 550],
+    "exclude": [],
+    "mode": "color",
+    "ground": "dark",
+    "large": false,
+    "expectedNodes": 16,
+    "expectedColors": ["mark-blue", "mark-cyan"],
+    "coreColors": ["mark-core-flat"],
+    "nodeColorsFrom": "primary"
+  },
+  "lockup-v": {
+    "mark": "catalyst-node",
+    "crop": [81, 586, 261, 721],
+    "wordmark": [81, 679, 261, 721],
+    "exclude": [],
+    "mode": "color",
+    "ground": "dark",
+    "large": false,
+    "expectedNodes": 16,
+    "expectedColors": ["mark-blue", "mark-cyan"],
+    "coreColors": ["mark-core-flat"]
+  },
+  "lockup-h-gradient": {
+    "mark": "catalyst-node",
+    "crop": [417, 549, 602, 705],
+    "wordmark": [417, 661, 602, 705],
+    "exclude": [],
+    "mode": "color",
+    "ground": "dark",
+    "large": true,
+    "expectedNodes": 16,
+    "expectedColors": ["mark-blue", "mark-cyan"],
+    "coreColors": ["mark-core-flat"]
+  },
+  "onecolor-white-h": {
+    "mark": "catalyst-node",
+    "crop": [726, 272, 973, 343],
+    "wordmark": [796, 272, 973, 343],
+    "exclude": [],
+    "mode": "white",
+    "ground": "dark",
+    "large": false,
+    "expectedNodes": 16,
+    "expectedColors": ["white"]
+  },
+  "onecolor-black-h": {
+    "mark": "catalyst-node",
+    "crop": [726, 376, 973, 444],
+    "wordmark": [796, 376, 973, 444],
+    "exclude": [],
+    "mode": "black",
+    "ground": "light",
+    "large": false,
+    "expectedNodes": 16,
+    "expectedColors": ["black"]
+  },
+  "mono-darkgrey": {
+    "mark": "catalyst-node",
+    "crop": [726, 508, 973, 578],
+    "wordmark": [796, 508, 973, 578],
+    "exclude": [],
+    "mode": "darkgrey",
+    "ground": "dark",
+    "large": false,
+    "expectedNodes": 16,
+    "expectedColors": ["darkgrey"]
+  },
+  "mono-lightgrey": {
+    "mark": "catalyst-node",
+    "crop": [726, 637, 973, 707],
+    "wordmark": [796, 637, 973, 707],
+    "exclude": [],
+    "mode": "lightgrey",
+    "ground": "dark",
+    "large": false,
+    "expectedNodes": 16,
+    "expectedColors": ["lightgrey"]
+  },
+  "app-icon": {
+    "mark": "catalyst-node",
+    "crop": [1115, 265, 1260, 410],
+    "wordmark": null,
+    "exclude": [[1115, 265, 1260, 283], [1115, 389, 1260, 410], [1115, 265, 1134, 410], [1240, 265, 1260, 410]],
+    "mode": "color",
+    "ground": "dark",
+    "large": true,
+    "expectedNodes": 16,
+    "expectedColors": ["mark-blue", "mark-cyan"],
+    "coreColors": ["mark-core-flat"]
+  }
+}

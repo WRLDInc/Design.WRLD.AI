@@ -1,0 +1,85 @@
+{
+  "thresholdPx": 1.0,
+  "panels": {
+    "primary": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.764,
+      "rmsNodeDeviationPx": 0.474,
+      "spokeWidth": 4.829,
+      "coreRadius": 28.93,
+      "masterPlacement": {"boardOrigin": {"x": 86.2661, "y": 265.7668}, "boardScale": 3.008079}
+    },
+    "onecolor-white-v": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.245,
+      "rmsNodeDeviationPx": 0.14,
+      "spokeWidth": 6.663,
+      "coreRadius": 30.985,
+      "masterPlacement": {"boardOrigin": {"x": 454.833, "y": 274.4483}, "boardScale": 4.672095}
+    },
+    "lockup-h": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.585,
+      "rmsNodeDeviationPx": 0.327,
+      "spokeWidth": 5.54,
+      "coreRadius": 32.216,
+      "masterPlacement": {"boardOrigin": {"x": 51.016, "y": 487.3391}, "boardScale": 8.536469}
+    },
+    "lockup-v": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.379,
+      "rmsNodeDeviationPx": 0.227,
+      "spokeWidth": 6.065,
+      "coreRadius": 30.384,
+      "masterPlacement": {"boardOrigin": {"x": 125.3539, "y": 586.7307}, "boardScale": 5.676303}
+    },
+    "lockup-h-gradient": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.225,
+      "rmsNodeDeviationPx": 0.144,
+      "spokeWidth": 5.803,
+      "coreRadius": 30.571,
+      "masterPlacement": {"boardOrigin": {"x": 454.6605, "y": 548.6775}, "boardScale": 4.649406}
+    },
+    "onecolor-white-h": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.548,
+      "rmsNodeDeviationPx": 0.379,
+      "spokeWidth": 7.181,
+      "coreRadius": 31.872,
+      "masterPlacement": {"boardOrigin": {"x": 727.7282, "y": 274.6003}, "boardScale": 7.789717}
+    },
+    "onecolor-black-h": {
+      "geometry": "own",
+      "maxNodeDeviationPx": 1.411,
+      "rmsNodeDeviationPx": 0.685,
+      "spokeWidth": 6.246,
+      "coreRadius": 35.331,
+      "masterPlacement": {"boardOrigin": {"x": 728.5293, "y": 377.668}, "boardScale": 7.934874}
+    },
+    "mono-darkgrey": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.799,
+      "rmsNodeDeviationPx": 0.442,
+      "spokeWidth": 6.812,
+      "coreRadius": 29.767,
+      "masterPlacement": {"boardOrigin": {"x": 727.7282, "y": 510.2889}, "boardScale": 7.787156}
+    },
+    "mono-lightgrey": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.86,
+      "rmsNodeDeviationPx": 0.454,
+      "spokeWidth": 7.332,
+      "coreRadius": 31.605,
+      "masterPlacement": {"boardOrigin": {"x": 727.6432, "y": 639.1128}, "boardScale": 7.78661}
+    },
+    "app-icon": {
+      "geometry": "master",
+      "maxNodeDeviationPx": 0.267,
+      "rmsNodeDeviationPx": 0.161,
+      "spokeWidth": 5.583,
+      "coreRadius": 29.866,
+      "masterPlacement": {"boardOrigin": {"x": 1135.1966, "y": 284.6322}, "boardScale": 4.924652}
+    }
+  }
+}

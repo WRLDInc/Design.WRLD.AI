@@ -1,0 +1,112 @@
+{
+  "note": "Artwork colors sampled from the board (medians of interiors). Not UI palette colors.",
+  "colors": {
+    "mark-blue": "#1D7BE4",
+    "mark-cyan": "#3ACEE8",
+    "mark-core": "#6DC1FF",
+    "mark-core-ring": "#8F80EC",
+    "mark-core-flat": "#6F79F2",
+    "white": "#FEFEFD",
+    "black": "#000000",
+    "darkgrey": "#434445",
+    "lightgrey": "#B1B2B3"
+  },
+  "panels": {
+    "primary": {
+      "mark-blue": "#1D7BE4",
+      "mark-cyan": "#3ACEE8",
+      "core": "#6DC1FF",
+      "core-ring": "#8F80EC",
+      "coreProfile": [
+        [0.0, "#6DC1FF"],
+        [0.1, "#6BBFFE"],
+        [0.2, "#6BBEF9"],
+        [0.3, "#6FBDF9"],
+        [0.4, "#72B6FB"],
+        [0.5, "#76A7FA"],
+        [0.6, "#7599F6"],
+        [0.7, "#778AF0"],
+        [0.8, "#7F7EEC"],
+        [0.9, "#8F80EC"]
+      ],
+      "ground": "#111111"
+    },
+    "onecolor-white-v": {"white": "#FEFEFE", "core": "#FCFCFC", "wordmark": "#FEFEFD", "ground": "#111111"},
+    "lockup-h": {
+      "mark-blue": "#3B82B4",
+      "mark-cyan": "#4EA6BB",
+      "core": "#746DCE",
+      "coreProfile": [
+        [0.0, "#7270CE"],
+        [0.1, "#736FCE"],
+        [0.2, "#736ECE"],
+        [0.3, "#736CCF"],
+        [0.4, "#746BCF"],
+        [0.5, "#736CD0"],
+        [0.6, "#736ECD"],
+        [0.7, "#7370C9"],
+        [0.8, "#6A6BB9"],
+        [0.9, "#585DA1"]
+      ],
+      "ground": "#111212"
+    },
+    "lockup-v": {
+      "mark-blue": "#1C75C8",
+      "mark-cyan": "#2EBCCE",
+      "core": "#7676F0",
+      "coreProfile": [
+        [0.0, "#7574EE"],
+        [0.1, "#7978F1"],
+        [0.2, "#807EF8"],
+        [0.3, "#807FF8"],
+        [0.4, "#7D7CF6"],
+        [0.5, "#7777EF"],
+        [0.6, "#726FE5"],
+        [0.7, "#6F6CDB"],
+        [0.8, "#6B69CE"],
+        [0.9, "#5D5CAE"]
+      ],
+      "ground": "#111111"
+    },
+    "lockup-h-gradient": {
+      "mark-blue": "#147FD8",
+      "mark-cyan": "#28C7DB",
+      "core": "#6F79F2",
+      "coreProfile": [
+        [0.0, "#8795F8"],
+        [0.1, "#8694F8"],
+        [0.2, "#8390F9"],
+        [0.3, "#808DFB"],
+        [0.4, "#7783F9"],
+        [0.5, "#6E79F3"],
+        [0.6, "#676CEA"],
+        [0.7, "#6163DD"],
+        [0.8, "#6565D2"],
+        [0.9, "#615EB6"]
+      ],
+      "ground": "#111111"
+    },
+    "onecolor-white-h": {"white": "#F8F8F8", "core": "#FAFCFA", "wordmark": "#FEFEFE", "ground": "#111111"},
+    "onecolor-black-h": {"black": "#030201", "core": "#010000", "wordmark": "#000000", "ground": "#FEFEFD"},
+    "mono-darkgrey": {"darkgrey": "#474747", "core": "#3E3E3E", "wordmark": "#434445", "ground": "#111111"},
+    "mono-lightgrey": {"lightgrey": "#C5C5C4", "core": "#B5B5B5", "wordmark": "#B1B2B3", "ground": "#121212"},
+    "app-icon": {
+      "mark-blue": "#2377D0",
+      "mark-cyan": "#32C1D4",
+      "core": "#6686F0",
+      "coreProfile": [
+        [0.0, "#7798F8"],
+        [0.1, "#7595F7"],
+        [0.2, "#7190F4"],
+        [0.3, "#6E8BF2"],
+        [0.4, "#6B88F2"],
+        [0.5, "#6586F2"],
+        [0.6, "#617EED"],
+        [0.7, "#617CE5"],
+        [0.8, "#677AD9"],
+        [0.9, "#636DBF"]
+      ],
+      "ground": "#272F36"
+    }
+  }
+}
