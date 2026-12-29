@@ -9,8 +9,8 @@ The top bar holds the WRLD.AI logo, the main links and one action at the top of 
 ```html
 <header class="wai-topbar">
   <a class="wai-topbar__home" href="/" aria-label="WRLD.AI home">
-    <img class="wai-topbar__logo wai-topbar__logo--on-dark" src="assets/logos/svg/lockup-horizontal-color.svg" alt="">
-    <img class="wai-topbar__logo wai-topbar__logo--on-light" src="assets/logos/svg/lockup-horizontal-black.svg" alt="">
+    <img class="wai-topbar__logo wai-topbar__logo--on-dark" src="assets/logos/svg/lockup-horizontal-color.svg" width="149" height="36" alt="">
+    <img class="wai-topbar__logo wai-topbar__logo--on-light" src="assets/logos/svg/lockup-horizontal-black.svg" width="141" height="36" alt="">
   </a>
   <div class="wai-topbar__menu">
     <nav class="wai-topbar__nav" aria-label="Main">
@@ -24,7 +24,7 @@ The top bar holds the WRLD.AI logo, the main links and one action at the top of 
 
 ## Themes
 
-Include both logo files. CSS shows the color lockup on dark and the black one on light, with no JavaScript. The nearest `data-theme` decides, whether it is on `<html>`, on a section or on the bar itself.
+Include both logo files, with their `width` and `height` so the bar does not jump while they load. CSS shows the color lockup on dark and the black one on light, with no JavaScript. The nearest `data-theme` decides, whether it is on `<html>`, on a section or on the bar itself.
 
 ## Width and states
 

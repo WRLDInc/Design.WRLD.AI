@@ -1,4 +1,4 @@
-<!-- @dsCard group="Data" height=466 -->
+<!-- @dsCard group="Data" height=486 -->
 <!doctype html>
 <html lang="en">
   <head>
@@ -15,20 +15,15 @@
         color: var(--ink);
         font-family: var(--font-body);
       }
-      .tiles {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-4);
-      }
-      @media (max-width: 26rem) {
-        .tiles {
-          grid-template-columns: minmax(0, 1fr);
+      @media (min-width: 26rem) {
+        .wai-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
     </style>
   </head>
   <body>
-    <div class="tiles">
+    <div class="wai-stats">
       <div class="wai-stat">
         <p class="wai-stat__label">Tickets summarized this week</p>
         <p class="wai-stat__value">42</p>

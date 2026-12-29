@@ -33,6 +33,17 @@ function declared(selector, property) {
   return value;
 }
 
+/** Every rule in source order: one entry per selector, with its declared property names. */
+const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selectors, body], order) =>
+  selectors.split(',').map((selector) => ({
+    selector: selector.trim(),
+    order,
+    // Classes, attributes and pseudo-classes. components.css has no IDs, and buttons use no element selectors.
+    specificity: (selector.match(/\.[\w-]+|\[[^\]]+\]|(?<!:):[\w-]+/g) ?? []).length,
+    properties: body.split(';').map((line) => line.split(':')[0].trim()).filter(Boolean),
+  })),
+);
+
 const colors = new Map(
   JSON.parse(read('tokens/tokens.json')).color.tokens.map((token) => [token.name, token.value]),
 );
@@ -191,6 +202,65 @@ test('corners, height and case follow the brand book', () => {
 test('disabled styles cover the attribute and aria-disabled', () => {
   assert.ok(declared('.wai-btn:disabled', 'cursor'));
   assert.equal(declared('.wai-btn[aria-disabled="true"]', 'cursor'), declared('.wai-btn:disabled', 'cursor'));
+});
+
+test('disabled buttons ignore hover and press', () => {
+  const reactions = rules.filter(({ selector }) => /^\.wai-btn\S*:(hover|active)$/.test(selector));
+  assert.equal(reactions.length, 6, 'hover and press for three variants');
+  for (const off of ['.wai-btn:disabled', '.wai-btn[aria-disabled="true"]']) {
+    const disabled = rules.find(({ selector }) => selector === off);
+    for (const reaction of reactions) {
+      const label = `${off} against ${reaction.selector}`;
+      const wins = disabled.specificity > reaction.specificity
+        || (disabled.specificity === reaction.specificity && disabled.order > reaction.order);
+      assert.ok(wins, `${label}: loses the cascade`);
+      const left = reaction.properties.filter((name) => !disabled.properties.includes(name));
+      assert.deepEqual(left, [], `${label}: properties it does not reset`);
+    }
+  }
+});
+
+test('a disabled link stays reachable by keyboard', () => {
+  const links = [...readme('Button').matchAll(/<a [^>]*aria-disabled="true"[^>]*>/g)].map((m) => m[0]);
+  assert.ok(links.length > 0, 'README shows no disabled link');
+  for (const link of links) {
+    assert.match(link, /role="link"/);
+    assert.match(link, /tabindex="0"/);
+    assert.doesNotMatch(link, /href=/);
+  }
+});
+
+test('ghost hover shows on every surface, not only through its fill', () => {
+  assert.equal(declared('.wai-btn--ghost:hover', 'text-decoration'), 'underline');
+});
+
+test('TopBar logos reserve their space', () => {
+  for (const text of [readme('TopBar'), preview('TopBar')]) {
+    const logos = [...text.matchAll(/<img [^>]*wai-topbar__logo[^>]*>/g)].map((m) => m[0]);
+    assert.equal(logos.length, 2);
+    for (const logo of logos) {
+      const file = logo.match(/assets\/logos\/svg\/[\w-]+\.svg/)[0];
+      const [, , w, h] = read(file).match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+      const width = Number(logo.match(/ width="(\d+)"/)?.[1]);
+      const height = Number(logo.match(/ height="(\d+)"/)?.[1]);
+      assert.equal(height, 36, file);
+      assert.equal(width, Math.round((36 * w) / h), file);
+    }
+  }
+});
+
+test('StatTile rows line up through subgrid', () => {
+  const lines = ['label', 'value', 'delta', 'note'];
+  // Fixed rows, so a tile without a change line still keeps its note on the shared row.
+  lines.forEach((line, i) => assert.equal(declared(`.wai-stat__${line}`, 'grid-row'), String(i + 1), line));
+  assert.equal(declared('.wai-stats', 'display'), 'grid');
+  assert.equal(declared('.wai-stats', 'row-gap'), '0', 'a row gap would leave holes for omitted lines');
+  assert.equal(declared('.wai-stats > .wai-stat', 'grid-row'), `span ${lines.length}`);
+  assert.equal(declared('.wai-stats > .wai-stat', 'grid-template-rows'), 'subgrid');
+  // A tile outside the group stacks its own lines.
+  assert.equal(declared('.wai-stat', 'display'), 'grid');
+  assert.equal(declared('.wai-stat', 'grid-template-rows'), undefined);
+  for (const text of [readme('StatTile'), preview('StatTile')]) assert.match(text, /class="wai-stats\b/);
 });
 
 test('TopBar shows the color lockup on dark and the black one on light', () => {

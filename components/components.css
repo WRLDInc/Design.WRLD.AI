@@ -70,10 +70,13 @@
 
 .wai-btn--ghost {
   color: var(--accent-ink);
+  text-underline-offset: 0.2em;
 }
 
+/* Underlined too, because the fill does not show on a surface-2 ground. */
 .wai-btn--ghost:hover {
   background: var(--surface-2);
+  text-decoration: underline;
 }
 
 .wai-btn--ghost:active {
@@ -92,6 +95,7 @@
   border-color: var(--border);
   background: var(--surface-2);
   color: var(--ink-muted);
+  text-decoration: none;
   cursor: not-allowed;
 }
 
@@ -231,11 +235,13 @@
 }
 
 /* -------- StatTile -------- */
+/* A tile stacks its own lines. Omitted lines leave no hole, because rows
+   have no gap and each line carries its own space above. */
 .wai-stat {
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   min-width: 0;
   padding: var(--space-5);
   border: 1px solid var(--border);
@@ -250,16 +256,37 @@
   overflow-wrap: break-word;
 }
 
+.wai-stat > * + * {
+  margin-block-start: var(--space-2);
+}
+
+/* In a group, tiles side by side share four rows, so each line starts level
+   across the row even when a neighbor wraps or leaves a line out. */
+.wai-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  column-gap: var(--space-4);
+  row-gap: 0;
+  /* Takes back the space under the last row of tiles. */
+  margin-block-end: calc(-1 * var(--space-4));
+}
+
+.wai-stats > .wai-stat {
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  margin-block-end: var(--space-4);
+}
+
 .wai-stat__label {
+  grid-row: 1;
   color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.5;
 }
 
-/* Sits above the delta at the bottom, so figures line up across a row. */
-.wai-stat > .wai-stat__value {
-  margin-block-start: auto;
+.wai-stat__value {
+  grid-row: 2;
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 2.25rem;
@@ -269,6 +296,7 @@
 
 /* Base color is for no change and for changes that are neither good nor bad. */
 .wai-stat__delta {
+  grid-row: 3;
   display: flex;
   align-items: flex-start;
   gap: var(--space-1);
@@ -300,6 +328,7 @@
 }
 
 .wai-stat__note {
+  grid-row: 4;
   color: var(--ink-muted);
   font-size: 0.875rem;
   font-weight: 400;
@@ -340,7 +369,8 @@
   border-radius: var(--radius-sm);
 }
 
-/* 36px tall is about 150px wide. The lockup minimum is 120px. */
+/* 36px tall is about 150px wide. The lockup minimum is 120px.
+   Matches the width and height attributes in the markup. */
 .wai-topbar__logo {
   width: auto;
   height: 2.25rem;

@@ -18,6 +18,19 @@ A stat tile shows one figure from a client's own workflow, with what it counts a
 </div>
 ```
 
+## Tiles side by side
+
+Put the tiles directly inside one `wai-stats` element:
+
+```html
+<div class="wai-stats">
+  <div class="wai-stat">...</div>
+  <div class="wai-stat">...</div>
+</div>
+```
+
+Labels, figures, change lines and notes then start level across a row, even when one tile wraps or leaves a line out. The group fits as many columns as it can; set `grid-template-columns` on it to choose. A tile outside a group works too, but only stacks its own lines.
+
 ## Change line
 
 The words and the arrow give the direction. Color only adds whether it is good news. The icons are Lucide `arrow-up`, `arrow-down` and `minus`; copy their paths from `preview.html`.
@@ -28,7 +41,7 @@ The words and the arrow give the direction. Color only adds whether it is good n
 | `wai-stat__delta wai-stat__delta--down` | A fall | `ink` |
 | `wai-stat__delta` alone | No change, or a rise that is not good news | `ink-muted` |
 
-The change line and the note are optional. Long labels wrap, and figures line up along the bottom of a row. The tile has no hover or focus state.
+The change line and the note are optional. Long labels wrap. The tile has no hover or focus state.
 
 ## You provide
 
