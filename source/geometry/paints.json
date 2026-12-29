@@ -1,1 +1,114 @@
-{"panels": {"lockup-v": {"mark-blue": "mark-blue", "mark-cyan": "mark-cyan", "mark-spoke-blue": "mark-spoke-blue", "mark-spoke-cyan": "mark-spoke-cyan", "core": [[0, "mark-core-flat-0"], [0.3, "mark-core-flat-30"], [0.4, "mark-core-flat-40"], [0.5, "mark-core-flat"], [0.6, "mark-core-flat-60"], [0.7, "mark-core-flat-70"], [0.8, "mark-core-flat-80"]]}, "lockup-h-gradient": {"mark-blue": "mark-blue", "mark-cyan": "mark-cyan", "mark-spoke-blue": "mark-spoke-blue", "mark-spoke-cyan": "mark-spoke-cyan", "core": [[0, "mark-core-flat-0"], [0.3, "mark-core-flat-30"], [0.4, "mark-core-flat-40"], [0.5, "mark-core-flat"], [0.6, "mark-core-flat-60"], [0.7, "mark-core-flat-70"], [0.8, "mark-core-flat-80"]]}, "app-icon": {"mark-blue": "mark-blue", "mark-cyan": "mark-cyan", "mark-spoke-blue": "mark-spoke-blue", "mark-spoke-cyan": "mark-spoke-cyan", "core": [[0, "mark-core-flat-0"], [0.3, "mark-core-flat-30"], [0.4, "mark-core-flat-40"], [0.5, "mark-core-flat"], [0.6, "mark-core-flat-60"], [0.7, "mark-core-flat-70"], [0.8, "mark-core-flat-80"]]}, "lockup-h": {"mark-blue": "mark-blue", "mark-cyan": "mark-cyan", "mark-spoke-blue": "mark-spoke-blue", "mark-spoke-cyan": "mark-spoke-cyan", "core": [[0, "mark-core-flat-0"], [0.3, "mark-core-flat-30"], [0.4, "mark-core-flat-40"], [0.5, "mark-core-flat"], [0.6, "mark-core-flat-60"], [0.7, "mark-core-flat-70"], [0.8, "mark-core-flat-80"]]}}, "colors": {}}
+{
+  "note": "Token names each panel is painted with. readings: the board, the redrawn file as a JPG of the same kind, and the paint that made them agree.",
+  "panels": {
+    "lockup-v": {
+      "mark-blue": "mark-blue-lockup-v",
+      "mark-cyan": "mark-cyan-lockup-v",
+      "mark-spoke-blue": "mark-spoke-blue-lockup-v",
+      "mark-spoke-cyan": "mark-spoke-cyan-lockup-v",
+      "core": [[0, "mark-core-lockup-v-0"], [0.5, "mark-core-lockup-v-50"], [0.8, "mark-core-lockup-v-80"]]
+    },
+    "lockup-h-gradient": {
+      "mark-blue": "mark-blue-lockup-gradient",
+      "mark-cyan": "mark-cyan-lockup-gradient",
+      "mark-spoke-blue": "mark-spoke-blue-lockup-gradient",
+      "mark-spoke-cyan": "mark-spoke-cyan-lockup-gradient",
+      "core": [
+        [0, "mark-core-lockup-gradient-0"],
+        [0.5, "mark-core-lockup-gradient-50"],
+        [0.8, "mark-core-lockup-gradient-80"]
+      ]
+    },
+    "app-icon": {
+      "mark-blue": "mark-blue-app-icon",
+      "mark-cyan": "mark-cyan-app-icon",
+      "mark-spoke-blue": "mark-spoke-blue-app-icon",
+      "mark-spoke-cyan": "mark-spoke-cyan-app-icon",
+      "core": [[0, "mark-core-app-icon-0"], [0.5, "mark-core-app-icon-50"], [0.8, "mark-core-app-icon-80"]]
+    },
+    "lockup-h": {
+      "mark-blue": "mark-blue-lockup-v",
+      "mark-cyan": "mark-cyan-lockup-v",
+      "mark-spoke-blue": "mark-spoke-blue-lockup-v",
+      "mark-spoke-cyan": "mark-spoke-cyan-lockup-v",
+      "core": [[0, "mark-core-lockup-v-0"], [0.5, "mark-core-lockup-v-50"], [0.8, "mark-core-lockup-v-80"]]
+    }
+  },
+  "colors": {
+    "mark-blue-lockup-v": "#1678D0",
+    "mark-cyan-lockup-v": "#26BED3",
+    "mark-spoke-blue-lockup-v": "#2A72B7",
+    "mark-spoke-cyan-lockup-v": "#45A0BF",
+    "mark-core-lockup-v-0": "#7C7DFB",
+    "mark-core-lockup-v-50": "#7877EE",
+    "mark-core-lockup-v-80": "#6B67E7",
+    "mark-blue-lockup-gradient": "#137EDA",
+    "mark-cyan-lockup-gradient": "#26CADE",
+    "mark-spoke-blue-lockup-gradient": "#2A78BF",
+    "mark-spoke-cyan-lockup-gradient": "#43AECA",
+    "mark-core-lockup-gradient-0": "#979EE9",
+    "mark-core-lockup-gradient-50": "#6A7AFB",
+    "mark-core-lockup-gradient-80": "#665FDE",
+    "mark-blue-app-icon": "#1E7BD4",
+    "mark-cyan-app-icon": "#31C4DA",
+    "mark-spoke-blue-app-icon": "#3780C9",
+    "mark-spoke-cyan-app-icon": "#4DAECF",
+    "mark-core-app-icon-0": "#7A9BF6",
+    "mark-core-app-icon-50": "#6488F1",
+    "mark-core-app-icon-80": "#6475ED"
+  },
+  "readings": {
+    "lockup-v": {
+      "halvesApart": 17,
+      "stable": true,
+      "values": {
+        "mark-blue": {"board": "#1677D0", "simulated": "#1678D1", "paint": "#1678D0"},
+        "mark-spoke-blue": {"board": "#29425B", "simulated": "#2A425A", "paint": "#2A72B7"},
+        "mark-cyan": {"board": "#27BED2", "simulated": "#26BED2", "paint": "#26BED3"},
+        "mark-spoke-cyan": {"board": "#385963", "simulated": "#385862", "paint": "#45A0BF"},
+        "core-0": {"board": "#7C7AF4", "simulated": "#7B7BF2", "paint": "#7C7DFB"},
+        "core-50": {"board": "#7876F0", "simulated": "#7776F0", "paint": "#7877EE"},
+        "core-80": {"board": "#7270D5", "simulated": "#7270D5", "paint": "#6B67E7"}
+      }
+    },
+    "lockup-h-gradient": {
+      "halvesApart": 12,
+      "stable": true,
+      "values": {
+        "mark-blue": {"board": "#127EDC", "simulated": "#127EDA", "paint": "#137EDA"},
+        "mark-spoke-blue": {"board": "#2E4D69", "simulated": "#2F4D69", "paint": "#2A78BF"},
+        "mark-cyan": {"board": "#26CAE0", "simulated": "#25CAE0", "paint": "#26CADE"},
+        "mark-spoke-cyan": {"board": "#406B76", "simulated": "#406A76", "paint": "#43AECA"},
+        "core-0": {"board": "#8593F8", "simulated": "#8493F8", "paint": "#979EE9"},
+        "core-50": {"board": "#6F79F5", "simulated": "#6F78F5", "paint": "#6A7AFB"},
+        "core-80": {"board": "#6967D9", "simulated": "#6967D9", "paint": "#665FDE"}
+      }
+    },
+    "app-icon": {
+      "halvesApart": 10,
+      "stable": true,
+      "values": {
+        "mark-blue": {"board": "#1E7BD5", "simulated": "#1D7BD4", "paint": "#1E7BD4"},
+        "mark-spoke-blue": {"board": "#3C5875", "simulated": "#3C5875", "paint": "#3780C9"},
+        "mark-cyan": {"board": "#30C5DA", "simulated": "#31C4DB", "paint": "#31C4DA"},
+        "mark-spoke-cyan": {"board": "#496E7D", "simulated": "#496E7D", "paint": "#4DAECF"},
+        "core-0": {"board": "#7494F6", "simulated": "#7395F7", "paint": "#7A9BF6"},
+        "core-50": {"board": "#6785F3", "simulated": "#6786F2", "paint": "#6488F1"},
+        "core-80": {"board": "#697CDE", "simulated": "#6A7DDD", "paint": "#6475ED"}
+      }
+    },
+    "lockup-h": {
+      "halvesApart": 57,
+      "stable": false,
+      "values": {
+        "mark-blue": {"board": "#3A84BB", "simulated": "#3B84BB", "paint": "#2E84C6"},
+        "mark-spoke-blue": {"board": "#1E3142", "simulated": "#1F303F", "paint": "#2874BC"},
+        "mark-cyan": {"board": "#4BA7BD", "simulated": "#4AA5BC", "paint": "#3EA8C4"},
+        "mark-spoke-cyan": {"board": "#233B46", "simulated": "#243A43", "paint": "#3295C6"},
+        "core-0": {"board": "#726FCE", "simulated": "#736ECE", "paint": "#6A74CA"},
+        "core-50": {"board": "#746CD1", "simulated": "#736DD4", "paint": "#8067C6"},
+        "core-80": {"board": "#7374C4", "simulated": "#7474C3", "paint": "#6574EE"}
+      }
+    }
+  }
+}
