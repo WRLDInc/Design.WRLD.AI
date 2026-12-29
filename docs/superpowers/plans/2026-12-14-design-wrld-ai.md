@@ -136,9 +136,9 @@
 - Create: `scripts/export_pngs.py` (cloud only), `assets/logos/png/<name>-{512,1024,2048}.png`, `assets/logos/favicons/{favicon.ico,favicon-16x16.png,favicon-32x32.png,favicon-48x48.png,apple-touch-icon.png,android-chrome-192x192.png,android-chrome-512x512.png,site.webmanifest}`, `tests/exports.test.mjs`
 
 **Interfaces:**
-- Consumes: the SVGs from Task 5. Favicons come from `favicon.svg`, and the apple and android icons from `app-icon.svg`.
+- Consumes: the SVGs from Task 5. Favicons come from `favicon.svg`, and the apple and android icons from the app icon's tile only: `app-icon.svg` has a wide outer glow around a tile that fills about 59% of a non-square canvas, so add `assets/logos/svg/app-icon-tile.svg` (same tile and mark, square viewBox at the tile's outer edge, no outer glow) through `render_marks.mjs` and its tests. Apple and Android icons must be opaque and full-bleed: the ground outside the tile's rounded corners is `#0F0F0F`.
 
-- [ ] **Step 1: Write the failing tests:** every SVG has its three PNGs, checked by reading PNG IHDR width and height. Every favicon file exists. `site.webmanifest` parses as JSON, with `name` `WRLD.AI Design`, `theme_color` `#0F0F0F` and `background_color` `#0F0F0F`, and icon paths that resolve.
+- [ ] **Step 1: Write the failing tests:** every SVG has its three PNGs, checked by reading PNG IHDR width and height. The number in the file name is the longest side. Every favicon file exists. `site.webmanifest` parses as JSON, with `name` `WRLD.AI Design`, `theme_color` `#0F0F0F` and `background_color` `#0F0F0F`, and icon paths that resolve.
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Render with resvg-py. Build the `.ico` from 16, 32 and 48 with Pillow. Do the Review Focus 2 check: at 32px, count distinct spoke runs on a circle of radius 0.38w. Expected 16. If the 16px render fails, record it in `assets/logos/README.md` as a known limit, because the board's own favicon panel is the source.
 - [ ] **Step 4:** Run tests. Expected: PASS.
@@ -147,7 +147,7 @@
 ### Task 7: Brand book and agent entry points
 
 **Files:**
-- Create: `README.md` (full brand book), `brand/wrld-ai.md` (rewritten brief), `brand/CLAUDE.md` (copy from ds-ref, with the WRLD AI row updated to "Managed AI Service Provider"), `CLAUDE.md`, `SKILL.md`, `assets/logos/README.md`, `docs/CHANGELOG.md`, `tests/docs.test.mjs`
+- Create: `README.md` (full brand book), `brand/wrld-ai.md` (rewritten brief), `brand/CLAUDE.md` (adapt from ds-ref with the WRLD.AI row updated to "Managed AI Service Provider"; leave out tax or registration numbers, email addresses and phone numbers), `CLAUDE.md`, `SKILL.md`, `assets/logos/README.md`, `docs/CHANGELOG.md`, `tests/docs.test.mjs`
 
 **Interfaces:**
 - README sections, exact headings in order: `Positioning`, `Voice`, `Color`, `Typography`, `Marks`, `Clear space and minimum size`, `Iconography`, `Components`, `Using this system`, `Changes from WRLD.Design`. `Changes from WRLD.Design` must list: the palette additions (ultraviolet, lime), dark-first with `#0F0F0F`, the node mark replacing the old "no neural network diagrams" rule, the provisional fonts, and the new positioning.
@@ -165,9 +165,9 @@
 
 **Interfaces:**
 - Consumes: `colors_and_type.css` and the tokens.
-- Produces: class API `.wai-btn` (`--primary|--secondary|--ghost`), `.wai-badge`, `.wai-card`, `.wai-stat` (`.wai-stat__delta--up` uses `success`), `.wai-eyebrow` (mono, uppercase), `.wai-topbar` (contains `lockup-horizontal-color.svg`). Line 1 of each preview: `<!-- @dsCard group="<Actions|Content|Data|Navigation>" height=<px> -->`. Previews load `../../colors_and_type.css` and `../components.css`.
+- Produces: class API `.wai-btn` (`--primary|--secondary|--ghost`), `.wai-badge`, `.wai-card`, `.wai-stat` (`.wai-stat__delta--up` uses `success-ink`), `.wai-eyebrow` (mono, uppercase), `.wai-topbar` (contains `lockup-horizontal-color.svg` on dark and `lockup-horizontal-black.svg` on light, switched by theme). Line 1 of each preview: `<!-- @dsCard group="<Actions|Content|Data|Navigation>" height=<px> -->`. Previews load `../../colors_and_type.css` and `../components.css`.
 
-- [ ] **Step 1: Write the failing tests:** every component has both files with line 1 in `@dsCard` form. `components.css` uses no hex literals (tokens only, matched by `/#[0-9a-f]{3,8}\b/i`). Every class named in a README exists in `components.css`. Focus styles use `var(--focus)`.
+- [ ] **Step 1: Write the failing tests:** every component has both files with line 1 in `@dsCard` form. `components.css` uses no hex literals (tokens only, matched by `/#[0-9a-f]{3,8}\b/i`). Every class named in a README exists in `components.css`. Focus styles use `var(--focus)`. The primary button label is `near-black` on `electric-blue` (4.81:1; white is only 3.98:1), and links use `accent-ink`.
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Implement the components.
 - [ ] **Step 4:** Run tests, then screenshot every preview in both themes with Playwright at deviceScaleFactor 1 and inspect the shots. Expected: PASS, and nothing clipped.
@@ -182,7 +182,7 @@
 - Consumes: everything above.
 - Produces: `build_site.mjs`, adapted from ds-ref, with `PUBLISH = ["tokens","fonts","assets","components","colors_and_type.css","README.md","brand"]` plus the `deploy/` overlay. It exits non-zero on any unresolved `href`, `src`, `url()` or `@import` in a published file. It exports `build(): {files: string[]}` for tests.
 - `_headers`: adapt from ds-ref, keeping its disjoint Cache-Control invariant. `/tokens/*` and `/assets/*` get `Access-Control-Allow-Origin: *`, and `/fonts/*` is immutable for 1 year.
-- Page sections, ids in order: `hero`, `logo`, `color`, `type`, `tokens`, `components`, `voice`, `resources`. Hero shows `lockup-horizontal-color.svg` and the exact positioning line.
+- Page sections, ids in order: `hero`, `logo`, `color`, `type`, `tokens`, `components`, `voice`, `resources`. Hero shows `lockup-horizontal-color.svg` and the exact positioning line. "Similar to wrld.design" means its current site: read `ds-ref/deploy/index.html`, `ds-ref/kits/2027`, `ds-ref/partials` and `ds-ref/docs/DESIGN_CRITIQUE_2027.md` first.
 - `site.js` theme toggle: it reads `prefers-color-scheme`, and wraps `localStorage` get and set in try/catch so the toggle works in memory when storage throws. It sets `data-theme` on `<html>`.
 
 - [ ] **Step 1: Write the failing tests** in `tests/site.test.mjs`:
