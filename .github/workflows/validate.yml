@@ -1,0 +1,25 @@
+# Checks only. Cloudflare Workers Builds does the deploying, see
+# docs/CLOUDFLARE_DEPLOY.md.
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Test and build design.wrld.ai
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Nothing to install: the tests and the build use only what ships with Node.
+      - run: npm test
+      - run: node scripts/build_site.mjs
