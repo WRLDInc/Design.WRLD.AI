@@ -1,0 +1,40 @@
+<!-- @dsCard group="Content" height=420 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card - WRLD.AI</title>
+    <link rel="stylesheet" href="../../colors_and_type.css">
+    <link rel="stylesheet" href="../components.css">
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-6);
+        background: var(--surface-0);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+      .stack {
+        display: grid;
+        gap: var(--space-4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <article class="wai-card">
+        <span class="wai-badge wai-badge--accent">In pilot</span>
+        <h3 class="wai-card__title">Ticket summary agent</h3>
+        <p class="wai-card__text">Drafts a weekly summary of your ClickUp tickets. A team lead reads it before it goes out.</p>
+        <div class="wai-card__actions">
+          <button class="wai-btn wai-btn--secondary" type="button">Review draft</button>
+        </div>
+      </article>
+      <article class="wai-card wai-card--link">
+        <h3 class="wai-card__title"><a class="wai-card__link" href="#">How we'd start</a></h3>
+        <p class="wai-card__text">Discovery call, agent scoping, pilot, production.</p>
+      </article>
+    </div>
+  </body>
+</html>

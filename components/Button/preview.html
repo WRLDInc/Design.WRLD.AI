@@ -1,0 +1,49 @@
+<!-- @dsCard group="Actions" height=246 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Button - WRLD.AI</title>
+    <link rel="stylesheet" href="../../colors_and_type.css">
+    <link rel="stylesheet" href="../components.css">
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-6);
+        background: var(--surface-0);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-3);
+      }
+      .row + .row {
+        margin-top: var(--space-4);
+      }
+      .narrow {
+        width: 15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <button class="wai-btn wai-btn--primary" type="button">Start a conversation</button>
+      <button class="wai-btn wai-btn--secondary" type="button">Edit draft</button>
+      <button class="wai-btn wai-btn--ghost" type="button">Skip</button>
+    </div>
+    <div class="row">
+      <button class="wai-btn wai-btn--primary" type="button" disabled>Send update</button>
+      <button class="wai-btn wai-btn--secondary" type="button" aria-disabled="true">Approve agent</button>
+    </div>
+    <div class="row">
+      <a class="wai-btn wai-btn--secondary" href="#">Read the pilot plan</a>
+      <div class="narrow">
+        <button class="wai-btn wai-btn--primary" type="button">Send this week's ticket summary to the service desk for review</button>
+      </div>
+    </div>
+  </body>
+</html>

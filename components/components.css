@@ -1,0 +1,414 @@
+/* ============================================================
+   WRLD.AI - components/components.css
+   Button, Badge, Eyebrow, Card, StatTile and TopBar.
+   Load it after colors_and_type.css. Every color is a token, so
+   both themes work. Each component sets its own type and margins
+   and does not lean on the base element styles.
+   ============================================================ */
+
+/* -------- Button -------- */
+.wai-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 2.75rem;
+  /* 44px touch target. Grows when a long label wraps. */
+  min-height: 2.75rem;
+  margin: 0;
+  padding: var(--space-2) var(--space-5);
+  /* A clear border still shows up in forced-colors mode. */
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-default) var(--ease-standard),
+    border-color var(--duration-default) var(--ease-standard);
+}
+
+.wai-btn--primary {
+  background: var(--accent);
+  color: var(--near-black);
+}
+
+/* Lighter, never darker: a darker fill drops the label below 4.5:1. */
+.wai-btn--primary:hover {
+  background: color-mix(in srgb, var(--accent), var(--white) 14%);
+}
+
+.wai-btn--primary:active {
+  background: color-mix(in srgb, var(--accent), var(--white) 30%);
+}
+
+/* The border token is too faint to be the only edge of a control. */
+.wai-btn--secondary {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.wai-btn--secondary:hover {
+  border-color: var(--ink);
+  background: var(--surface-2);
+}
+
+.wai-btn--secondary:active {
+  border-color: var(--ink);
+  background: var(--border);
+}
+
+.wai-btn--ghost {
+  color: var(--accent-ink);
+}
+
+.wai-btn--ghost:hover {
+  background: var(--surface-2);
+}
+
+.wai-btn--ghost:active {
+  border-color: var(--accent-ink);
+  background: var(--surface-2);
+}
+
+.wai-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* After the variants, so a disabled button does not react to hover or press. */
+.wai-btn:disabled,
+.wai-btn[aria-disabled="true"] {
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+/* -------- Badge -------- */
+.wai-badge {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.wai-badge--accent {
+  border-color: currentColor;
+  color: var(--accent-ink);
+}
+
+.wai-badge--success {
+  border-color: currentColor;
+  color: var(--success-ink);
+}
+
+/* -------- Eyebrow -------- */
+.wai-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/* -------- Card -------- */
+.wai-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  color: var(--ink);
+  font-family: var(--font-body);
+  box-shadow: var(--shadow-sm);
+}
+
+/* The gap sets the rhythm, whatever margins the children bring. */
+.wai-card > * {
+  margin-block: 0;
+}
+
+.wai-card > .wai-badge {
+  align-self: flex-start;
+}
+
+.wai-card__title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.wai-card__text {
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* Sits at the bottom, so actions line up across a row of cards. */
+.wai-card > .wai-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+}
+
+/* One link covers the whole card. */
+.wai-card--link {
+  position: relative;
+  transition:
+    border-color var(--duration-default) var(--ease-standard),
+    box-shadow var(--duration-default) var(--ease-standard);
+}
+
+.wai-card--link:hover {
+  border-color: var(--ink-muted);
+  box-shadow: var(--shadow-md);
+}
+
+.wai-card__link {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.wai-card--link:hover .wai-card__link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* Reaches over the 1px card border, so the ring follows the outer edge. */
+.wai-card__link::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+}
+
+.wai-card__link:focus-visible {
+  outline: none;
+}
+
+.wai-card__link:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* -------- StatTile -------- */
+.wai-stat {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.wai-stat > * {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.wai-stat__label {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Sits above the delta at the bottom, so figures line up across a row. */
+.wai-stat > .wai-stat__value {
+  margin-block-start: auto;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Base color is for no change and for changes that are neither good nor bad. */
+.wai-stat__delta {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.wai-stat__delta--up {
+  color: var(--success-ink);
+}
+
+.wai-stat__delta--down {
+  color: var(--ink);
+}
+
+.wai-stat__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  /* Centers the icon on the first line of text. */
+  margin-block-start: 0.15625rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wai-stat__note {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* -------- TopBar -------- */
+/* Inherited switches: the nearest data-theme picks the logo. */
+:root,
+[data-theme="dark"] {
+  --wai-logo-on-dark: block;
+  --wai-logo-on-light: none;
+}
+
+[data-theme="light"] {
+  --wai-logo-on-dark: none;
+  --wai-logo-on-light: block;
+}
+
+.wai-topbar {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.wai-topbar__home {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: var(--radius-sm);
+}
+
+/* 36px tall is about 150px wide. The lockup minimum is 120px. */
+.wai-topbar__logo {
+  width: auto;
+  height: 2.25rem;
+}
+
+.wai-topbar__logo--on-dark {
+  display: var(--wai-logo-on-dark);
+}
+
+.wai-topbar__logo--on-light {
+  display: var(--wai-logo-on-light);
+}
+
+/* Links and action. Drops below the logo as one row when space runs out. */
+.wai-topbar__menu {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.wai-topbar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  /* Lines the first label up with the logo when the row wraps. */
+  margin-inline: calc(-1 * var(--space-2)) auto;
+}
+
+.wai-topbar__link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  text-underline-offset: 0.4em;
+  transition: background-color var(--duration-default) var(--ease-standard);
+}
+
+.wai-topbar__link:hover {
+  background: var(--surface-2);
+}
+
+/* The underline marks the current page without relying on color. */
+.wai-topbar__link[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.wai-topbar__home:focus-visible,
+.wai-topbar__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* -------- Forced colors -------- */
+@media (forced-colors: active) {
+  .wai-btn[aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

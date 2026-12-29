@@ -1,0 +1,70 @@
+<!-- @dsCard group="Data" height=466 -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StatTile - WRLD.AI</title>
+    <link rel="stylesheet" href="../../colors_and_type.css">
+    <link rel="stylesheet" href="../components.css">
+    <style>
+      body {
+        margin: 0;
+        padding: var(--space-6);
+        background: var(--surface-0);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-4);
+      }
+      @media (max-width: 26rem) {
+        .tiles {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tiles">
+      <div class="wai-stat">
+        <p class="wai-stat__label">Tickets summarized this week</p>
+        <p class="wai-stat__value">42</p>
+        <p class="wai-stat__delta wai-stat__delta--up">
+          <svg class="wai-stat__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          Up 6 from last week
+        </p>
+        <p class="wai-stat__note">Sample data</p>
+      </div>
+      <div class="wai-stat">
+        <p class="wai-stat__label">Drafts waiting for review</p>
+        <p class="wai-stat__value">3</p>
+        <p class="wai-stat__delta wai-stat__delta--down">
+          <svg class="wai-stat__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          Down 2 from last week
+        </p>
+        <p class="wai-stat__note">Sample data</p>
+      </div>
+      <div class="wai-stat">
+        <p class="wai-stat__label">Status updates drafted</p>
+        <p class="wai-stat__value">18</p>
+        <p class="wai-stat__delta">
+          <svg class="wai-stat__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          No change from last week
+        </p>
+        <p class="wai-stat__note">Sample data</p>
+      </div>
+      <div class="wai-stat">
+        <p class="wai-stat__label">Drafts your team edited before sending them to a client</p>
+        <p class="wai-stat__value">7</p>
+        <p class="wai-stat__delta">
+          <svg class="wai-stat__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          Up 1 from last week
+        </p>
+        <p class="wai-stat__note">Sample data</p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -11,6 +11,7 @@ Changes to the WRLD.AI design system that someone using it would notice.
 - **Tokens.** Color for dark and light themes, type, spacing, radius, shadow and motion, as JSON and CSS.
 - **Fonts, all provisional.** Barlow Semi Condensed stands in for WRLD Gothic Bold and Ubuntu Mono for WRLD Mono. Barlow is the body face.
 - **Logos.** Catalyst Node, Radial Burst, wordmarks, horizontal and vertical lockups, app icon and social avatar, as SVG and PNG, plus a favicon set.
+- **Starter components.** Button, Badge, Card, StatTile, Eyebrow and TopBar in `components/`, as plain HTML and CSS for both themes.
 
 ### Known limits
 

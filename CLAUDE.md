@@ -14,6 +14,7 @@ This is the WRLD.AI design system: brand book, tokens, fonts and logos. It is pu
 | `tokens/tokens.css` | Generated from it |
 | `colors_and_type.css` | Font faces and base element styles, written by hand |
 | `fonts/` | Font files and their licenses |
+| `components/` | Starter components. `components.css` holds every style, and each folder has a `README.md` and a `preview.html` |
 | `assets/logos/` | Logo files, all generated. Its README lists each one |
 | `source/geometry/` | Measured geometry the logos are drawn from |
 | `scripts/` | Token and logo generators. `scripts/trace/` holds the tools that measured the brand board |
@@ -56,5 +57,6 @@ Node 22 or later. The tests and generators use only what ships with Node.
 
 - **A token value.** Edit the JSON, run `npm run tokens`, and update the tables in `README.md`. Tests compare them. An artwork token also needs `npm run marks` and the export script.
 - **A new logo file.** Add it to `scripts/render_marks.mjs` and list it in `assets/logos/README.md`.
+- **A component.** Update its `README.md` and `preview.html` with the CSS. Line 1 of a preview is its `@dsCard` comment, and `height` must fit the content at 480px wide. Look at it in both themes and at 375px. `tests/components.test.mjs` checks the rest.
 - **A doc.** Every path, link and token name you cite must exist. `tests/docs.test.mjs` checks the README and the other entry points.
 - **Anything a user of the system would notice.** Add a line to `docs/CHANGELOG.md`.
