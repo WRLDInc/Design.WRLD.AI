@@ -19,7 +19,7 @@
 | **WRLD.Tech** | Flagship property | Primary website, consultancy, cross-service marketing |
 | **WRLD.Host** | Hosting platform | cPanel/WHM hosting, domains, SSL, dedicated servers |
 | **WRLD.Design** | Design services | Web design and development proposals, brand work, creative decks |
-| **WRLD.One** | Unified platform | Every WRLD service in one place |
+| **WRLD.One** | WRLD brand | Ask Ridgeway Lawrence before writing about it |
 | **WRLD.AI** | Managed AI Service Provider | AI-assisted agents and automations that WRLD plans, builds, runs and looks after |
 | **WRLD.Services** | MSP, managed IT | IT management, network security, cloud, data backup |
 | **WRLD.Support** | 24/7 support | Technical support, troubleshooting, SLA-backed response |

@@ -160,6 +160,12 @@ test('brand files carry no internal notes', () => {
   }
 });
 
+// The canonical brief supports no claim about it yet.
+test('federation brief names WRLD.One and claims nothing for it', () => {
+  const rows = read('brand/CLAUDE.md').split('\n').filter((line) => line.startsWith('| **WRLD.One**'));
+  assert.deepEqual(rows, ['| **WRLD.One** | WRLD brand | Ask Ridgeway Lawrence before writing about it |']);
+});
+
 test('README and brief list the same claims for sign-off, and say who signs off', () => {
   const list = (doc, heading) => {
     const part = read(doc).split(/^#{2,3} /m).find((text) => text.startsWith(`${heading}\n`)) ?? '';
